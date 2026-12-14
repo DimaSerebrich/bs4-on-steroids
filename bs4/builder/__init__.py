@@ -31,6 +31,7 @@ from bs4.element import (
     Stylesheet,
     Script,
     TemplateString,
+    XMLAttributeDict,
     nonwhitespace_re,
 )
 
@@ -406,11 +407,24 @@ class TreeBuilder(object):
 
         # There is at least a possibility that we need to modify one of
         # the attribute values.
-        universal: Set[str] = self.cdata_list_attributes.get("*", set())
-        tag_specific = self.cdata_list_attributes.get(tag_name.lower(), None)
-        for attr in list(modified_attrs.keys()):
+        universal = self.cdata_list_attributes.get("*")
+        tag_specific = self.cdata_list_attributes.get(tag_name.lower())
+        # The standard builders only replace existing values. A custom
+        # mapping or list constructor can change the keys during assignment.
+        keys: Iterable[str]
+        mapping = type(modified_attrs)
+        if (
+            (mapping is dict or mapping is AttributeDict or mapping is XMLAttributeDict)
+            and self.attribute_value_list_class is AttributeValueList
+        ):
+            keys = modified_attrs
+        else:
+            keys = list(modified_attrs.keys())
+        for attr in keys:
             modified_value: _AttributeValue
-            if attr in universal or (tag_specific and attr in tag_specific):
+            if (universal is not None and attr in universal) or (
+                tag_specific and attr in tag_specific
+            ):
                 # We have a "class"-type attribute whose string
                 # value is a whitespace-separated list of
                 # values. Split it into a list.
@@ -420,8 +434,9 @@ class TreeBuilder(object):
                     # needs to be split and converted to a
                     # AttributeValueList so it can be an
                     # _AttributeValue.
+                    # str.split() uses Unicode whitespace, as does \S+.
                     modified_value = self.attribute_value_list_class(
-                        nonwhitespace_re.findall(original_value)
+                        str.split(original_value)
                     )
                 else:
                     # html5lib calls setAttributes twice for the

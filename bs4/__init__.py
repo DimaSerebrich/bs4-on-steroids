@@ -751,7 +751,7 @@ class BeautifulSoup(Tag):
         # The user may want us to use some other class (hopefully a
         # custom subclass) instead of the one we'd use normally.
         container = cast(
-            Type[NavigableString], self.element_classes.get(container, container)
+            "Type[NavigableString]", self.element_classes.get(container, container)
         )
 
         # On top of that, we may be inside a tag that needs a special
@@ -857,8 +857,12 @@ class BeautifulSoup(Tag):
                     else:
                         current_data = " "
 
-            # Reset the data collector.
-            self.current_data = []
+            # Reuse the collector in the standard parser. Subclasses may
+            # retain the previous buffer across calls to endData.
+            if type(self) is BeautifulSoup and type(self.current_data) is list:
+                self.current_data.clear()
+            else:
+                self.current_data = []
 
             # Should we add this string to the tree at all?
             if (
@@ -869,7 +873,18 @@ class BeautifulSoup(Tag):
                 return
 
             containerClass = self.string_container(containerClass)
-            o = containerClass(current_data)
+            # The standard insertion method immediately sets all five
+            # links. Only skip detached setup for ordinary text. Custom
+            # containers and insertion hooks expect a fully initialized node.
+            if (
+                containerClass is NavigableString
+                and type(self) is BeautifulSoup
+                and "object_was_parsed" not in self.__dict__
+            ):
+                o = str.__new__(NavigableString, current_data)
+                o.hidden = False
+            else:
+                o = containerClass(current_data)
             self.object_was_parsed(o)
 
     def object_was_parsed(
@@ -978,17 +993,17 @@ class BeautifulSoup(Tag):
             return None
 
         most_recently_popped = None
-
-        stack_size = len(self.tagStack)
-        for i in range(stack_size - 1, 0, -1):
-            if not self.open_tag_counter.get(name):
-                break
+        # Usually the first tag matches. Avoid constructing a range and
+        # iterator on every close while still handling unbalanced markup.
+        i = len(self.tagStack) - 1
+        while i > 0 and self.open_tag_counter.get(name):
             t = self.tagStack[i]
             if name == t.name and nsprefix == t.prefix:
                 if inclusivePop:
                     most_recently_popped = self.popTag()
                 break
             most_recently_popped = self.popTag()
+            i -= 1
 
         return most_recently_popped
 
@@ -1033,10 +1048,7 @@ class BeautifulSoup(Tag):
         ):
             return None
 
-        tag_class = self.element_classes.get(Tag, Tag)
-        # Assume that this is either Tag or a subclass of Tag. If not,
-        # the user brought type-unsafety upon themselves.
-        tag_class = cast(Type[Tag], tag_class)
+        tag_class = cast("Type[Tag]", self.element_classes.get(Tag, Tag))
         tag = tag_class(
             self,
             self.builder,

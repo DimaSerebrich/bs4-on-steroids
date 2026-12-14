@@ -338,12 +338,18 @@ class LXMLTreeBuilderForXML(TreeBuilder):
         # need a mutable dict--lxml might send us an immutable
         # dictproxy. Third, so we can handle namespaced attribute
         # names by converting the keys to NamespacedAttributes.
-        new_attrib: Dict[Union[str, NamespacedAttribute], str] = (
-            self.attribute_dict_class()
+        # Unqualified names already have their final representation. Keep
+        # the full conversion for custom builders and attribute dictionaries.
+        convert_names = (
+            self.attribute_dict_class is not XMLAttributeDict
+            or (type(self) is not LXMLTreeBuilder and type(self) is not LXMLTreeBuilderForXML)
         )
+        new_attrib: AttributeDict = self.attribute_dict_class()
         for k, v in attrib.items():
             assert isinstance(k, str)
             assert isinstance(v, str)
+            if k[0] == "{":
+                convert_names = True
             new_attrib[k] = v
 
         nsprefix: Optional[_NamespacePrefix] = None
@@ -386,17 +392,14 @@ class LXMLTreeBuilderForXML(TreeBuilder):
                 )
                 new_attrib[attribute] = namespace
 
-        # Namespaces are in play. Find any attributes that came in
-        # from lxml with namespaces attached to their names, and
-        # turn then into NamespacedAttribute objects.
-        final_attrib: AttributeDict = self.attribute_dict_class()
-        for attr, value in list(new_attrib.items()):
-            namespace, attr = self._getNsTag(attr)
-            if namespace is None:
-                final_attrib[attr] = value
-            else:
-                nsprefix = self._prefix_for_namespace(namespace)
-                attr = NamespacedAttribute(nsprefix, attr, namespace)
+        final_attrib = new_attrib
+        if convert_names:
+            final_attrib = self.attribute_dict_class()
+            for attr, value in list(new_attrib.items()):
+                namespace, attr = self._getNsTag(attr)
+                if namespace is not None:
+                    nsprefix = self._prefix_for_namespace(namespace)
+                    attr = NamespacedAttribute(nsprefix, attr, namespace)
                 final_attrib[attr] = value
 
         namespace, tag = self._getNsTag(tag)
