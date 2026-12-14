@@ -29,7 +29,6 @@ from typing import (
     Iterator,
     List,
     Mapping,
-    MutableSequence,
     Optional,
     Pattern,
     Set,
@@ -1368,36 +1367,72 @@ class PageElement(object):
         from bs4.filter import ElementFilter
 
         if isinstance(name, ElementFilter):
-            matcher = name
-        else:
-            matcher = SoupStrainer(name, attrs, string, **kwargs)
+            return name.find_all(generator, limit)
+        matcher = SoupStrainer(name, attrs, string, **kwargs)
 
-        result: MutableSequence[_OneElement]
+        result: _QueryResults
         if string is None and not limit and not attrs and not kwargs:
             if name is True or name is None:
-                # Optimization to find all tags.
-                result = [element for element in generator if isinstance(element, Tag)]
-                return ResultSet(matcher, result)
+                # Stream isinstance(element, Tag) matches directly into
+                # the final list, including instances of Tag subclasses.
+                return ResultSet(matcher, filter(Tag.__instancecheck__, generator))
             elif isinstance(name, str):
-                # Optimization to find all tags with a given name.
+                result = ResultSet(matcher)
                 if name.count(":") == 1:
-                    # This is a name with a prefix. If this is a namespace-aware document,
-                    # we need to match the local name against tag.name. If not,
-                    # we need to match the fully-qualified name against tag.name.
+                    # A qualified name may be stored as one string in HTML
+                    # or as a separate prefix and local name in XML.
                     prefix, local_name = name.split(":", 1)
+                    for element in generator:
+                        if isinstance(element, Tag) and (
+                            element.name == name
+                            or (element.name == local_name and element.prefix == prefix)
+                        ):
+                            result.append(element)
                 else:
-                    prefix = None
-                    local_name = name
-                result = []
-                for element in generator:
-                    if not isinstance(element, Tag):
+                    for element in generator:
+                        if isinstance(element, Tag) and element.name == name:
+                            result.append(element)
+                return result
+
+        # Reuse the first-match scan on the same iterator. Keep the
+        # strainer available as ResultSet.source even for an empty result.
+        if string is None and (
+            name is None or name is True or (type(name) is str and ":" not in name)
+        ):
+            key: Optional[str] = None
+            expected: Union[str, bool] = True
+            check_attributes = False
+            if not kwargs and (attrs is None or (type(attrs) is dict and not attrs)):
+                if name is None:
+                    name = True
+            else:
+                rule = _single_attribute(attrs, kwargs)
+                if rule is not None:
+                    key, expected = rule
+                elif type(name) is str:
+                    # For compound rules and callbacks, only dispatch the
+                    # full matcher on tags with the requested local name.
+                    check_attributes = True
+                else:
+                    return matcher.find_all(generator, limit)
+
+            result = ResultSet(matcher)
+            generator = iter(generator)
+            while True:
+                try:
+                    match = _find_tag(generator, name, key, expected)
+                    if match is None:
+                        break
+                    if check_attributes and not matcher.matches_tag(match):
                         continue
-                    if element.name == name or (
-                        element.name == local_name
-                        and (prefix is None or element.prefix == prefix)
-                    ):
-                        result.append(element)
-                return ResultSet(matcher, result)
+                except StopIteration as exc:
+                    # A callback or Tag.get may raise StopIteration. Preserve
+                    # the error normally raised by the ElementFilter generator.
+                    raise RuntimeError("generator raised StopIteration") from exc
+                result.append(match)
+                if limit is not None and len(result) >= limit:
+                    break
+            return result
         return matcher.find_all(generator, limit)
 
     # These generators can be used to navigate starting from both
