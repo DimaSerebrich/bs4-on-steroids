@@ -1,3 +1,19 @@
+# BS4 on Steroids
+
+This fork measures Beautiful Soup 4.15.0 on stock CPython 3.15.3 and [Python on Steroids](https://github.com/DimaSerebrich/python-on-steroids). The default branch, `codex/bs4-4.15.0`, keeps the upstream package and tests unchanged. It adds the benchmark, call trees and results. The [experimental branch](https://github.com/DimaSerebrich/bs4-on-steroids/tree/codex/bs4-search) changes limited name searches and attribute matching.
+
+On a catalogue of 100 products, the prototype cut the time to find the last tag by **53.62% on stock Python and 54.26% on modified Python**. Reading the products from a parsed tree took **10.71% and 12.73% less time**. Parsing still accounts for most of the total work.
+
+[Results for 16 workloads](benchmarks/README.md) · [Call stacks](benchmarks/README.md#where-the-time-goes) · [Reproduce the measurements](benchmarks/README.md#reproduce) · [Prototype diff and regression tests](https://github.com/DimaSerebrich/bs4-on-steroids/commit/651a91858d0bb574267e686a4c63b66e961b56a0)
+
+To try the prototype in a fresh virtual environment, install the measured commit. Both branches use the upstream distribution name `beautifulsoup4` and import name `bs4`.
+
+```sh
+python -m pip install "beautifulsoup4 @ git+https://github.com/DimaSerebrich/bs4-on-steroids.git@651a91858d0bb574267e686a4c63b66e961b56a0"
+```
+
+## About Beautiful Soup
+
 Beautiful Soup is a library that makes it easy to scrape information
 from web pages. It sits atop an HTML or XML parser, providing Pythonic
 idioms for iterating, searching, and modifying the parse tree.
