@@ -29,12 +29,16 @@ def fingerprint(folder):
     return h.hexdigest()
 
 
-def worker(source, deps, seed):
+def worker(source, deps, seed, suite):
     sys.path[:0] = [str(HERE), source, deps]
     import bs4
     import lxml.etree
     import soupsieve
-    from workload import HTML, cases, digest
+    from workload import HTML, digest
+    if suite == "tree":
+        from tree_workload import cases
+    else:
+        from workload import cases
 
     if sys.version_info[:2] != (3, 15) or Path(bs4.__file__).parent != Path(source) / "bs4":
         raise RuntimeError("Wrong interpreter or BS4 import")
@@ -109,6 +113,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("classic", "modified", "deps", "upstream", "candidate", "output"):
         p.add_argument("--" + name, required=True, type=Path)
+    p.add_argument("--suite", choices=("search", "tree"), default="search")
     p.add_argument("--rounds", type=int, default=16)
     p.add_argument("--seed", type=int, default=315)
     args = p.parse_args()
@@ -138,7 +143,8 @@ def main():
         for variant in order:
             py, lib = data["variants"][variant].split("/")
             cmd = [getattr(args, py).resolve(), "-P", "-S", Path(__file__).resolve(),
-                   "worker", getattr(args, lib).resolve(), args.deps.resolve(), str(seed)]
+                   "worker", getattr(args, lib).resolve(), args.deps.resolve(), str(seed),
+                   args.suite]
             env = dict(os.environ, PYTHONHASHSEED=str(seed))
             for key in ("PYTHONPATH", "PYTHONHOME", "PYTHONOPTIMIZE"):
                 env.pop(key, None)
@@ -157,7 +163,7 @@ def main():
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["worker"]:
-        worker(sys.argv[2], sys.argv[3], int(sys.argv[4]))
+        worker(sys.argv[2], sys.argv[3], int(sys.argv[4]), sys.argv[5])
     elif sys.argv[1:2] == ["report"] and len(sys.argv) > 2:
         report([Path(p) for p in sys.argv[2:]])
     else:

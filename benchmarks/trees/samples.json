@@ -1,0 +1,1217 @@
+{
+  "variants": {
+    "A": "classic/upstream",
+    "B": "classic/candidate",
+    "C": "modified/upstream",
+    "D": "modified/candidate"
+  },
+  "bs4_sha256": {
+    "upstream": "3e8b41549beb20db3e95e81e5b93cd537cb4835a64ce00b5eaae6e2678d868e4",
+    "candidate": "48101264659a43efeb963d6e5593bc02b0e173458287b8f1ed0c6a81400ce40a"
+  },
+  "interpreters": {
+    "classic": {
+      "revision": "3c3c05ec04b647b404a16fc93ec6ab8bd2e1e2d3",
+      "sha256": "2fa2f63dc53bd24b2fa638b82cea6305aca78201e614d012c3018a743f11b49b",
+      "version": "3.15.3 (main, Dec 14 2026, 13:54:40) [Clang 21.0.0 (clang-2100.4.1.1)]"
+    },
+    "modified": {
+      "revision": "777ca6524f34fc777c2b362b611124d39671e64a",
+      "sha256": "6b555dbc40880dbc88b5c82072e9ca47e93afb7553146ec6b71d1602b1db616c",
+      "version": "3.15.3 (main, Dec 14 2026, 13:52:41) [Clang 21.0.0 (clang-2100.4.1.1)]"
+    }
+  },
+  "orders": [
+    {
+      "seed": 315,
+      "order": "ABDC"
+    },
+    {
+      "seed": 316,
+      "order": "BCAD"
+    },
+    {
+      "seed": 317,
+      "order": "CDBA"
+    },
+    {
+      "seed": 318,
+      "order": "DACB"
+    },
+    {
+      "seed": 319,
+      "order": "ABDC"
+    },
+    {
+      "seed": 320,
+      "order": "BCAD"
+    },
+    {
+      "seed": 321,
+      "order": "CDBA"
+    },
+    {
+      "seed": 322,
+      "order": "DACB"
+    },
+    {
+      "seed": 323,
+      "order": "ABDC"
+    },
+    {
+      "seed": 324,
+      "order": "BCAD"
+    },
+    {
+      "seed": 325,
+      "order": "CDBA"
+    },
+    {
+      "seed": 326,
+      "order": "DACB"
+    },
+    {
+      "seed": 327,
+      "order": "ABDC"
+    },
+    {
+      "seed": 328,
+      "order": "BCAD"
+    },
+    {
+      "seed": 329,
+      "order": "CDBA"
+    },
+    {
+      "seed": 330,
+      "order": "DACB"
+    }
+  ],
+  "samples_ns": [
+    {
+      "A": {
+        "parse_lxml": 3203694.3333333335,
+        "small_html": 23328.613333333335,
+        "text_lxml": 3339618.1666666665,
+        "xml": 2297037.5,
+        "attrs_html": 3962391.8,
+        "text_html": 4322433.4,
+        "parse_html": 4861033.4,
+        "attrs_lxml": 2776291.625,
+        "parse_extract": 5685552.0,
+        "empty_html": 2045307.25
+      },
+      "B": {
+        "parse_lxml": 2692347.3333333335,
+        "small_html": 21259.303333333333,
+        "text_lxml": 2736951.3333333335,
+        "xml": 2061416.7,
+        "attrs_html": 3504250.0,
+        "text_html": 3573291.6,
+        "parse_html": 4230616.8,
+        "attrs_lxml": 2247395.875,
+        "parse_extract": 5942947.75,
+        "empty_html": 2262661.5
+      },
+      "D": {
+        "parse_lxml": 3247388.8333333335,
+        "small_html": 26648.056666666667,
+        "text_lxml": 3080243.0,
+        "xml": 2321425.0,
+        "attrs_html": 3830375.0,
+        "text_html": 4229408.4,
+        "parse_html": 4585341.8,
+        "attrs_lxml": 2271739.625,
+        "parse_extract": 5953666.5,
+        "empty_html": 2272854.125
+      },
+      "C": {
+        "parse_lxml": 3912423.5,
+        "small_html": 32746.666666666668,
+        "text_lxml": 3722118.1666666665,
+        "xml": 2614650.0,
+        "attrs_html": 4362191.6,
+        "text_html": 4638933.4,
+        "parse_html": 5330308.4,
+        "attrs_lxml": 3416984.375,
+        "parse_extract": 6495218.75,
+        "empty_html": 2605145.75
+      }
+    },
+    {
+      "B": {
+        "text_html": 4031808.2,
+        "small_html": 24564.166666666668,
+        "text_lxml": 2971583.3333333335,
+        "attrs_html": 3725916.6,
+        "parse_lxml": 3011444.5,
+        "xml": 2317000.0,
+        "empty_html": 2180786.5,
+        "attrs_lxml": 2390776.0,
+        "parse_extract": 5852770.75,
+        "parse_html": 4598016.6
+      },
+      "C": {
+        "text_html": 4412366.6,
+        "small_html": 23402.78,
+        "text_lxml": 3107743.1666666665,
+        "attrs_html": 3700366.6,
+        "parse_lxml": 3237986.0,
+        "xml": 2420262.5,
+        "empty_html": 2250010.5,
+        "attrs_lxml": 2868958.25,
+        "parse_extract": 5708541.75,
+        "parse_html": 4662675.0
+      },
+      "A": {
+        "text_html": 4475600.0,
+        "small_html": 26162.363333333335,
+        "text_lxml": 3448882.0,
+        "attrs_html": 4030633.2,
+        "parse_lxml": 3502409.6666666665,
+        "xml": 2401704.2,
+        "empty_html": 2132781.25,
+        "attrs_lxml": 2801541.625,
+        "parse_extract": 5813698.0,
+        "parse_html": 4618700.0
+      },
+      "D": {
+        "text_html": 3768516.8,
+        "small_html": 22833.61,
+        "text_lxml": 2788868.0,
+        "attrs_html": 3475483.4,
+        "parse_lxml": 2709958.3333333335,
+        "xml": 1992854.2,
+        "empty_html": 1932265.625,
+        "attrs_lxml": 2138411.5,
+        "parse_extract": 5322989.5,
+        "parse_html": 4184433.2
+      }
+    },
+    {
+      "C": {
+        "parse_extract": 6137198.0,
+        "attrs_html": 4301900.0,
+        "text_html": 4425650.0,
+        "text_lxml": 3430611.1666666665,
+        "attrs_lxml": 3197968.75,
+        "parse_lxml": 3809402.8333333335,
+        "xml": 2509270.8,
+        "empty_html": 2442458.375,
+        "parse_html": 5047250.0,
+        "small_html": 25373.056666666667
+      },
+      "D": {
+        "parse_extract": 6095760.5,
+        "attrs_html": 3921433.4,
+        "text_html": 4068233.2,
+        "text_lxml": 2916194.5,
+        "attrs_lxml": 2351968.75,
+        "parse_lxml": 3138430.5,
+        "xml": 2507812.5,
+        "empty_html": 2399796.875,
+        "parse_html": 4801308.4,
+        "small_html": 25568.053333333333
+      },
+      "B": {
+        "parse_extract": 6090729.25,
+        "attrs_html": 4078600.0,
+        "text_html": 4294358.4,
+        "text_lxml": 3033465.3333333335,
+        "attrs_lxml": 2240489.625,
+        "parse_lxml": 3187513.8333333335,
+        "xml": 2321920.8,
+        "empty_html": 2463916.625,
+        "parse_html": 4648600.0,
+        "small_html": 23637.363333333335
+      },
+      "A": {
+        "parse_extract": 6847541.5,
+        "attrs_html": 4604983.4,
+        "text_html": 5121908.4,
+        "text_lxml": 3822159.6666666665,
+        "attrs_lxml": 3558229.25,
+        "parse_lxml": 4853187.5,
+        "xml": 2801379.1,
+        "empty_html": 2637729.125,
+        "parse_html": 5515691.6,
+        "small_html": 32733.75
+      }
+    },
+    {
+      "D": {
+        "parse_extract": 6957937.5,
+        "attrs_lxml": 2673312.5,
+        "attrs_html": 4154833.4,
+        "text_html": 4305533.2,
+        "parse_lxml": 3385277.8333333335,
+        "text_lxml": 3354132.0,
+        "xml": 2781937.5,
+        "empty_html": 2846140.625,
+        "small_html": 34132.916666666664,
+        "parse_html": 6122458.2
+      },
+      "A": {
+        "parse_extract": 10002843.75,
+        "attrs_lxml": 5595974.0,
+        "attrs_html": 5645500.0,
+        "text_html": 6665583.2,
+        "parse_lxml": 6167389.0,
+        "text_lxml": 4543347.166666667,
+        "xml": 2953916.6,
+        "empty_html": 2772067.625,
+        "small_html": 38561.943333333336,
+        "parse_html": 5993116.6
+      },
+      "C": {
+        "parse_extract": 7282645.75,
+        "attrs_lxml": 3507208.375,
+        "attrs_html": 4433625.0,
+        "text_html": 4775141.6,
+        "parse_lxml": 3901986.1666666665,
+        "text_lxml": 3903319.5,
+        "xml": 3050116.7,
+        "empty_html": 2562880.25,
+        "small_html": 28473.75,
+        "parse_html": 5860008.4
+      },
+      "B": {
+        "parse_extract": 7686427.0,
+        "attrs_lxml": 3319599.0,
+        "attrs_html": 4507333.4,
+        "text_html": 5132766.6,
+        "parse_lxml": 3823277.8333333335,
+        "text_lxml": 3449833.3333333335,
+        "xml": 3373258.4,
+        "empty_html": 3296614.625,
+        "small_html": 30409.303333333333,
+        "parse_html": 5100966.6
+      }
+    },
+    {
+      "A": {
+        "text_lxml": 8502930.5,
+        "small_html": 56096.666666666664,
+        "attrs_lxml": 8153682.25,
+        "parse_extract": 10489666.5,
+        "parse_lxml": 7846812.5,
+        "xml": 4167112.5,
+        "attrs_html": 9592658.2,
+        "empty_html": 4332359.375,
+        "parse_html": 7952183.4,
+        "text_html": 11083275.0
+      },
+      "B": {
+        "text_lxml": 6814395.833333333,
+        "small_html": 66637.5,
+        "attrs_lxml": 5281666.75,
+        "parse_extract": 11507218.75,
+        "parse_lxml": 5944222.166666667,
+        "xml": 5049875.0,
+        "attrs_html": 5718541.6,
+        "empty_html": 4184817.75,
+        "parse_html": 6513000.0,
+        "text_html": 6378466.6
+      },
+      "D": {
+        "text_lxml": 3608479.1666666665,
+        "small_html": 35723.333333333336,
+        "attrs_lxml": 2774687.5,
+        "parse_extract": 7582322.75,
+        "parse_lxml": 3830597.1666666665,
+        "xml": 2866691.6,
+        "attrs_html": 4598766.6,
+        "empty_html": 2667729.125,
+        "parse_html": 5656000.0,
+        "text_html": 4724741.6
+      },
+      "C": {
+        "text_lxml": 5185506.833333333,
+        "small_html": 35608.89,
+        "attrs_lxml": 3803182.25,
+        "parse_extract": 7341489.75,
+        "parse_lxml": 4149833.3333333335,
+        "xml": 2815895.9,
+        "attrs_html": 4261158.4,
+        "empty_html": 2422744.875,
+        "parse_html": 5474733.2,
+        "text_html": 4844750.0
+      }
+    },
+    {
+      "B": {
+        "empty_html": 2406989.625,
+        "attrs_lxml": 2426869.875,
+        "parse_extract": 6276625.0,
+        "parse_html": 4780475.0,
+        "text_html": 4101891.6,
+        "attrs_html": 4106625.0,
+        "text_lxml": 2914916.6666666665,
+        "parse_lxml": 3072180.5,
+        "xml": 2250366.7,
+        "small_html": 23754.166666666668
+      },
+      "C": {
+        "empty_html": 4134755.25,
+        "attrs_lxml": 3809083.375,
+        "parse_extract": 7392302.25,
+        "parse_html": 5711825.0,
+        "text_html": 5202025.0,
+        "attrs_html": 5416200.0,
+        "text_lxml": 5408361.166666667,
+        "parse_lxml": 5576104.166666667,
+        "xml": 3125329.1,
+        "small_html": 31546.11
+      },
+      "A": {
+        "empty_html": 2733250.0,
+        "attrs_lxml": 3477776.0,
+        "parse_extract": 6628468.75,
+        "parse_html": 4526833.2,
+        "text_html": 4342841.6,
+        "attrs_html": 4194741.6,
+        "text_lxml": 3395944.3333333335,
+        "parse_lxml": 3665423.6666666665,
+        "xml": 2491108.4,
+        "small_html": 25234.443333333333
+      },
+      "D": {
+        "empty_html": 1983145.75,
+        "attrs_lxml": 2263541.625,
+        "parse_extract": 5928770.75,
+        "parse_html": 4521000.0,
+        "text_html": 4356433.4,
+        "attrs_html": 3941716.6,
+        "text_lxml": 3050909.6666666665,
+        "parse_lxml": 3276083.3333333335,
+        "xml": 2395225.0,
+        "small_html": 23309.72333333333
+      }
+    },
+    {
+      "C": {
+        "parse_lxml": 3946312.5,
+        "parse_html": 5433000.0,
+        "attrs_lxml": 3493072.875,
+        "xml": 2510554.2,
+        "text_lxml": 3769618.0,
+        "parse_extract": 6886885.25,
+        "small_html": 27331.806666666667,
+        "text_html": 4905508.2,
+        "empty_html": 2561026.0,
+        "attrs_html": 4636683.4
+      },
+      "D": {
+        "parse_lxml": 3144965.3333333335,
+        "parse_html": 4583958.4,
+        "attrs_lxml": 2413442.75,
+        "xml": 2320579.1,
+        "text_lxml": 2958673.5,
+        "parse_extract": 5896885.5,
+        "small_html": 24259.443333333333,
+        "text_html": 4009100.0,
+        "empty_html": 2184614.625,
+        "attrs_html": 3877283.4
+      },
+      "B": {
+        "parse_lxml": 3051875.0,
+        "parse_html": 4746508.4,
+        "attrs_lxml": 2483359.375,
+        "xml": 2280120.9,
+        "text_lxml": 3378500.0,
+        "parse_extract": 6271145.75,
+        "small_html": 23392.083333333332,
+        "text_html": 3733883.4,
+        "empty_html": 2282786.5,
+        "attrs_html": 3613633.4
+      },
+      "A": {
+        "parse_lxml": 3955763.8333333335,
+        "parse_html": 5373841.8,
+        "attrs_lxml": 3405104.125,
+        "xml": 2475650.0,
+        "text_lxml": 3420729.1666666665,
+        "parse_extract": 6165656.25,
+        "small_html": 25879.443333333333,
+        "text_html": 4474933.2,
+        "empty_html": 2296109.375,
+        "attrs_html": 4061300.0
+      }
+    },
+    {
+      "D": {
+        "attrs_html": 3744600.0,
+        "parse_html": 4365075.0,
+        "text_lxml": 2833625.0,
+        "parse_extract": 5841031.25,
+        "attrs_lxml": 2351125.0,
+        "xml": 2224525.0,
+        "small_html": 22031.113333333335,
+        "parse_lxml": 2915944.5,
+        "text_html": 3928325.0,
+        "empty_html": 2153114.625
+      },
+      "A": {
+        "attrs_html": 3884508.2,
+        "parse_html": 5136258.4,
+        "text_lxml": 3631368.0,
+        "parse_extract": 6402135.25,
+        "attrs_lxml": 3216817.75,
+        "xml": 2419425.0,
+        "small_html": 26625.693333333333,
+        "parse_lxml": 3715284.6666666665,
+        "text_html": 4541716.6,
+        "empty_html": 2549671.875
+      },
+      "C": {
+        "attrs_html": 3662966.6,
+        "parse_html": 4673650.0,
+        "text_lxml": 3336395.8333333335,
+        "parse_extract": 5936041.75,
+        "attrs_lxml": 2981843.75,
+        "xml": 2448929.1,
+        "small_html": 24833.193333333333,
+        "parse_lxml": 3292027.8333333335,
+        "text_html": 4174500.0,
+        "empty_html": 2157718.75
+      },
+      "B": {
+        "attrs_html": 3431808.4,
+        "parse_html": 4117083.2,
+        "text_lxml": 2788798.6666666665,
+        "parse_extract": 5424114.5,
+        "attrs_lxml": 2049802.125,
+        "xml": 2054270.9,
+        "small_html": 22181.113333333335,
+        "parse_lxml": 2832666.6666666665,
+        "text_html": 3815808.2,
+        "empty_html": 2103302.125
+      }
+    },
+    {
+      "A": {
+        "empty_html": 2571963.625,
+        "attrs_lxml": 3158666.75,
+        "parse_extract": 6198791.5,
+        "xml": 2534045.8,
+        "text_lxml": 3294909.6666666665,
+        "small_html": 25278.333333333332,
+        "parse_html": 4712166.6,
+        "attrs_html": 3911275.0,
+        "text_html": 3831933.4,
+        "parse_lxml": 3189062.5
+      },
+      "B": {
+        "empty_html": 2011776.0,
+        "attrs_lxml": 2207255.125,
+        "parse_extract": 5346458.25,
+        "xml": 2022066.6,
+        "text_lxml": 2812069.5,
+        "small_html": 21816.39,
+        "parse_html": 4192283.4,
+        "attrs_html": 3544791.6,
+        "text_html": 3704625.0,
+        "parse_lxml": 2904180.6666666665
+      },
+      "D": {
+        "empty_html": 2239515.625,
+        "attrs_lxml": 2258854.125,
+        "parse_extract": 5419062.5,
+        "xml": 2227745.8,
+        "text_lxml": 2910090.1666666665,
+        "small_html": 23371.52666666667,
+        "parse_html": 4094375.0,
+        "attrs_html": 3596083.4,
+        "text_html": 3774141.6,
+        "parse_lxml": 2813055.5
+      },
+      "C": {
+        "empty_html": 2372635.375,
+        "attrs_lxml": 3361953.125,
+        "parse_extract": 6467260.25,
+        "xml": 2583845.9,
+        "text_lxml": 3513861.1666666665,
+        "small_html": 25265.693333333333,
+        "parse_html": 5210175.0,
+        "attrs_html": 4241083.4,
+        "text_html": 4930433.4,
+        "parse_lxml": 4154993.0
+      }
+    },
+    {
+      "B": {
+        "parse_lxml": 2849062.5,
+        "attrs_lxml": 2248031.25,
+        "empty_html": 2125781.25,
+        "xml": 2120787.5,
+        "text_lxml": 2874388.8333333335,
+        "attrs_html": 3654025.0,
+        "parse_html": 4399975.0,
+        "small_html": 22360.833333333332,
+        "text_html": 3737091.6,
+        "parse_extract": 5188927.0
+      },
+      "C": {
+        "parse_lxml": 3428743.0,
+        "attrs_lxml": 2932385.375,
+        "empty_html": 2187864.5,
+        "xml": 2196133.4,
+        "text_lxml": 3233180.5,
+        "attrs_html": 4019983.2,
+        "parse_html": 4818008.4,
+        "small_html": 24528.75,
+        "text_html": 4224575.0,
+        "parse_extract": 6091416.5
+      },
+      "A": {
+        "parse_lxml": 3649020.8333333335,
+        "attrs_lxml": 3129875.0,
+        "empty_html": 2310067.75,
+        "xml": 2385641.7,
+        "text_lxml": 3279312.5,
+        "attrs_html": 3771125.0,
+        "parse_html": 4681800.0,
+        "small_html": 23358.886666666665,
+        "text_html": 4219700.0,
+        "parse_extract": 5869968.75
+      },
+      "D": {
+        "parse_lxml": 2884583.3333333335,
+        "attrs_lxml": 2333890.625,
+        "empty_html": 2432651.0,
+        "xml": 2267516.6,
+        "text_lxml": 2746604.1666666665,
+        "attrs_html": 3740816.6,
+        "parse_html": 5049258.2,
+        "small_html": 24213.333333333332,
+        "text_html": 4215566.6,
+        "parse_extract": 6381833.25
+      }
+    },
+    {
+      "C": {
+        "parse_extract": 6115510.5,
+        "attrs_html": 3902658.4,
+        "text_lxml": 3469215.3333333335,
+        "small_html": 25930.97333333333,
+        "parse_html": 5112258.4,
+        "empty_html": 2296052.0,
+        "attrs_lxml": 3067744.75,
+        "parse_lxml": 3627152.8333333335,
+        "text_html": 4463183.4,
+        "xml": 2425087.5
+      },
+      "D": {
+        "parse_extract": 5812635.25,
+        "attrs_html": 3944958.4,
+        "text_lxml": 3049319.3333333335,
+        "small_html": 22965.833333333332,
+        "parse_html": 4588866.6,
+        "empty_html": 2350526.0,
+        "attrs_lxml": 2196317.625,
+        "parse_lxml": 3419902.8333333335,
+        "text_html": 4086641.6,
+        "xml": 2322379.1
+      },
+      "B": {
+        "parse_extract": 5808854.0,
+        "attrs_html": 3853591.8,
+        "text_lxml": 2832965.3333333335,
+        "small_html": 22612.916666666668,
+        "parse_html": 4205741.8,
+        "empty_html": 2110942.75,
+        "attrs_lxml": 2093250.0,
+        "parse_lxml": 2993229.1666666665,
+        "text_html": 4116475.0,
+        "xml": 2303591.6
+      },
+      "A": {
+        "parse_extract": 5773989.5,
+        "attrs_html": 3828633.2,
+        "text_lxml": 3222791.6666666665,
+        "small_html": 23111.53,
+        "parse_html": 4632950.0,
+        "empty_html": 2094984.375,
+        "attrs_lxml": 2949052.0,
+        "parse_lxml": 3545257.0,
+        "text_html": 4147766.8,
+        "xml": 2358783.3
+      }
+    },
+    {
+      "D": {
+        "parse_extract": 5416770.75,
+        "xml": 2199958.4,
+        "text_html": 3728175.0,
+        "empty_html": 2046083.25,
+        "attrs_lxml": 2215208.375,
+        "text_lxml": 2864632.0,
+        "parse_html": 4259341.6,
+        "attrs_html": 3723700.0,
+        "small_html": 21438.47333333333,
+        "parse_lxml": 2761770.8333333335
+      },
+      "A": {
+        "parse_extract": 5576791.75,
+        "xml": 2407179.2,
+        "text_html": 4416300.0,
+        "empty_html": 2317349.0,
+        "attrs_lxml": 3107171.875,
+        "text_lxml": 3114729.1666666665,
+        "parse_html": 4496558.4,
+        "attrs_html": 3685758.4,
+        "small_html": 23401.11,
+        "parse_lxml": 3370520.8333333335
+      },
+      "C": {
+        "parse_extract": 5720500.0,
+        "xml": 2253712.5,
+        "text_html": 3887133.4,
+        "empty_html": 2095843.75,
+        "attrs_lxml": 2856442.75,
+        "text_lxml": 3127062.5,
+        "parse_html": 4618941.6,
+        "attrs_html": 3811533.4,
+        "small_html": 23958.053333333333,
+        "parse_lxml": 3209173.6666666665
+      },
+      "B": {
+        "parse_extract": 5308948.0,
+        "xml": 2041637.5,
+        "text_html": 3697775.0,
+        "empty_html": 2054994.75,
+        "attrs_lxml": 2123229.25,
+        "text_lxml": 2764958.3333333335,
+        "parse_html": 4245466.6,
+        "attrs_html": 3430083.4,
+        "small_html": 22059.86,
+        "parse_lxml": 2688291.6666666665
+      }
+    },
+    {
+      "A": {
+        "empty_html": 2213958.375,
+        "text_lxml": 3305048.6666666665,
+        "parse_extract": 5934781.25,
+        "attrs_html": 3984300.0,
+        "parse_lxml": 3338798.6666666665,
+        "attrs_lxml": 2781505.125,
+        "text_html": 3996008.2,
+        "small_html": 24446.52666666667,
+        "xml": 2283441.7,
+        "parse_html": 4977266.8
+      },
+      "B": {
+        "empty_html": 2020901.0,
+        "text_lxml": 2704444.5,
+        "parse_extract": 5170104.0,
+        "attrs_html": 3536183.2,
+        "parse_lxml": 2797159.8333333335,
+        "attrs_lxml": 2206406.25,
+        "text_html": 3653483.2,
+        "small_html": 23428.47333333333,
+        "xml": 2068858.3,
+        "parse_html": 4832258.4
+      },
+      "D": {
+        "empty_html": 2230906.25,
+        "text_lxml": 2895326.3333333335,
+        "parse_extract": 6009073.0,
+        "attrs_html": 3774900.0,
+        "parse_lxml": 2994444.5,
+        "attrs_lxml": 2228640.625,
+        "text_html": 4084441.8,
+        "small_html": 24749.166666666668,
+        "xml": 2359579.2,
+        "parse_html": 4875925.0
+      },
+      "C": {
+        "empty_html": 2400046.875,
+        "text_lxml": 3255416.6666666665,
+        "parse_extract": 5996864.5,
+        "attrs_html": 4173508.4,
+        "parse_lxml": 3769652.6666666665,
+        "attrs_lxml": 3330958.25,
+        "text_html": 4629866.6,
+        "small_html": 31371.943333333333,
+        "xml": 2732070.9,
+        "parse_html": 4826533.4
+      }
+    },
+    {
+      "B": {
+        "parse_extract": 5673083.25,
+        "parse_lxml": 2924493.1666666665,
+        "text_html": 3901541.8,
+        "attrs_html": 3801658.4,
+        "empty_html": 1985567.625,
+        "parse_html": 4446775.0,
+        "text_lxml": 2803986.1666666665,
+        "small_html": 23289.72,
+        "attrs_lxml": 2459031.25,
+        "xml": 2368641.6
+      },
+      "C": {
+        "parse_extract": 7348885.5,
+        "parse_lxml": 4146180.6666666665,
+        "text_html": 5049925.0,
+        "attrs_html": 5173458.2,
+        "empty_html": 2723666.625,
+        "parse_html": 6105825.0,
+        "text_lxml": 4593194.5,
+        "small_html": 41967.36,
+        "attrs_lxml": 3598828.125,
+        "xml": 3108387.5
+      },
+      "A": {
+        "parse_extract": 7783979.25,
+        "parse_lxml": 6127576.333333333,
+        "text_html": 7251875.0,
+        "attrs_html": 7963808.4,
+        "empty_html": 4291875.0,
+        "parse_html": 6066258.4,
+        "text_lxml": 3997847.1666666665,
+        "small_html": 31464.72333333333,
+        "attrs_lxml": 3775171.875,
+        "xml": 3290908.3
+      },
+      "D": {
+        "parse_extract": 8602104.25,
+        "parse_lxml": 4257458.333333333,
+        "text_html": 6357325.0,
+        "attrs_html": 5566308.4,
+        "empty_html": 3019010.375,
+        "parse_html": 7957975.0,
+        "text_lxml": 4367597.333333333,
+        "small_html": 32435.0,
+        "attrs_lxml": 2937494.875,
+        "xml": 3641458.3
+      }
+    },
+    {
+      "C": {
+        "xml": 3459408.3,
+        "parse_extract": 8137739.5,
+        "parse_html": 5921483.4,
+        "empty_html": 2712229.25,
+        "text_html": 5202733.2,
+        "text_lxml": 4104479.1666666665,
+        "parse_lxml": 4277909.666666667,
+        "attrs_lxml": 3672770.875,
+        "attrs_html": 4877541.6,
+        "small_html": 31211.666666666668
+      },
+      "D": {
+        "xml": 2625300.0,
+        "parse_extract": 7022145.75,
+        "parse_html": 5486391.6,
+        "empty_html": 2525921.875,
+        "text_html": 4910441.8,
+        "text_lxml": 3598034.6666666665,
+        "parse_lxml": 3632833.3333333335,
+        "attrs_lxml": 2866599.0,
+        "attrs_html": 4476316.6,
+        "small_html": 28485.136666666665
+      },
+      "B": {
+        "xml": 2669841.7,
+        "parse_extract": 6823604.0,
+        "parse_html": 5264725.0,
+        "empty_html": 2549234.375,
+        "text_html": 4622541.8,
+        "text_lxml": 3605777.8333333335,
+        "parse_lxml": 3370173.5,
+        "attrs_lxml": 2524656.25,
+        "attrs_html": 3981966.8,
+        "small_html": 24771.386666666665
+      },
+      "A": {
+        "xml": 2676391.6,
+        "parse_extract": 6629281.25,
+        "parse_html": 5343058.4,
+        "empty_html": 2419036.5,
+        "text_html": 4468808.4,
+        "text_lxml": 3603333.3333333335,
+        "parse_lxml": 3863944.5,
+        "attrs_lxml": 3107968.75,
+        "attrs_html": 4070433.4,
+        "small_html": 25829.583333333332
+      }
+    },
+    {
+      "D": {
+        "attrs_lxml": 2359187.5,
+        "xml": 2212429.2,
+        "empty_html": 2302703.125,
+        "text_html": 3901666.6,
+        "small_html": 24336.803333333333,
+        "attrs_html": 3822508.2,
+        "text_lxml": 2869263.8333333335,
+        "parse_html": 4506391.6,
+        "parse_lxml": 2918625.0,
+        "parse_extract": 5675218.75
+      },
+      "A": {
+        "attrs_lxml": 3200890.625,
+        "xml": 2511029.1,
+        "empty_html": 2311270.875,
+        "text_html": 4608750.0,
+        "small_html": 27326.113333333335,
+        "attrs_html": 3976358.4,
+        "text_lxml": 3263062.5,
+        "parse_html": 5015308.4,
+        "parse_lxml": 3372868.0,
+        "parse_extract": 6151500.0
+      },
+      "C": {
+        "attrs_lxml": 3108229.25,
+        "xml": 2491525.0,
+        "empty_html": 2308776.0,
+        "text_html": 4486925.0,
+        "small_html": 27813.47,
+        "attrs_html": 4053408.2,
+        "text_lxml": 3560555.6666666665,
+        "parse_html": 5143366.8,
+        "parse_lxml": 3838715.3333333335,
+        "parse_extract": 6492562.5
+      },
+      "B": {
+        "attrs_lxml": 2493979.125,
+        "xml": 2284262.5,
+        "empty_html": 2330854.125,
+        "text_html": 4165958.4,
+        "small_html": 22059.03,
+        "attrs_html": 3732958.4,
+        "text_lxml": 2775882.0,
+        "parse_html": 4514550.0,
+        "parse_lxml": 2815930.5,
+        "parse_extract": 5679948.0
+      }
+    }
+  ],
+  "common": {
+    "bs4": "4.15.0",
+    "soupsieve": "4.1.5",
+    "lxml": [
+      6,
+      2,
+      1,
+      0
+    ],
+    "html_bytes": 21160,
+    "html_sha256": "2fa6f42eff1455bbe20206247faa04787761e67b0a91d61d2fa8ef1214c3ee24",
+    "loops": {
+      "parse_html": 5,
+      "parse_lxml": 6,
+      "text_html": 5,
+      "text_lxml": 6,
+      "attrs_html": 5,
+      "attrs_lxml": 8,
+      "empty_html": 8,
+      "small_html": 300,
+      "xml": 10,
+      "parse_extract": 4
+    },
+    "sha256": {
+      "parse_html": "053b0f244f92431ffaece76780ac9e770ef5862daedee79a20728e53a648fa99",
+      "parse_lxml": "053b0f244f92431ffaece76780ac9e770ef5862daedee79a20728e53a648fa99",
+      "text_html": "702b81b8b26d8862e862a6b12aa4255ba1485705bc091fd268ef066a5089e7ce",
+      "text_lxml": "38f2c3866c7494b7217d65aec61ac063ad069e12f2bc23b4506d46c65aac2809",
+      "attrs_html": "2673e7833353d926e0dca317e1e59352e0f1cebc91517171f53c0fa35ee6ea83",
+      "attrs_lxml": "149bedc37191fd90208ec782a58b20afc0886c884b23dee014f906785f7c8c55",
+      "empty_html": "dde16005a3d0c0090e216561b61bef9c011f9a684407c4a1ae322ec45816ddc1",
+      "small_html": "4842ffbc711a299f9fc576ce55a7af997828e7a809be919cb1a9a41320744e36",
+      "xml": "e3e2382f20c63097a44ec9e79c0218bec0fd35e28d3b58ee26aee4a82527e8dd",
+      "parse_extract": "7b98d41a659358b673640d0306d97de0604a5fe471c1cb41c90ff73fa7504892"
+    }
+  },
+  "config": {
+    "CONFIG_ARGS": "'--with-openssl=/opt/homebrew/opt/openssl@3'",
+    "CC": "gcc",
+    "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+    "Py_DEBUG": 0,
+    "Py_GIL_DISABLED": 0
+  },
+  "summary": {
+    "parse_html": {
+      "median_us": {
+        "A": 4996.2876,
+        "B": 4556.2833,
+        "C": 5176.7709,
+        "D": 4587.104199999999
+      },
+      "delta_pct": {
+        "python": {
+          "median": 1.8271026717875727,
+          "low": -2.221018025913246,
+          "high": 9.65381147144555,
+          "wins": 5
+        },
+        "classic_bs4": {
+          "median": -10.508691573258034,
+          "low": -14.886244662751935,
+          "high": -5.584088488653915,
+          "wins": 15
+        },
+        "modified_bs4": {
+          "median": -7.5665079203546926,
+          "low": -12.384401594690864,
+          "high": 1.0233348846192536,
+          "wins": 11
+        }
+      }
+    },
+    "parse_lxml": {
+      "median_us": {
+        "A": 3657.22225,
+        "B": 2958.8611666666666,
+        "C": 3870.35075,
+        "D": 3141.697916666667
+      },
+      "delta_pct": {
+        "python": {
+          "median": -2.5129677711564993,
+          "low": -11.392312334254505,
+          "high": 12.904461844359982,
+          "wins": 9
+        },
+        "classic_bs4": {
+          "median": -18.37667169446923,
+          "low": -23.75640305354798,
+          "high": -15.961166915320568,
+          "wins": 16
+        },
+        "modified_bs4": {
+          "median": -16.08890815959672,
+          "low": -20.306226804559103,
+          "high": -13.242187728582833,
+          "wins": 15
+        }
+      }
+    },
+    "text_html": {
+      "median_us": {
+        "A": 4471.870800000001,
+        "B": 3966.675,
+        "C": 4634.4,
+        "D": 4085.5417
+      },
+      "delta_pct": {
+        "python": {
+          "median": -0.6486589497173845,
+          "low": -11.982125308516178,
+          "high": 9.621931339667821,
+          "wins": 8
+        },
+        "classic_bs4": {
+          "median": -13.71007978115497,
+          "low": -16.56001926464512,
+          "high": -8.571679107164998,
+          "wins": 15
+        },
+        "modified_bs4": {
+          "median": -8.632309301208057,
+          "low": -13.043641246510695,
+          "high": -5.6180355356296285,
+          "wins": 15
+        }
+      }
+    },
+    "text_lxml": {
+      "median_us": {
+        "A": 3408.33675,
+        "B": 2853.6770833333335,
+        "C": 3537.2084166666664,
+        "D": 2937.434
+      },
+      "delta_pct": {
+        "python": {
+          "median": 3.520556161978128,
+          "low": -8.12289381485618,
+          "high": 10.199253326836999,
+          "wins": 7
+        },
+        "classic_bs4": {
+          "median": -14.792143012810133,
+          "low": -19.85826729580663,
+          "high": -12.347821888480182,
+          "wins": 15
+        },
+        "modified_bs4": {
+          "median": -15.022181280603803,
+          "low": -17.24488954743466,
+          "high": -12.103486225415427,
+          "wins": 16
+        }
+      }
+    },
+    "attrs_html": {
+      "median_us": {
+        "A": 4007.4666,
+        "B": 3729.4375,
+        "C": 4251.120900000001,
+        "D": 3853.8292
+      },
+      "delta_pct": {
+        "python": {
+          "median": 2.6750783620034913,
+          "low": -6.581639360524083,
+          "high": 8.432247796434677,
+          "wins": 6
+        },
+        "classic_bs4": {
+          "median": -10.196331529802354,
+          "low": -11.562253889178752,
+          "high": -6.121178614080658,
+          "wins": 15
+        },
+        "modified_bs4": {
+          "median": -6.616295223277119,
+          "low": -9.55091883845256,
+          "high": -2.304411132800255,
+          "wins": 12
+        }
+      }
+    },
+    "attrs_lxml": {
+      "median_us": {
+        "A": 3179.7786875,
+        "B": 2319.403625,
+        "C": 3346.4556875,
+        "D": 2342.5078125
+      },
+      "delta_pct": {
+        "python": {
+          "median": -0.24422529282002725,
+          "low": -7.304548105033303,
+          "high": 6.435828502642771,
+          "wins": 8
+        },
+        "classic_bs4": {
+          "median": -29.570117031454284,
+          "low": -34.86306500945735,
+          "high": -22.08483771606535,
+          "wins": 16
+        },
+        "modified_bs4": {
+          "median": -25.959062853447648,
+          "low": -30.907746950455483,
+          "high": -22.448703899281718,
+          "wins": 16
+        }
+      }
+    },
+    "empty_html": {
+      "median_us": {
+        "A": 2368.19275,
+        "B": 2221.724,
+        "C": 2411.395875,
+        "D": 2287.778625
+      },
+      "delta_pct": {
+        "python": {
+          "median": -2.6989863457561603,
+          "low": -7.7500415660038735,
+          "high": 9.59757158093364,
+          "wins": 9
+        },
+        "classic_bs4": {
+          "median": -4.997523559053219,
+          "low": -11.321309392758705,
+          "high": 0.8472935912368973,
+          "wins": 10
+        },
+        "modified_bs4": {
+          "median": -2.060454482025059,
+          "low": -7.047388397362031,
+          "high": 2.3725072428673277,
+          "wins": 11
+        }
+      }
+    },
+    "small_html": {
+      "median_us": {
+        "A": 25.854513333333333,
+        "B": 23.340901666666664,
+        "C": 27.572638333333337,
+        "D": 24.298123333333333
+      },
+      "delta_pct": {
+        "python": {
+          "median": 3.694101053544274,
+          "low": -6.73221905457736,
+          "high": 20.836895678404943,
+          "wins": 6
+        },
+        "classic_bs4": {
+          "median": -7.489514178468276,
+          "low": -16.692823523343613,
+          "high": -4.272692220205698,
+          "wins": 15
+        },
+        "modified_bs4": {
+          "median": -10.87880612098624,
+          "low": -12.499938578921178,
+          "high": -2.4320614901306548,
+          "wins": 13
+        }
+      }
+    },
+    "xml": {
+      "median_us": {
+        "A": 2483.3792000000003,
+        "B": 2282.1917000000003,
+        "C": 2547.20005,
+        "D": 2321.9020499999997
+      },
+      "delta_pct": {
+        "python": {
+          "median": 1.3146839328172177,
+          "low": -5.546213487625884,
+          "high": 3.256696549929683,
+          "wins": 6
+        },
+        "classic_bs4": {
+          "median": -9.530703325247249,
+          "low": -15.092598447978345,
+          "high": -3.526837318267595,
+          "wins": 14
+        },
+        "modified_bs4": {
+          "median": -8.977890289786549,
+          "low": -13.634042220500199,
+          "high": -2.3851356373095545,
+          "wins": 13
+        }
+      }
+    },
+    "parse_extract": {
+      "median_us": {
+        "A": 6182.223875,
+        "B": 5830.812375,
+        "C": 6479.911375,
+        "D": 5941.218625
+      },
+      "delta_pct": {
+        "python": {
+          "median": 3.1747262115692454,
+          "low": -5.5896057276874185,
+          "high": 5.914818514997289,
+          "wins": 6
+        },
+        "classic_bs4": {
+          "median": -6.486856178787503,
+          "low": -12.884674561509746,
+          "high": 0.6720808339201634,
+          "wins": 10
+        },
+        "modified_bs4": {
+          "median": -5.131031451371953,
+          "low": -12.588923864806844,
+          "high": -0.6751859724910325,
+          "wins": 12
+        }
+      }
+    }
+  }
+}

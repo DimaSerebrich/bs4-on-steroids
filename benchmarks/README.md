@@ -2,7 +2,7 @@
 
 Finding the last tag by name took **53.62% less time on stock Python and 54.26% less on Python on Steroids** with the [search prototype](https://github.com/DimaSerebrich/bs4-on-steroids/commit/651a91858d0bb574267e686a4c63b66e961b56a0). Extracting 100 products from a parsed tree took **10.71% and 12.73% less time**. Building the tree dominates the complete job. The smaller changes for parsing plus extraction varied across runs.
 
-The default branch keeps the [4.15.0](https://git.launchpad.net/beautifulsoup/tag/?h=4.15.0) package unchanged. The `codex/bs4-search` branch contains the two changes and four regression tests. The [Beautiful Soup manual](https://www.crummy.com/software/BeautifulSoup/bs4/doc/#searching-the-tree) identifies `find` and `find_all` as the two most popular search methods. Other workloads cover common steps in a scraper. We have no usage telemetry.
+This experiment uses the [4.15.0](https://git.launchpad.net/beautifulsoup/tag/?h=4.15.0) release as its baseline. The default branch has since gained [tree construction improvements](trees/README.md). The `codex/bs4-search` branch contains the two changes and four regression tests. The [Beautiful Soup manual](https://www.crummy.com/software/BeautifulSoup/bs4/doc/#searching-the-tree) identifies `find` and `find_all` as the two most popular search methods. Other workloads cover common steps in a scraper. We have no usage telemetry.
 
 ## Measurements
 
@@ -46,7 +46,7 @@ Each file lists the 15 largest self times per case, followed by the observed cal
 
 ### 1. A simple name with a positive limit
 
-`find("footer")` calls [`_find_all`](../bs4/element.py#L1338) with a limit of one. The upstream shortcut for a plain name is only used without a positive limit. [Before](results/classic-upstream.txt#L472) and [after](results/classic-candidate.txt#L461) show the same 1,108 visits to descendants, ending at the footer. The prototype compares the name directly and exits at the limit. It still builds a matcher for `ResultSet.source`. The general path handles qualified names, filter objects, attributes and string constraints.
+`find("footer")` calls [`_find_all`](https://github.com/DimaSerebrich/bs4-on-steroids/blob/4.15.0/bs4/element.py#L1338) with a limit of one. The upstream shortcut for a plain name is only used without a positive limit. [Before](results/classic-upstream.txt#L472) and [after](results/classic-candidate.txt#L461) show the same 1,108 visits to descendants, ending at the footer. The prototype compares the name directly and exits at the limit. It still builds a matcher for `ResultSet.source`. The general path handles qualified names, filter objects, attributes and string constraints.
 
 ```text
 Tag.find / Tag.find_all
@@ -64,13 +64,13 @@ For [`find_all("a")`](results/classic-upstream.txt#L645) upstream already scans 
 
 ### 2. Attribute filters
 
-[`find(id="p99")`](results/classic-upstream.txt#L580) reaches 600 tags before returning. [`SoupStrainer.matches_tag`](../bs4/filter.py#L540) calls `Tag.get`, then [`_attribute_match`](../bs4/filter.py#L618) calls a nested helper, `MatchRule.matches_string` and `_base_match`. Upstream wraps each missing or scalar attribute in a list and creates a helper function on every check. The [prototype](results/classic-candidate.txt#L550) checks scalar values directly, including `None`. For lists it tests each rule against the tokens, then tests the joined value when required.
+[`find(id="p99")`](results/classic-upstream.txt#L580) reaches 600 tags before returning. [`SoupStrainer.matches_tag`](https://github.com/DimaSerebrich/bs4-on-steroids/blob/4.15.0/bs4/filter.py#L540) calls `Tag.get`, then [`_attribute_match`](https://github.com/DimaSerebrich/bs4-on-steroids/blob/4.15.0/bs4/filter.py#L618) calls a nested helper, `MatchRule.matches_string` and `_base_match`. Upstream wraps each missing or scalar attribute in a list and creates a helper function on every check. The [prototype](results/classic-candidate.txt#L550) checks scalar values directly, including `None`. For lists it tests each rule against the tokens, then tests the joined value when required.
 
 [`find_all("article", class_="sale")`](results/classic-upstream.txt#L748) performs 100 attribute checks. The 75 misses try the joined class string as well. This behavior matters for exact class strings, empty lists and callbacks. The prototype preserves it.
 
 ### 3. What to try next
 
-1. **Tree construction.** [`BeautifulSoup.__init__ → _feed → HTMLParserTreeBuilder.feed → HTMLParser.feed → goahead → parse_starttag`](results/classic-upstream.txt#L22) leads to `BeautifulSoupHTMLParser.handle_starttag → BeautifulSoup.handle_starttag → Tag.__init__` 606 times. Both builders call [`_replace_cdata_list_attribute_values`](../bs4/builder/__init__.py#L382) 606 times, with 300 key snapshots and 300 regex splits. Try avoiding the empty set default and key copy for standard attribute dictionaries. Check custom mappings, multi-value attributes and repeated html5lib setup. Text nodes also call `setup` during [construction](../bs4/element.py#L1549) and again during [attachment](../bs4/__init__.py#L875). Measure whether a single initialization for built-in strings helps while preserving tree links and subclass hooks.
+1. **Tree construction.** [`BeautifulSoup.__init__ → _feed → HTMLParserTreeBuilder.feed → HTMLParser.feed → goahead → parse_starttag`](results/classic-upstream.txt#L22) leads to `BeautifulSoupHTMLParser.handle_starttag → BeautifulSoup.handle_starttag → Tag.__init__` 606 times. Both builders call [`_replace_cdata_list_attribute_values`](https://github.com/DimaSerebrich/bs4-on-steroids/blob/4.15.0/bs4/builder/__init__.py#L382) 606 times, with 300 key snapshots and 300 regex splits. Try avoiding the empty set default and key copy for standard attribute dictionaries. Check custom mappings, multi-value attributes and repeated html5lib setup. Text nodes also call `setup` during [construction](https://github.com/DimaSerebrich/bs4-on-steroids/blob/4.15.0/bs4/element.py#L1549) and again during [attachment](https://github.com/DimaSerebrich/bs4-on-steroids/blob/4.15.0/bs4/__init__.py#L875). Measure whether a single initialization for built-in strings helps while preserving tree links and subclass hooks.
 2. **Short repeated searches.** [Extraction](results/classic-upstream.txt#L1164) constructs 201 strainers for one page. A dedicated first-result path for a simple name could skip building a `ResultSet` and matcher in `Tag.find`. Preserve custom filters, overrides, warnings and early exits. For an unlimited name search, test removing the repeated comparison when the local name and requested name are identical.
 3. **Text and CSS.** [`get_text → _all_strings → descendants`](results/classic-upstream.txt#L1135) visits 1,109 nodes and strips 502 strings. Test moving the type policy outside the loop, including comments, CData, scripts and custom string types. [`Tag.select → CSS.select → SoupSieve.select → iselect → CSSMatch.select → match`](results/classic-upstream.txt#L881) spends most of its time in Soup Sieve. Profile that dependency separately before changing the BS4 adapter.
 
@@ -84,7 +84,7 @@ Each block used four fresh sequential processes. Orders rotated through ABDC, BC
 
 ## Reproduce
 
-Use a full clone of this repository on `codex/bs4-4.15.0`. Set `CLASSIC` and `MODIFIED` to the absolute paths of the two Python 3.15 executables. [Build instructions for both interpreters](https://github.com/DimaSerebrich/python-on-steroids/tree/codex/cpython-3.15.3/benchmarks/applications/bs4). The following commands use Bash, Git and uv.
+Use a full clone of this repository on `codex/bs4-4.15.0`. Set `CLASSIC` and `MODIFIED` to the absolute paths of the two Python 3.15 executables. [Build instructions for both interpreters](https://github.com/DimaSerebrich/python-on-steroids/tree/01793492dcd480c99e50ef688693d7915ebde0b8/benchmarks/applications/bs4). The following commands use Bash, Git and uv.
 
 ```bash
 set -eu
