@@ -29,20 +29,27 @@ def fingerprint(folder):
     return h.hexdigest()
 
 
-def worker(source, deps, seed, suite):
+def worker(source, deps, seed, suite, books=None):
     sys.path[:0] = [str(HERE), source, deps]
     import bs4
     import lxml.etree
     import soupsieve
     from workload import HTML, digest
-    if suite == "tree":
-        from tree_workload import cases
-    else:
-        from workload import cases
-
     if sys.version_info[:2] != (3, 15) or Path(bs4.__file__).parent != Path(source) / "bs4":
         raise RuntimeError("Wrong interpreter or BS4 import")
-    jobs = cases()
+    page = Path(books).read_bytes() if books else None
+    if suite == "combined":
+        sys.path.insert(0, str(HERE.parent / "examples"))
+        from find_workload import combined_cases
+        jobs = combined_cases(page)
+    else:
+        if suite == "tree":
+            from tree_workload import cases
+        elif suite == "find":
+            from find_workload import cases
+        else:
+            from workload import cases
+        jobs = cases()
     common = {
         "bs4": bs4.__version__,
         "soupsieve": soupsieve.__version__,
@@ -52,6 +59,8 @@ def worker(source, deps, seed, suite):
         "loops": {k: n for k, (fn, n) in jobs.items()},
         "sha256": {k: digest(fn()) for k, (fn, n) in jobs.items()},
     }
+    if page is not None:
+        common.update(books_bytes=len(page), books_sha256=hashlib.sha256(page).hexdigest())
     order = list(jobs)
     random.Random(seed).shuffle(order)
     timings = {}
@@ -95,15 +104,20 @@ def summarize(data):
     return summary
 
 
-def report(paths):
+def pooled(paths):
     data = [json.loads(path.read_text()) for path in paths]
     for run in data[1:]:
         for key in ("bs4_sha256", "interpreters", "common", "variants", "config"):
             if run[key] != data[0][key]:
                 raise ValueError(f"Cannot pool runs with different {key}")
         data[0]["samples_ns"].extend(run["samples_ns"])
+        data[0]["orders"].extend(run["orders"])
+    return summarize(data[0])
+
+
+def report(paths):
     print("Case                  A µs      B µs      C µs      D µs    A→C %     A→B %     C→D %")
-    for key, row in summarize(data[0]).items():
+    for key, row in pooled(paths).items():
         times = " ".join(f"{t:9.2f}" for t in row["median_us"].values())
         deltas = " ".join(f"{d['median']:+9.2f}" for d in row["delta_pct"].values())
         print(f"{key:17}{times}{deltas}")
@@ -113,10 +127,13 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("classic", "modified", "deps", "upstream", "candidate", "output"):
         p.add_argument("--" + name, required=True, type=Path)
-    p.add_argument("--suite", choices=("search", "tree"), default="search")
+    p.add_argument("--suite", choices=("search", "tree", "find", "combined"), default="search")
+    p.add_argument("--books", type=Path, help="local Books to Scrape HTML for --suite combined")
     p.add_argument("--rounds", type=int, default=16)
     p.add_argument("--seed", type=int, default=315)
     args = p.parse_args()
+    if args.books and args.suite != "combined":
+        p.error("--books requires --suite combined")
     if args.rounds < 8 or args.rounds % 4:
         p.error("Use a multiple of four rounds, at least eight")
     if args.classic.samefile(args.modified):
@@ -145,6 +162,8 @@ def main():
             cmd = [getattr(args, py).resolve(), "-P", "-S", Path(__file__).resolve(),
                    "worker", getattr(args, lib).resolve(), args.deps.resolve(), str(seed),
                    args.suite]
+            if args.books:
+                cmd.append(args.books.resolve())
             env = dict(os.environ, PYTHONHASHSEED=str(seed))
             for key in ("PYTHONPATH", "PYTHONHOME", "PYTHONOPTIMIZE"):
                 env.pop(key, None)
@@ -163,7 +182,7 @@ def main():
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["worker"]:
-        worker(sys.argv[2], sys.argv[3], int(sys.argv[4]), sys.argv[5])
+        worker(sys.argv[2], sys.argv[3], int(sys.argv[4]), *sys.argv[5:])
     elif sys.argv[1:2] == ["report"] and len(sys.argv) > 2:
         report([Path(p) for p in sys.argv[2:]])
     else:

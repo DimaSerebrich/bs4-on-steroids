@@ -1,0 +1,708 @@
+{
+  "upstream": {
+    "first": {
+      "sha256": "4f12063f0613e04e448e42f7ced53c0d2b47e10c333ad3fcf11a0018c6ef539c",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          45,
+          1416,
+          2496
+        ],
+        [
+          43,
+          1416,
+          2496
+        ],
+        [
+          43,
+          1416,
+          2496
+        ],
+        [
+          43,
+          1416,
+          2496
+        ],
+        [
+          43,
+          1416,
+          2496
+        ]
+      ],
+      "median": {
+        "requests": 43,
+        "live_bytes": 1416,
+        "peak_bytes": 2496
+      }
+    },
+    "last": {
+      "sha256": "f6ce0b392587edbf246a9083067b1afd65cc96bd284a8637f0d42ada98b5c7cb",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          44,
+          1416,
+          2496
+        ],
+        [
+          43,
+          1416,
+          2496
+        ],
+        [
+          43,
+          1416,
+          2496
+        ],
+        [
+          43,
+          1416,
+          2496
+        ],
+        [
+          43,
+          1416,
+          2496
+        ]
+      ],
+      "median": {
+        "requests": 43,
+        "live_bytes": 1416,
+        "peak_bytes": 2496
+      }
+    },
+    "miss": {
+      "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          43,
+          1416,
+          2768
+        ],
+        [
+          42,
+          1416,
+          2768
+        ],
+        [
+          42,
+          1416,
+          2768
+        ],
+        [
+          42,
+          1416,
+          2768
+        ],
+        [
+          42,
+          1416,
+          2768
+        ]
+      ],
+      "median": {
+        "requests": 42,
+        "live_bytes": 1416,
+        "peak_bytes": 2768
+      }
+    },
+    "id": {
+      "sha256": "89d009189a2360511750ae27921acada5a26bdf462960449b86740d05699de90",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          3656,
+          2376,
+          3840
+        ],
+        [
+          3655,
+          2376,
+          3840
+        ],
+        [
+          3655,
+          2376,
+          3840
+        ],
+        [
+          3655,
+          2376,
+          3840
+        ],
+        [
+          3655,
+          2376,
+          3840
+        ]
+      ],
+      "median": {
+        "requests": 3655,
+        "live_bytes": 2376,
+        "peak_bytes": 3840
+      }
+    },
+    "class": {
+      "sha256": "064c0bc2356c4594659fed0e74a8e32ed676f49b2fe6e2faa753b2a285f8354b",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          64,
+          2368,
+          3936
+        ],
+        [
+          63,
+          2368,
+          3936
+        ],
+        [
+          63,
+          2368,
+          3936
+        ],
+        [
+          63,
+          2368,
+          3936
+        ],
+        [
+          63,
+          2368,
+          3936
+        ]
+      ],
+      "median": {
+        "requests": 63,
+        "live_bytes": 2368,
+        "peak_bytes": 3936
+      }
+    },
+    "direct": {
+      "sha256": "469d2e43b28af9184fcbe9eac3bc4b0ce85fa0ef2e8595258d1c79d2d4ae080e",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          45,
+          1416,
+          2616
+        ],
+        [
+          44,
+          1416,
+          2616
+        ],
+        [
+          44,
+          1416,
+          2616
+        ],
+        [
+          44,
+          1416,
+          2616
+        ],
+        [
+          44,
+          1416,
+          2616
+        ]
+      ],
+      "median": {
+        "requests": 44,
+        "live_bytes": 1416,
+        "peak_bytes": 2616
+      }
+    },
+    "string": {
+      "sha256": "5dee40fa1136f7571442af8a05bccfcbf3dfceb6e354a022430b82880dcce39d",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          42,
+          1416,
+          2624
+        ],
+        [
+          41,
+          1416,
+          2608
+        ],
+        [
+          41,
+          1416,
+          2592
+        ],
+        [
+          41,
+          1416,
+          2576
+        ],
+        [
+          41,
+          1416,
+          2552
+        ]
+      ],
+      "median": {
+        "requests": 41,
+        "live_bytes": 1416,
+        "peak_bytes": 2592
+      }
+    },
+    "regex_control": {
+      "sha256": "f6ce0b392587edbf246a9083067b1afd65cc96bd284a8637f0d42ada98b5c7cb",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          752,
+          1416,
+          3574
+        ],
+        [
+          751,
+          1416,
+          3574
+        ],
+        [
+          751,
+          1416,
+          3574
+        ],
+        [
+          751,
+          1416,
+          3574
+        ],
+        [
+          751,
+          1416,
+          3574
+        ]
+      ],
+      "median": {
+        "requests": 751,
+        "live_bytes": 1416,
+        "peak_bytes": 3574
+      }
+    },
+    "extract": {
+      "sha256": "7b98d41a659358b673640d0306d97de0604a5fe471c1cb41c90ff73fa7504892",
+      "calls": {
+        "SoupStrainer": 201,
+        "ResultSet": 201
+      },
+      "samples": [
+        [
+          7486,
+          38236,
+          41892
+        ],
+        [
+          7485,
+          38236,
+          41892
+        ],
+        [
+          7485,
+          38236,
+          41892
+        ],
+        [
+          7485,
+          38236,
+          41892
+        ],
+        [
+          7485,
+          38236,
+          41892
+        ]
+      ],
+      "median": {
+        "requests": 7485,
+        "live_bytes": 38236,
+        "peak_bytes": 41892
+      }
+    }
+  },
+  "candidate": {
+    "first": {
+      "sha256": "4f12063f0613e04e448e42f7ced53c0d2b47e10c333ad3fcf11a0018c6ef539c",
+      "calls": {
+        "SoupStrainer": 0,
+        "ResultSet": 0
+      },
+      "samples": [
+        [
+          5,
+          192,
+          456
+        ],
+        [
+          4,
+          192,
+          456
+        ],
+        [
+          4,
+          192,
+          456
+        ],
+        [
+          4,
+          192,
+          456
+        ],
+        [
+          4,
+          192,
+          456
+        ]
+      ],
+      "median": {
+        "requests": 4,
+        "live_bytes": 192,
+        "peak_bytes": 456
+      }
+    },
+    "last": {
+      "sha256": "f6ce0b392587edbf246a9083067b1afd65cc96bd284a8637f0d42ada98b5c7cb",
+      "calls": {
+        "SoupStrainer": 0,
+        "ResultSet": 0
+      },
+      "samples": [
+        [
+          4,
+          192,
+          456
+        ],
+        [
+          4,
+          192,
+          456
+        ],
+        [
+          4,
+          192,
+          456
+        ],
+        [
+          4,
+          192,
+          456
+        ],
+        [
+          4,
+          192,
+          456
+        ]
+      ],
+      "median": {
+        "requests": 4,
+        "live_bytes": 192,
+        "peak_bytes": 456
+      }
+    },
+    "miss": {
+      "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "calls": {
+        "SoupStrainer": 0,
+        "ResultSet": 0
+      },
+      "samples": [
+        [
+          4,
+          192,
+          456
+        ],
+        [
+          4,
+          192,
+          456
+        ],
+        [
+          4,
+          192,
+          456
+        ],
+        [
+          4,
+          192,
+          456
+        ],
+        [
+          4,
+          192,
+          456
+        ]
+      ],
+      "median": {
+        "requests": 4,
+        "live_bytes": 192,
+        "peak_bytes": 456
+      }
+    },
+    "id": {
+      "sha256": "89d009189a2360511750ae27921acada5a26bdf462960449b86740d05699de90",
+      "calls": {
+        "SoupStrainer": 0,
+        "ResultSet": 0
+      },
+      "samples": [
+        [
+          12,
+          512,
+          840
+        ],
+        [
+          12,
+          512,
+          840
+        ],
+        [
+          12,
+          512,
+          840
+        ],
+        [
+          12,
+          512,
+          840
+        ],
+        [
+          12,
+          512,
+          840
+        ]
+      ],
+      "median": {
+        "requests": 12,
+        "live_bytes": 512,
+        "peak_bytes": 840
+      }
+    },
+    "class": {
+      "sha256": "064c0bc2356c4594659fed0e74a8e32ed676f49b2fe6e2faa753b2a285f8354b",
+      "calls": {
+        "SoupStrainer": 0,
+        "ResultSet": 0
+      },
+      "samples": [
+        [
+          13,
+          560,
+          840
+        ],
+        [
+          13,
+          560,
+          840
+        ],
+        [
+          13,
+          560,
+          840
+        ],
+        [
+          13,
+          560,
+          840
+        ],
+        [
+          13,
+          560,
+          840
+        ]
+      ],
+      "median": {
+        "requests": 13,
+        "live_bytes": 560,
+        "peak_bytes": 840
+      }
+    },
+    "direct": {
+      "sha256": "469d2e43b28af9184fcbe9eac3bc4b0ce85fa0ef2e8595258d1c79d2d4ae080e",
+      "calls": {
+        "SoupStrainer": 0,
+        "ResultSet": 0
+      },
+      "samples": [
+        [
+          5,
+          192,
+          576
+        ],
+        [
+          5,
+          192,
+          576
+        ],
+        [
+          5,
+          192,
+          576
+        ],
+        [
+          5,
+          192,
+          576
+        ],
+        [
+          5,
+          192,
+          576
+        ]
+      ],
+      "median": {
+        "requests": 5,
+        "live_bytes": 192,
+        "peak_bytes": 576
+      }
+    },
+    "string": {
+      "sha256": "5dee40fa1136f7571442af8a05bccfcbf3dfceb6e354a022430b82880dcce39d",
+      "calls": {
+        "SoupStrainer": 0,
+        "ResultSet": 0
+      },
+      "samples": [
+        [
+          4,
+          192,
+          456
+        ],
+        [
+          4,
+          192,
+          456
+        ],
+        [
+          4,
+          192,
+          456
+        ],
+        [
+          4,
+          192,
+          456
+        ],
+        [
+          4,
+          192,
+          456
+        ]
+      ],
+      "median": {
+        "requests": 4,
+        "live_bytes": 192,
+        "peak_bytes": 456
+      }
+    },
+    "regex_control": {
+      "sha256": "f6ce0b392587edbf246a9083067b1afd65cc96bd284a8637f0d42ada98b5c7cb",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          752,
+          1416,
+          3862
+        ],
+        [
+          751,
+          1416,
+          3830
+        ],
+        [
+          751,
+          1416,
+          3798
+        ],
+        [
+          751,
+          1416,
+          3750
+        ],
+        [
+          751,
+          1416,
+          3718
+        ]
+      ],
+      "median": {
+        "requests": 751,
+        "live_bytes": 1416,
+        "peak_bytes": 3798
+      }
+    },
+    "extract": {
+      "sha256": "7b98d41a659358b673640d0306d97de0604a5fe471c1cb41c90ff73fa7504892",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          2087,
+          25180,
+          27348
+        ],
+        [
+          2086,
+          25180,
+          27300
+        ],
+        [
+          2086,
+          25180,
+          27260
+        ],
+        [
+          2086,
+          25180,
+          27236
+        ],
+        [
+          2086,
+          25180,
+          27212
+        ]
+      ],
+      "median": {
+        "requests": 2086,
+        "live_bytes": 25180,
+        "peak_bytes": 27260
+      }
+    }
+  }
+}

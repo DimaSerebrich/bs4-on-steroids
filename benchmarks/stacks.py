@@ -81,11 +81,18 @@ def collect(jobs, output):
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--find", action="store_true", help="profile single-result lookups")
     parser.add_argument("source", type=Path)
     parser.add_argument("deps", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     sys.path[:0] = [str(Path(__file__).resolve().parent), str(args.source.resolve()),
                     str(args.deps.resolve())]
-    from workload import cases
-    collect(cases(), args.output)
+    if args.find:
+        from find_workload import cases
+        jobs = cases()
+        del jobs["parse_extract"]
+    else:
+        from workload import cases
+        jobs = cases()
+    collect(jobs, args.output)

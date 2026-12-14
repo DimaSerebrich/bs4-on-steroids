@@ -1,0 +1,1031 @@
+{
+  "variants": {
+    "A": "classic/upstream",
+    "B": "classic/candidate",
+    "C": "modified/upstream",
+    "D": "modified/candidate"
+  },
+  "bs4_sha256": {
+    "upstream": "3e8b41549beb20db3e95e81e5b93cd537cb4835a64ce00b5eaae6e2678d868e4",
+    "candidate": "d3944606dd247d766966531933d7ee785c5be911b98fe43c9497b8f7e81867ab"
+  },
+  "interpreters": {
+    "classic": {
+      "revision": "3c3c05ec04b647b404a16fc93ec6ab8bd2e1e2d3",
+      "sha256": "2fa2f63dc53bd24b2fa638b82cea6305aca78201e614d012c3018a743f11b49b",
+      "version": "3.15.3 (main, Dec 14 2026, 13:54:40) [Clang 21.0.0 (clang-2100.4.1.1)]"
+    },
+    "modified": {
+      "revision": "777ca6524f34fc777c2b362b611124d39671e64a",
+      "sha256": "6b555dbc40880dbc88b5c82072e9ca47e93afb7553146ec6b71d1602b1db616c",
+      "version": "3.15.3 (main, Dec 14 2026, 13:52:41) [Clang 21.0.0 (clang-2100.4.1.1)]"
+    }
+  },
+  "orders": [
+    {
+      "seed": 1500,
+      "order": "ABDC"
+    },
+    {
+      "seed": 1501,
+      "order": "BCAD"
+    },
+    {
+      "seed": 1502,
+      "order": "CDBA"
+    },
+    {
+      "seed": 1503,
+      "order": "DACB"
+    },
+    {
+      "seed": 1504,
+      "order": "ABDC"
+    },
+    {
+      "seed": 1505,
+      "order": "BCAD"
+    },
+    {
+      "seed": 1506,
+      "order": "CDBA"
+    },
+    {
+      "seed": 1507,
+      "order": "DACB"
+    },
+    {
+      "seed": 1508,
+      "order": "ABDC"
+    },
+    {
+      "seed": 1509,
+      "order": "BCAD"
+    },
+    {
+      "seed": 1510,
+      "order": "CDBA"
+    },
+    {
+      "seed": 1511,
+      "order": "DACB"
+    },
+    {
+      "seed": 1512,
+      "order": "ABDC"
+    },
+    {
+      "seed": 1513,
+      "order": "BCAD"
+    },
+    {
+      "seed": 1514,
+      "order": "CDBA"
+    },
+    {
+      "seed": 1515,
+      "order": "DACB"
+    }
+  ],
+  "samples_ns": [
+    {
+      "A": {
+        "books_extract": 580413.9,
+        "books_lxml": 5056800.0,
+        "parse_lxml": 3280637.0,
+        "books_html": 6398416.75,
+        "extract": 1046512.5,
+        "parse_extract": 5676125.0,
+        "parse_html": 4528558.4,
+        "lxml_extract": 4352014.0
+      },
+      "B": {
+        "books_extract": 346468.06666666665,
+        "books_lxml": 4234916.6,
+        "parse_lxml": 2762857.1428571427,
+        "books_html": 5522343.75,
+        "extract": 472527.1,
+        "parse_extract": 4871383.2,
+        "parse_html": 4146133.4,
+        "lxml_extract": 3237590.3333333335
+      },
+      "D": {
+        "books_extract": 312541.6666666667,
+        "books_lxml": 4136875.0,
+        "parse_lxml": 2760250.0,
+        "books_html": 5527083.25,
+        "extract": 462108.35,
+        "parse_extract": 4547991.8,
+        "parse_html": 4096133.4,
+        "lxml_extract": 3183791.6666666665
+      },
+      "C": {
+        "books_extract": 539384.7333333333,
+        "books_lxml": 4976291.6,
+        "parse_lxml": 3276392.8571428573,
+        "books_html": 6213760.5,
+        "extract": 1037858.35,
+        "parse_extract": 5533300.0,
+        "parse_html": 4515308.2,
+        "lxml_extract": 4362708.333333333
+      }
+    },
+    {
+      "B": {
+        "lxml_extract": 3228284.6666666665,
+        "books_html": 5662656.25,
+        "books_extract": 346580.5333333333,
+        "extract": 470602.1,
+        "parse_html": 4197716.8,
+        "parse_lxml": 2795750.0,
+        "books_lxml": 4135683.4,
+        "parse_extract": 4691366.8
+      },
+      "C": {
+        "lxml_extract": 4447770.833333333,
+        "books_html": 6377364.5,
+        "books_extract": 568963.9,
+        "extract": 1053260.4,
+        "parse_html": 4570150.0,
+        "parse_lxml": 3329238.1428571427,
+        "books_lxml": 5389216.6,
+        "parse_extract": 5701041.6
+      },
+      "A": {
+        "lxml_extract": 4396916.666666667,
+        "books_html": 7012635.5,
+        "books_extract": 617212.5,
+        "extract": 1091879.15,
+        "parse_html": 5454191.8,
+        "parse_lxml": 3535988.0,
+        "books_lxml": 5022350.0,
+        "parse_extract": 5616641.6
+      },
+      "D": {
+        "lxml_extract": 3193840.3333333335,
+        "books_html": 5538895.75,
+        "books_extract": 319244.43333333335,
+        "extract": 483856.25,
+        "parse_html": 4138766.6,
+        "parse_lxml": 2727113.1428571427,
+        "books_lxml": 4210141.6,
+        "parse_extract": 4829650.0
+      }
+    },
+    {
+      "C": {
+        "parse_html": 4533691.8,
+        "books_extract": 568951.4,
+        "parse_lxml": 3515202.4285714286,
+        "books_lxml": 5031975.0,
+        "parse_extract": 5550750.0,
+        "books_html": 6553520.75,
+        "lxml_extract": 4631812.5,
+        "extract": 1092272.9
+      },
+      "D": {
+        "parse_html": 4285025.0,
+        "books_extract": 323030.56666666665,
+        "parse_lxml": 2759315.4285714286,
+        "books_lxml": 4158525.0,
+        "parse_extract": 4607416.8,
+        "books_html": 6609562.5,
+        "lxml_extract": 3160569.5,
+        "extract": 462608.35
+      },
+      "B": {
+        "parse_html": 4098500.0,
+        "books_extract": 343093.06666666665,
+        "parse_lxml": 2758636.8571428573,
+        "books_lxml": 4104375.0,
+        "parse_extract": 4542116.6,
+        "books_html": 5485802.0,
+        "lxml_extract": 3137840.3333333335,
+        "extract": 466518.75
+      },
+      "A": {
+        "parse_html": 4559216.6,
+        "books_extract": 572675.0,
+        "parse_lxml": 3207916.714285714,
+        "books_lxml": 4903583.4,
+        "parse_extract": 5471133.4,
+        "books_html": 6098489.75,
+        "lxml_extract": 4260132.0,
+        "extract": 1028956.25
+      }
+    },
+    {
+      "D": {
+        "parse_extract": 4570033.4,
+        "extract": 462656.25,
+        "books_extract": 313979.1666666667,
+        "parse_html": 4084008.4,
+        "lxml_extract": 3192979.1666666665,
+        "books_html": 5478062.5,
+        "parse_lxml": 2718696.4285714286,
+        "books_lxml": 4065741.6
+      },
+      "A": {
+        "parse_extract": 5612358.2,
+        "extract": 1044570.8,
+        "books_extract": 578548.6,
+        "parse_html": 4545375.0,
+        "lxml_extract": 4345583.333333333,
+        "books_html": 6249291.75,
+        "parse_lxml": 3304565.4285714286,
+        "books_lxml": 5011041.6
+      },
+      "C": {
+        "parse_extract": 5526583.4,
+        "extract": 1035885.45,
+        "books_extract": 543769.4666666667,
+        "parse_html": 4420666.8,
+        "lxml_extract": 4280027.666666667,
+        "books_html": 6112510.5,
+        "parse_lxml": 3222113.1428571427,
+        "books_lxml": 4904475.0
+      },
+      "B": {
+        "parse_extract": 4597700.0,
+        "extract": 467214.55,
+        "books_extract": 343627.76666666666,
+        "parse_html": 4110250.0,
+        "lxml_extract": 3209965.3333333335,
+        "books_html": 5960583.25,
+        "parse_lxml": 2776517.8571428573,
+        "books_lxml": 4259825.0
+      }
+    },
+    {
+      "A": {
+        "parse_html": 4702325.0,
+        "books_extract": 612409.7333333333,
+        "extract": 1081487.5,
+        "parse_extract": 5926225.0,
+        "parse_lxml": 3323565.5714285714,
+        "books_lxml": 5111741.6,
+        "lxml_extract": 4499701.5,
+        "books_html": 6415427.25
+      },
+      "B": {
+        "parse_html": 4106483.2,
+        "books_extract": 342390.26666666666,
+        "extract": 467872.95,
+        "parse_extract": 4564825.0,
+        "parse_lxml": 2761738.1428571427,
+        "books_lxml": 4119550.0,
+        "lxml_extract": 3208937.5,
+        "books_html": 5460729.0
+      },
+      "D": {
+        "parse_html": 4102475.0,
+        "books_extract": 314441.6666666667,
+        "extract": 472295.8,
+        "parse_extract": 4595066.6,
+        "parse_lxml": 2702648.8571428573,
+        "books_lxml": 4009183.2,
+        "lxml_extract": 3127208.3333333335,
+        "books_html": 5443729.25
+      },
+      "C": {
+        "parse_html": 4383541.6,
+        "books_extract": 548550.0,
+        "extract": 1030806.25,
+        "parse_extract": 5447708.4,
+        "parse_lxml": 3211029.714285714,
+        "books_lxml": 4946991.6,
+        "lxml_extract": 4264090.166666667,
+        "books_html": 6039875.0
+      }
+    },
+    {
+      "B": {
+        "extract": 478122.9,
+        "books_lxml": 4358458.2,
+        "books_html": 5548896.0,
+        "parse_extract": 4596508.4,
+        "lxml_extract": 3201659.6666666665,
+        "parse_html": 4118258.4,
+        "books_extract": 338363.9,
+        "parse_lxml": 2708744.1428571427
+      },
+      "C": {
+        "extract": 1039739.6,
+        "books_lxml": 5658466.8,
+        "books_html": 6273500.0,
+        "parse_extract": 5849958.4,
+        "lxml_extract": 4469576.333333333,
+        "parse_html": 4532916.8,
+        "books_extract": 563108.3333333334,
+        "parse_lxml": 3371916.714285714
+      },
+      "A": {
+        "extract": 1045983.35,
+        "books_lxml": 5234583.4,
+        "books_html": 6406312.5,
+        "parse_extract": 5722500.0,
+        "lxml_extract": 4478909.833333333,
+        "parse_html": 4633450.0,
+        "books_extract": 591408.3333333334,
+        "parse_lxml": 3406392.8571428573
+      },
+      "D": {
+        "extract": 477962.5,
+        "books_lxml": 4231100.0,
+        "books_html": 5843385.5,
+        "parse_extract": 5550633.4,
+        "lxml_extract": 3246819.3333333335,
+        "parse_html": 4345025.0,
+        "books_extract": 328873.6,
+        "parse_lxml": 2728702.4285714286
+      }
+    },
+    {
+      "C": {
+        "books_lxml": 5060891.8,
+        "parse_lxml": 5882607.142857143,
+        "books_html": 6271020.75,
+        "books_extract": 556127.8,
+        "parse_html": 4541766.8,
+        "lxml_extract": 4340652.666666667,
+        "parse_extract": 5538491.6,
+        "extract": 1037127.05
+      },
+      "D": {
+        "books_lxml": 4153191.6,
+        "parse_lxml": 2810869.0,
+        "books_html": 5560427.0,
+        "books_extract": 316538.86666666664,
+        "parse_html": 4143500.0,
+        "lxml_extract": 3204007.0,
+        "parse_extract": 4665808.2,
+        "extract": 467558.3
+      },
+      "B": {
+        "books_lxml": 4102575.0,
+        "parse_lxml": 2686071.4285714286,
+        "books_html": 5606760.5,
+        "books_extract": 348016.6666666667,
+        "parse_html": 4130700.0,
+        "lxml_extract": 3177875.0,
+        "parse_extract": 4621050.0,
+        "extract": 463562.5
+      },
+      "A": {
+        "books_lxml": 4979200.0,
+        "parse_lxml": 3209357.1428571427,
+        "books_html": 6171416.5,
+        "books_extract": 582193.0666666667,
+        "parse_html": 4487900.0,
+        "lxml_extract": 4332798.666666667,
+        "parse_extract": 5778183.4,
+        "extract": 1051937.5
+      }
+    },
+    {
+      "D": {
+        "extract": 473460.4,
+        "books_lxml": 4170108.4,
+        "books_html": 5544531.25,
+        "parse_lxml": 2759821.4285714286,
+        "lxml_extract": 3270645.8333333335,
+        "parse_extract": 4653008.4,
+        "books_extract": 316315.3,
+        "parse_html": 4008766.8
+      },
+      "A": {
+        "extract": 1062068.75,
+        "books_lxml": 4924575.0,
+        "books_html": 6071510.5,
+        "parse_lxml": 3210386.8571428573,
+        "lxml_extract": 4245034.833333333,
+        "parse_extract": 5478166.8,
+        "books_extract": 572020.8333333334,
+        "parse_html": 4472083.4
+      },
+      "C": {
+        "extract": 1033391.7,
+        "books_lxml": 5058825.0,
+        "books_html": 6137770.75,
+        "parse_lxml": 3294631.0,
+        "lxml_extract": 4334312.5,
+        "parse_extract": 5521758.2,
+        "books_extract": 549140.3,
+        "parse_html": 4431333.4
+      },
+      "B": {
+        "extract": 459043.75,
+        "books_lxml": 4109400.0,
+        "books_html": 5487771.0,
+        "parse_lxml": 2670273.8571428573,
+        "lxml_extract": 3150826.5,
+        "parse_extract": 4565041.8,
+        "books_extract": 337761.1,
+        "parse_html": 4075500.0
+      }
+    },
+    {
+      "A": {
+        "parse_html": 4383466.6,
+        "parse_extract": 5513108.4,
+        "extract": 1009689.6,
+        "books_extract": 575102.7666666667,
+        "parse_lxml": 3254779.8571428573,
+        "books_html": 6138010.25,
+        "books_lxml": 4986875.0,
+        "lxml_extract": 4287625.0
+      },
+      "B": {
+        "parse_html": 4170875.0,
+        "parse_extract": 4538033.4,
+        "extract": 467541.7,
+        "books_extract": 349750.0,
+        "parse_lxml": 2723648.714285714,
+        "books_html": 5567468.75,
+        "books_lxml": 4131941.6,
+        "lxml_extract": 3172145.8333333335
+      },
+      "D": {
+        "parse_html": 4147125.0,
+        "parse_extract": 4620175.0,
+        "extract": 463966.7,
+        "books_extract": 316800.0,
+        "parse_lxml": 2704196.4285714286,
+        "books_html": 5439989.5,
+        "books_lxml": 4040041.6,
+        "lxml_extract": 3208194.5
+      },
+      "C": {
+        "parse_html": 4451491.6,
+        "parse_extract": 5500275.0,
+        "extract": 1028879.15,
+        "books_extract": 550698.6333333333,
+        "parse_lxml": 3247273.714285714,
+        "books_html": 6068468.75,
+        "books_lxml": 4892708.2,
+        "lxml_extract": 4238152.666666667
+      }
+    },
+    {
+      "B": {
+        "books_html": 5508802.0,
+        "books_lxml": 4148475.0,
+        "parse_extract": 4575425.0,
+        "parse_html": 4074208.4,
+        "extract": 468502.05,
+        "parse_lxml": 2690089.285714286,
+        "books_extract": 341945.8333333333,
+        "lxml_extract": 3202833.3333333335
+      },
+      "C": {
+        "books_html": 6111968.75,
+        "books_lxml": 4903833.4,
+        "parse_extract": 5416416.8,
+        "parse_html": 4344525.0,
+        "extract": 1023154.15,
+        "parse_lxml": 3151589.285714286,
+        "books_extract": 544626.4,
+        "lxml_extract": 4231007.0
+      },
+      "A": {
+        "books_html": 6138333.5,
+        "books_lxml": 5035650.0,
+        "parse_extract": 5544591.6,
+        "parse_html": 4472975.0,
+        "extract": 1021860.45,
+        "parse_lxml": 3214821.4285714286,
+        "books_extract": 573043.0333333333,
+        "lxml_extract": 4294541.666666667
+      },
+      "D": {
+        "books_html": 5622177.25,
+        "books_lxml": 4298750.0,
+        "parse_extract": 4648233.4,
+        "parse_html": 4169116.6,
+        "extract": 475520.8,
+        "parse_lxml": 2815517.8571428573,
+        "books_extract": 324218.06666666665,
+        "lxml_extract": 3221659.8333333335
+      }
+    },
+    {
+      "C": {
+        "books_extract": 558340.3,
+        "parse_lxml": 3432887.0,
+        "parse_html": 4540375.0,
+        "extract": 1053589.55,
+        "lxml_extract": 4330062.5,
+        "books_lxml": 4958250.0,
+        "parse_extract": 5587616.6,
+        "books_html": 6196520.75
+      },
+      "D": {
+        "books_extract": 314761.13333333336,
+        "parse_lxml": 2693529.714285714,
+        "parse_html": 4099083.4,
+        "extract": 460393.75,
+        "lxml_extract": 3154701.3333333335,
+        "books_lxml": 4037008.4,
+        "parse_extract": 4494100.0,
+        "books_html": 5435604.0
+      },
+      "B": {
+        "books_extract": 337816.6666666667,
+        "parse_lxml": 2747041.714285714,
+        "parse_html": 4145075.0,
+        "extract": 462995.85,
+        "lxml_extract": 3251493.0,
+        "books_lxml": 4164933.4,
+        "parse_extract": 4574591.8,
+        "books_html": 5502364.5
+      },
+      "A": {
+        "books_extract": 577930.5666666667,
+        "parse_lxml": 3271178.5714285714,
+        "parse_html": 4459491.6,
+        "extract": 1029372.95,
+        "lxml_extract": 4321937.5,
+        "books_lxml": 5068133.4,
+        "parse_extract": 5576258.4,
+        "books_html": 6177781.25
+      }
+    },
+    {
+      "D": {
+        "books_lxml": 4019725.0,
+        "books_html": 5391791.75,
+        "parse_lxml": 2658065.4285714286,
+        "parse_html": 4090808.4,
+        "lxml_extract": 3167305.6666666665,
+        "parse_extract": 4539691.6,
+        "books_extract": 313169.4666666667,
+        "extract": 461258.3
+      },
+      "A": {
+        "books_lxml": 4988750.0,
+        "books_html": 6147979.25,
+        "parse_lxml": 3241904.714285714,
+        "parse_html": 4464991.8,
+        "lxml_extract": 4332326.333333333,
+        "parse_extract": 5537058.4,
+        "books_extract": 584475.0,
+        "extract": 1043633.35
+      },
+      "C": {
+        "books_lxml": 4890133.4,
+        "books_html": 6040375.0,
+        "parse_lxml": 3209666.714285714,
+        "parse_html": 4404916.8,
+        "lxml_extract": 4278812.5,
+        "parse_extract": 5475575.0,
+        "books_extract": 553613.9,
+        "extract": 1037989.6
+      },
+      "B": {
+        "books_lxml": 4076525.0,
+        "books_html": 5464968.75,
+        "parse_lxml": 2664428.5714285714,
+        "parse_html": 4081116.6,
+        "lxml_extract": 3183937.5,
+        "parse_extract": 4551733.4,
+        "books_extract": 342706.93333333335,
+        "extract": 462616.7
+      }
+    },
+    {
+      "A": {
+        "extract": 1041295.85,
+        "books_html": 6178197.75,
+        "parse_html": 4544250.0,
+        "parse_extract": 5517408.4,
+        "books_extract": 574611.1,
+        "parse_lxml": 3323196.4285714286,
+        "lxml_extract": 4304590.333333333,
+        "books_lxml": 4972083.2
+      },
+      "B": {
+        "extract": 471339.6,
+        "books_html": 5446614.5,
+        "parse_html": 4053433.4,
+        "parse_extract": 4598891.6,
+        "books_extract": 341915.26666666666,
+        "parse_lxml": 2661756.0,
+        "lxml_extract": 3114097.1666666665,
+        "books_lxml": 4019408.4
+      },
+      "D": {
+        "extract": 458610.4,
+        "books_html": 6968375.0,
+        "parse_html": 4171166.6,
+        "parse_extract": 4588358.4,
+        "books_extract": 315831.93333333335,
+        "parse_lxml": 2691779.714285714,
+        "lxml_extract": 3169555.5,
+        "books_lxml": 4050566.6
+      },
+      "C": {
+        "extract": 1036610.4,
+        "books_html": 6082437.5,
+        "parse_html": 4413991.6,
+        "parse_extract": 5492625.0,
+        "books_extract": 556430.5333333333,
+        "parse_lxml": 3424809.4285714286,
+        "lxml_extract": 4333097.166666667,
+        "books_lxml": 4968191.6
+      }
+    },
+    {
+      "B": {
+        "books_html": 5802593.75,
+        "parse_extract": 4679550.0,
+        "books_lxml": 4087041.6,
+        "books_extract": 353791.6666666667,
+        "extract": 473408.35,
+        "parse_lxml": 2674869.1428571427,
+        "parse_html": 4038741.6,
+        "lxml_extract": 3165326.3333333335
+      },
+      "C": {
+        "books_html": 6086218.75,
+        "parse_extract": 5479266.6,
+        "books_lxml": 5005950.0,
+        "books_extract": 548929.1666666666,
+        "extract": 1029012.5,
+        "parse_lxml": 3227631.0,
+        "parse_html": 4390958.4,
+        "lxml_extract": 4293083.333333333
+      },
+      "A": {
+        "books_html": 6241843.75,
+        "parse_extract": 5557641.6,
+        "books_lxml": 5038675.0,
+        "books_extract": 588127.7666666667,
+        "extract": 1029268.75,
+        "parse_lxml": 3254458.4285714286,
+        "parse_html": 4465683.4,
+        "lxml_extract": 4310708.333333333
+      },
+      "D": {
+        "books_html": 5447447.75,
+        "parse_extract": 4549475.0,
+        "books_lxml": 4065041.6,
+        "books_extract": 310181.93333333335,
+        "extract": 456706.25,
+        "parse_lxml": 2671410.714285714,
+        "parse_html": 4067291.8,
+        "lxml_extract": 3182166.6666666665
+      }
+    },
+    {
+      "C": {
+        "books_extract": 546454.1666666666,
+        "books_lxml": 4935458.4,
+        "books_html": 6091552.25,
+        "extract": 1021260.4,
+        "parse_extract": 5517350.0,
+        "lxml_extract": 4320319.5,
+        "parse_lxml": 3360178.5714285714,
+        "parse_html": 4451858.2
+      },
+      "D": {
+        "books_extract": 312543.06666666665,
+        "books_lxml": 4084941.8,
+        "books_html": 5502468.75,
+        "extract": 464056.25,
+        "parse_extract": 4706600.0,
+        "lxml_extract": 3169798.5,
+        "parse_lxml": 2696892.8571428573,
+        "parse_html": 4055941.6
+      },
+      "B": {
+        "books_extract": 343050.0,
+        "books_lxml": 4167433.4,
+        "books_html": 5505687.5,
+        "extract": 469614.55,
+        "parse_extract": 4580033.2,
+        "lxml_extract": 3189652.8333333335,
+        "parse_lxml": 2725762.0,
+        "parse_html": 4049825.0
+      },
+      "A": {
+        "books_extract": 578493.0666666667,
+        "books_lxml": 5031066.8,
+        "books_html": 6243198.0,
+        "extract": 1025370.8,
+        "parse_extract": 5491566.8,
+        "lxml_extract": 4279597.166666667,
+        "parse_lxml": 3226011.8571428573,
+        "parse_html": 4421483.2
+      }
+    },
+    {
+      "D": {
+        "books_html": 5457343.75,
+        "parse_lxml": 2710214.285714286,
+        "extract": 461056.25,
+        "parse_extract": 4576616.6,
+        "books_lxml": 4092633.4,
+        "lxml_extract": 3168402.8333333335,
+        "parse_html": 4084950.0,
+        "books_extract": 313125.0
+      },
+      "A": {
+        "books_html": 6206271.0,
+        "parse_lxml": 3249881.0,
+        "extract": 1040293.75,
+        "parse_extract": 5571516.8,
+        "books_lxml": 5035583.4,
+        "lxml_extract": 4308256.833333333,
+        "parse_html": 4458133.4,
+        "books_extract": 576445.8333333334
+      },
+      "C": {
+        "books_html": 7320531.25,
+        "parse_lxml": 3300523.714285714,
+        "extract": 1034527.1,
+        "parse_extract": 5480208.4,
+        "books_lxml": 4978750.0,
+        "lxml_extract": 4294381.833333333,
+        "parse_html": 4408566.6,
+        "books_extract": 583197.2333333333
+      },
+      "B": {
+        "books_html": 5659448.0,
+        "parse_lxml": 2792887.0,
+        "extract": 477216.65,
+        "parse_extract": 4711125.0,
+        "books_lxml": 4262750.0,
+        "lxml_extract": 3236638.8333333335,
+        "parse_html": 4449383.4,
+        "books_extract": 345459.73333333334
+      }
+    }
+  ],
+  "common": {
+    "bs4": "4.15.0",
+    "soupsieve": "4.1.5",
+    "lxml": [
+      6,
+      2,
+      1,
+      0
+    ],
+    "html_bytes": 21160,
+    "html_sha256": "2fa6f42eff1455bbe20206247faa04787761e67b0a91d61d2fa8ef1214c3ee24",
+    "loops": {
+      "parse_html": 5,
+      "parse_lxml": 7,
+      "extract": 20,
+      "parse_extract": 5,
+      "lxml_extract": 6,
+      "books_extract": 30,
+      "books_html": 4,
+      "books_lxml": 5
+    },
+    "sha256": {
+      "parse_html": "053b0f244f92431ffaece76780ac9e770ef5862daedee79a20728e53a648fa99",
+      "parse_lxml": "053b0f244f92431ffaece76780ac9e770ef5862daedee79a20728e53a648fa99",
+      "extract": "7b98d41a659358b673640d0306d97de0604a5fe471c1cb41c90ff73fa7504892",
+      "parse_extract": "7b98d41a659358b673640d0306d97de0604a5fe471c1cb41c90ff73fa7504892",
+      "lxml_extract": "7b98d41a659358b673640d0306d97de0604a5fe471c1cb41c90ff73fa7504892",
+      "books_extract": "d38bc9b7660cbc4b7f6737b26092f2b3bae8dfdafb37f01a3b353831bc352fed",
+      "books_html": "d38bc9b7660cbc4b7f6737b26092f2b3bae8dfdafb37f01a3b353831bc352fed",
+      "books_lxml": "d38bc9b7660cbc4b7f6737b26092f2b3bae8dfdafb37f01a3b353831bc352fed"
+    },
+    "books_bytes": 51294,
+    "books_sha256": "9fdd63da34161ebd13408d7a85105f83ec3c9f351c5d77cd0aa578790e121c1e"
+  },
+  "config": {
+    "CONFIG_ARGS": "'--with-openssl=/opt/homebrew/opt/openssl@3'",
+    "CC": "gcc",
+    "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall",
+    "Py_DEBUG": 0,
+    "Py_GIL_DISABLED": 0
+  },
+  "summary": {
+    "parse_html": {
+      "median_us": {
+        "A": 4480.4375,
+        "B": 4108.3666,
+        "C": 4441.4125,
+        "D": 4100.7792
+      },
+      "delta_pct": {
+        "python": {
+          "median": -1.2286478739935047,
+          "low": -2.7436284134972455,
+          "high": -0.2925920089713374,
+          "wins": 12
+        },
+        "classic_bs4": {
+          "median": -8.89149913533409,
+          "low": -10.10517026104879,
+          "high": -8.405735885188935,
+          "wins": 16
+        },
+        "modified_bs4": {
+          "median": -7.355918551155038,
+          "low": -8.893288649669929,
+          "high": -6.411861130735009,
+          "wins": 16
+        }
+      }
+    },
+    "parse_lxml": {
+      "median_us": {
+        "A": 3254.619142857143,
+        "B": 2724.7053571428573,
+        "C": 3297.577357142857,
+        "D": 2714.4553571428573
+      },
+      "delta_pct": {
+        "python": {
+          "median": -0.17999426963791199,
+          "low": -1.012101196280113,
+          "high": 3.0576886495897293,
+          "wins": 9
+        },
+        "classic_bs4": {
+          "median": -16.320388148925247,
+          "low": -17.809085549410486,
+          "high": -15.979334736817352,
+          "wins": 16
+        },
+        "modified_bs4": {
+          "median": -17.559203865758455,
+          "low": -19.739597172769297,
+          "high": -16.23276085936699,
+          "wins": 16
+        }
+      }
+    },
+    "extract": {
+      "median_us": {
+        "A": 1042.4646,
+        "B": 468.1875,
+        "C": 1036.2479250000001,
+        "D": 463.311475
+      },
+      "delta_pct": {
+        "python": {
+          "median": -0.5475540031119164,
+          "low": -0.8314754729885299,
+          "high": -0.02489631595247177,
+          "wins": 12
+        },
+        "classic_bs4": {
+          "median": -54.79136647861289,
+          "low": -55.67248785217529,
+          "high": -54.2005145845776,
+          "wins": 16
+        },
+        "modified_bs4": {
+          "median": -55.127528286551254,
+          "low": -55.562338967558055,
+          "high": -54.183839487001876,
+          "wins": 16
+        }
+      }
+    },
+    "parse_extract": {
+      "median_us": {
+        "A": 5564.579199999999,
+        "B": 4588.270800000001,
+        "C": 5519.554099999999,
+        "D": 4601.2417
+      },
+      "delta_pct": {
+        "python": {
+          "median": -0.7797918923526437,
+          "low": -1.6388427654027593,
+          "high": 0.46950535136893734,
+          "wins": 10
+        },
+        "classic_bs4": {
+          "median": -17.22991508264237,
+          "low": -17.963059244169898,
+          "high": -16.59878925628292,
+          "wins": 16
+        },
+        "modified_bs4": {
+          "median": -16.232152405388906,
+          "low": -16.994698013781928,
+          "high": -15.651384718022,
+          "wins": 16
+        }
+      }
+    },
+    "lxml_extract": {
+      "median_us": {
+        "A": 4316.322916666666,
+        "B": 3195.65625,
+        "C": 4325.191,
+        "D": 3182.9791666666665
+      },
+      "delta_pct": {
+        "python": {
+          "median": -0.0135596216090772,
+          "low": -1.153840024100361,
+          "high": 0.6622426555341621,
+          "wins": 8
+        },
+        "classic_bs4": {
+          "median": -26.238376312162643,
+          "low": -26.578443227261538,
+          "high": -25.607079082619364,
+          "wins": 16
+        },
+        "modified_bs4": {
+          "median": -26.425138330439086,
+          "low": -27.022587268993835,
+          "high": -25.876895005532152,
+          "wins": 16
+        }
+      }
+    },
+    "books_extract": {
+      "median_us": {
+        "A": 578.5208333333333,
+        "B": 343.0715333333333,
+        "C": 552.1562666666666,
+        "D": 315.29653333333334
+      },
+      "delta_pct": {
+        "python": {
+          "median": -4.872044154810329,
+          "low": -6.01144542279306,
+          "high": -3.999947554357719,
+          "wins": 15
+        },
+        "classic_bs4": {
+          "median": -40.55071654546568,
+          "low": -41.364997077149,
+          "high": -40.22315163263137,
+          "wins": 16
+        },
+        "modified_bs4": {
+          "median": -42.9434436435552,
+          "low": -43.431791241754105,
+          "high": -42.39809025125274,
+          "wins": 16
+        }
+      }
+    },
+    "books_html": {
+      "median_us": {
+        "A": 6192.234375,
+        "B": 5515.572875,
+        "C": 6125.140625,
+        "D": 5514.776
+      },
+      "delta_pct": {
+        "python": {
+          "median": -1.6501041551827855,
+          "low": -2.428975502619013,
+          "high": 0.30333705972511726,
+          "wins": 11
+        },
+        "classic_bs4": {
+          "median": -10.594369204324106,
+          "low": -11.841369920540334,
+          "high": -9.295219081786321,
+          "wins": 16
+        },
+        "modified_bs4": {
+          "median": -10.367985636869214,
+          "low": -11.050912728290708,
+          "high": -9.665390321070566,
+          "wins": 14
+        }
+      }
+    },
+    "books_lxml": {
+      "median_us": {
+        "A": 5026.7084,
+        "B": 4133.8125,
+        "C": 4972.241599999999,
+        "D": 4088.7875999999997
+      },
+      "delta_pct": {
+        "python": {
+          "median": -1.3603589044041742,
+          "low": -1.9767797544474996,
+          "high": 1.6406611503855917,
+          "wins": 11
+        },
+        "classic_bs4": {
+          "median": -17.385874640851384,
+          "low": -17.82115679906927,
+          "high": -16.553205098917168,
+          "wins": 16
+        },
+        "modified_bs4": {
+          "median": -17.798625300443035,
+          "low": -18.57997478949226,
+          "high": -17.35799561802275,
+          "wins": 16
+        }
+      }
+    }
+  }
+}

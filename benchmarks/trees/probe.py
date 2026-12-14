@@ -1,4 +1,4 @@
-"""Count setup calls, MEM/OBJ requests and traced bytes in separate passes."""
+"""Count constructor calls, MEM/OBJ requests and traced bytes in separate passes."""
 import argparse
 import gc
 import json
@@ -13,17 +13,25 @@ from tempfile import TemporaryDirectory
 import tracemalloc
 
 
-def measure(counter):
-    from bs4 import NavigableString, PageElement
-    from bs4.element import XMLAttributeDict
-    from tree_workload import cases
+def measure(counter, find_only=False):
     from workload import digest
 
-    calls = {
-        "setup": PageElement.setup.__code__,
-        "string_new": NavigableString.__new__.__code__,
-        "xml_attr_write": XMLAttributeDict.__setitem__.__code__,
-    }
+    if find_only:
+        from bs4.element import ResultSet, SoupStrainer
+        from find_workload import cases
+        calls = {
+            "SoupStrainer": SoupStrainer.__init__.__code__,
+            "ResultSet": ResultSet.__init__.__code__,
+        }
+    else:
+        from bs4 import NavigableString, PageElement
+        from bs4.element import XMLAttributeDict
+        from tree_workload import cases
+        calls = {
+            "setup": PageElement.setup.__code__,
+            "string_new": NavigableString.__new__.__code__,
+            "xml_attr_write": XMLAttributeDict.__setitem__.__code__,
+        }
     for key, (fn, _) in cases().items():
         if key == "parse_extract":
             continue
@@ -60,6 +68,7 @@ def measure(counter):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--find", action="store_true", help="measure the find() workloads")
     for key in ("counter", "deps", "upstream", "candidate", "output"):
         p.add_argument(key, type=Path)
     args = p.parse_args()
@@ -75,6 +84,8 @@ def main():
         for label in ("upstream", "candidate"):
             cmd = [sys.executable, "-I", "-S", __file__, "worker", tmp,
                    str(getattr(args, label).resolve()), str(args.deps.resolve())]
+            if args.find:
+                cmd.append("--find")
             runs[label] = json.loads(subprocess.check_output(cmd))
         for case, before in runs["upstream"].items():
             after = runs["candidate"][case]
@@ -86,8 +97,8 @@ def main():
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["worker"]:
-        sys.path[:0] = [str(Path(__file__).resolve().parents[1]), *sys.argv[2:]]
+        sys.path[:0] = [str(Path(__file__).resolve().parents[1]), *sys.argv[2:5]]
         import _m02count
-        print(json.dumps(dict(measure(_m02count))))
+        print(json.dumps(dict(measure(_m02count, "--find" in sys.argv[5:]))))
     else:
         main()

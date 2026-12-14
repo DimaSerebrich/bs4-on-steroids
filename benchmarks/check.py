@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 
-def probe():
+def probe(find_only=False):
     from bs4 import BeautifulSoup, SoupStrainer, Tag
 
     docs = {
@@ -36,6 +36,23 @@ def probe():
 
         names = ("a", "b", "x:a", "y:a", "missing", True, None, b"a", re.compile("a$"),
                  ["a", "b"], SoupStrainer("a"), lambda tag: tag.name == "b")
+        if find_only:
+            # Exercise literal, presence, shorthand and compound rules. Keep
+            # the earlier search prototype's observation set independent.
+            queries = [
+                {}, {"attrs": {}}, {"attrs": "hot"}, {"attrs": {"class_": "hot"}},
+                {"attrs": {"id": "1"}}, {"attrs": {"class": "red"}, "class_": "hot"},
+                {"id": "1", "class_": "hot"}, {"id": ["1", "5"]},
+            ]
+            for key in ("class_", "id", "unknown", "string"):
+                for rule in (True, False, None, "", "1", "t", "c", "hot", "hot red", "red"):
+                    queries.append({key: rule})
+            for node in (tree, main, main.find("b")):
+                for name in (*names, "", False):
+                    for recursive in (False, True):
+                        for filters in queries:
+                            yield snapshot(node.find(name, recursive=recursive, **filters))
+            continue
         for node in (main, main.find("b")):
             for name in names:
                 for recursive in (False, True):
@@ -67,6 +84,7 @@ def probe():
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--find", action="store_true", help="run the find() matrix only")
     p.add_argument("deps", type=Path)
     p.add_argument("sources", type=Path, nargs="+")
     args = p.parse_args()
@@ -74,6 +92,8 @@ def main():
     for source in args.sources:
         cmd = [sys.executable, "-I", "-S", __file__, "worker",
                str(source.resolve()), str(args.deps.resolve())]
+        if args.find:
+            cmd.append("--find")
         output = subprocess.check_output(cmd)
         values = json.loads(output)
         if reference is not None and reference != values:
@@ -86,7 +106,7 @@ def main():
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["worker"]:
-        sys.path[:0] = sys.argv[2:]
-        print(json.dumps(list(probe())))
+        sys.path[:0] = sys.argv[2:4]
+        print(json.dumps(list(probe("--find" in sys.argv[4:]))))
     else:
         main()
