@@ -1,5 +1,7 @@
 # Measuring find_all() on CPython 3.15.3
 
+This report records an earlier optimization experiment. [Compare the official release with the current fork on standard CPython](../stock/README.md).
+
 The [new search implementation](https://github.com/DimaSerebrich/bs4-on-steroids/commit/8afbfe372e430100f1feb21757e47c2c4df47ab3) fills a `ResultSet` directly. It checks simple attribute values without building temporary lists for scalar values. This report separates the latest improvement from the combined effect of the fork.
 
 | Experiment | Before (A and C) | After (B and D) |
@@ -7,7 +9,7 @@ The [new search implementation](https://github.com/DimaSerebrich/bs4-on-steroids
 | `find_all` | [Previous fork](https://github.com/DimaSerebrich/bs4-on-steroids/commit/f7cd1b1188541ecf36cec457d67dcfcf8479bbfe), including the parser and `find()` changes | [Current fork](https://github.com/DimaSerebrich/bs4-on-steroids/commit/8afbfe372e430100f1feb21757e47c2c4df47ab3) |
 | `combined` | [Beautiful Soup 4.15.0](https://git.launchpad.net/beautifulsoup/tag/?h=4.15.0) | Same current fork |
 
-A and B run on stock CPython. C and D use Python on Steroids. The raw JSON uses `upstream` for the before column in both experiments. Each time column gives median microseconds before → after. **Negative changes mean less time.** Percentages are medians of 32 within-block changes. They may differ from ratios of the displayed medians. Brackets give distribution-free intervals for the median change with at least 95% nominal coverage per comparison, using binomial order statistics. The charts display savings as positive percentages.
+A and B run on stock CPython. C and D use Python on Steroids. The raw JSON uses `upstream` for the before column in both experiments. Each time column gives median microseconds before → after. **Negative changes mean less time.** Percentages are medians of 32 within-block changes. They may differ from ratios of the displayed medians. Brackets give distribution-free intervals for the median change with at least 95% nominal coverage per comparison, using binomial order statistics.
 
 ## What find_all() saves
 
@@ -28,8 +30,6 @@ A and B run on stock CPython. C and D use Python on Steroids. The raw JSON uses 
 | `find_all(True)` | 48.72 → 44.43 | −7.64% [−9.65, −6.43] | 47.98 → 45.22 | −5.85% [−7.66, −4.43] |
 | Extract 100 products | 471.69 → 338.86 | −27.86% [−28.38, −27.47] | 468.06 → 337.55 | −27.77% [−28.02, −27.48] |
 
-![Time saved by the new multiple-result search](find_all.svg)
-
 [Blocks 1–16](find_all-samples.json) · [Blocks 17–32](find_all-repeat.json)
 
 ## Full fork compared with Beautiful Soup 4.15.0
@@ -46,8 +46,6 @@ The first two rows measure parsing alone. Extraction alone starts from a previou
 | 20 books · extract | 580.70 → 237.01 | −59.23% [−59.44, −58.83] | 551.49 → 211.27 | −61.74% [−62.06, −61.54] |
 | 20 books · html.parser + extract | 6,223.93 → 5,431.85 | −12.38% [−13.69, −11.72] | 6,185.64 → 5,380.77 | −12.58% [−12.89, −12.16] |
 | 20 books · lxml + extract | 5,025.99 → 4,056.79 | −19.18% [−19.65, −18.84] | 4,987.27 → 4,002.56 | −19.36% [−20.65, −18.33] |
-
-![Time saved when reading two catalogues](combined.svg)
 
 The [example function](../../examples/books.py) reads 20 full titles, prices and absolute links. Both parsers produced the same rows. The page was downloaded once and read before the timers started. The local copy was 51,294 bytes with SHA-256 `9fdd63da34161ebd13408d7a85105f83ec3c9f351c5d77cd0aa578790e121c1e`. The runner records this hash because the site can change. Network and disk latency are excluded.
 
@@ -135,4 +133,4 @@ for suite in find_all combined; do
 done
 ```
 
-To run offline with the synthetic data, omit the `curl` command and the `--books "$lab/books.html"` option. To rebuild both SVG charts from the published JSON files, run `python benchmarks/find_all/charts.py`.
+To run offline with the synthetic data, omit the `curl` command and the `--books "$lab/books.html"` option.

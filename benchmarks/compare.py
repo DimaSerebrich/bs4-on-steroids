@@ -1,4 +1,4 @@
-"""Run matched upstream/fork comparisons on two CPython 3.15 builds."""
+"""Compare two BS4 revisions on stock CPython 3.15 or on both builds."""
 
 import argparse
 import gc
@@ -96,9 +96,11 @@ def summarize(data):
         k += 1
     summary = {}
     for case in data["common"]["loops"]:
-        times = {v: median(r[v][case] for r in rows) / 1000 for v in "ABCD"}
+        times = {v: median(r[v][case] for r in rows) / 1000 for v in data["variants"]}
         changes = {}
         for label, (a, b) in PAIRS.items():
+            if b not in times:
+                continue
             values = sorted(100 * (r[b][case] / r[a][case] - 1) for r in rows)
             changes[label] = {"median": median(values), "low": values[k],
                               "high": values[-1-k], "wins": sum(v < 0 for v in values)}
@@ -118,8 +120,12 @@ def pooled(paths):
 
 
 def report(paths):
-    print("Case                  A µs      B µs      C µs      D µs    A→C %     A→B %     C→D %")
-    for key, row in pooled(paths).items():
+    rows = pooled(paths)
+    if len(next(iter(rows.values()))["median_us"]) == 2:
+        print("Case              Release µs   Fork µs  Change %")
+    else:
+        print("Case                  A µs      B µs      C µs      D µs    A→C %     A→B %     C→D %")
+    for key, row in rows.items():
         times = " ".join(f"{t:9.2f}" for t in row["median_us"].values())
         deltas = " ".join(f"{d['median']:+9.2f}" for d in row["delta_pct"].values())
         print(f"{key:17}{times}{deltas}")
@@ -127,8 +133,11 @@ def report(paths):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    for name in ("classic", "modified", "deps", "upstream", "candidate", "output"):
+    for name in ("classic", "deps", "upstream", "candidate", "output"):
         p.add_argument("--" + name, required=True, type=Path)
+    mode = p.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--modified", type=Path, help="also compare on this second CPython build")
+    mode.add_argument("--stock-only", action="store_true", help="alternate the two libraries on --classic")
     p.add_argument("--suite", choices=("search", "tree", "find", "find_all", "combined"),
                    default="search")
     p.add_argument("--books", type=Path, help="local Books to Scrape HTML for --suite combined")
@@ -139,16 +148,21 @@ def main():
         p.error("--books requires --suite combined")
     if args.rounds < 8 or args.rounds % 4:
         p.error("Use a multiple of four rounds, at least eight")
-    if args.classic.samefile(args.modified):
+    if args.modified and args.classic.samefile(args.modified):
         p.error("Choose distinct builds")
+    orders = ("AB", "BA") if args.stock_only else ORDERS
+    variants = {"A": "classic/upstream", "B": "classic/candidate"}
+    if args.modified:
+        variants.update(C="modified/upstream", D="modified/candidate")
     data = {
-        "variants": {"A": "classic/upstream", "B": "classic/candidate",
-                     "C": "modified/upstream", "D": "modified/candidate"},
+        "variants": variants,
         "bs4_sha256": {k: fingerprint(getattr(args, k) / "bs4")
                        for k in ("upstream", "candidate")},
         "interpreters": {}, "orders": [], "samples_ns": [],
     }
     for label in ("classic", "modified"):
+        if getattr(args, label) is None:
+            continue
         binary = getattr(args, label).resolve()
         rev = binary.parent.parent / "rev"
         data["interpreters"][label] = {
@@ -157,7 +171,7 @@ def main():
         }
     for i in range(args.rounds):
         seed = args.seed + i
-        order = ORDERS[i % 4]
+        order = orders[i % len(orders)]
         data["orders"].append(dict(seed=seed, order=order))
         row = {}
         for variant in order:

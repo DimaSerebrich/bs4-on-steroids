@@ -2,15 +2,15 @@
 
 A faster fork of [Beautiful Soup 4.15.0](https://www.crummy.com/software/BeautifulSoup/bs4/) for building HTML and XML trees, finding one element and collecting matches. Keep using `from bs4 import BeautifulSoup` with the parsers you already use.
 
-[Install](#install) · [Scrape 20 books](#scrape-20-books) · [How find_all works](#how-find_all-works) · [Reproduce the benchmarks](benchmarks/find_all/README.md#reproduce)
+[Install](#install) · [Scrape 20 books](#scrape-20-books) · [find_all()](#how-find_all-works) · [find()](#first-match-with-find) · [Reproduce the benchmarks](benchmarks/stock/README.md#reproduce)
 
-## What changed for a scraper?
+## Beautiful Soup 4.15.0 vs BS4 on Steroids
 
-On a saved page from [Books to Scrape](https://books.toscrape.com/), extracting 20 titles, prices and links from an existing tree took **59.23% less time on stock CPython 3.15.3** and **61.74% less on [Python on Steroids](https://github.com/DimaSerebrich/python-on-steroids)**. Including the cost of building the tree with `html.parser`, the reductions were **12.38% and 12.58%**.
+**All charts use the same standard CPython 3.15.3 interpreter.** The two time columns compare the official Beautiful Soup release with this fork. Lower times are better. The green bars show the percentage of time saved by the fork.
 
-![Elapsed time saved when parsing and reading the synthetic catalogue and a Books to Scrape page, compared with Beautiful Soup 4.15.0.](benchmarks/find_all/combined.svg)
+![Library comparison on CPython 3.15.3. Extracting 100 products took 1.047 ms with Beautiful Soup and 0.340 ms with BS4 on Steroids.](benchmarks/stock/combined.svg)
 
-Each bar compares the fork with the official release **on the same interpreter**. A longer bar means more time saved. The 100-product page is a fixed synthetic catalogue. The book page is the one used in the example below. Both inputs were in memory, so the figures exclude network latency.
+On the [Books to Scrape](https://books.toscrape.com/) page used below, extracting 20 titles, prices and links from a parsed tree took **59.02% less time**. Including the cost of building the tree, the reduction was **11.77% with html.parser** and **19.56% with lxml**. Both the book page and the synthetic 100-product catalogue were in memory. Network latency is excluded.
 
 ## Install
 
@@ -51,33 +51,23 @@ Tipping the Velvet | £53.74 | https://books.toscrape.com/catalogue/tipping-the-
 
 ## How find_all works
 
-On the 100-product page, `soup.find_all("article", class_="sale")` finds 25 products. The previous fork called the general matcher for 1,109 nodes. The new scan checks the name first, reads the attribute on 100 matching tags and writes the 25 hits directly into one `ResultSet`. It keeps the query in `result.source` and stops as soon as a positive limit is reached.
+On the 100-product catalogue, `soup.find_all("article", class_="sale")` returns 25 products. The search took **255.31 µs with Beautiful Soup 4.15.0** and **96.98 µs with BS4 on Steroids**.
 
-![Time saved by find_all on eight queries, including a class token, an ID, a regular expression and a limit.](benchmarks/find_all/find_all.svg)
+![find_all on CPython 3.15.3. The fork saved 61.86% for sale items and 58.17% for links with an href.](benchmarks/stock/find_all.svg)
 
-This chart isolates the latest change against the [previous fork](https://github.com/DimaSerebrich/bs4-on-steroids/commit/f7cd1b1188541ecf36cec457d67dcfcf8479bbfe), which already includes the parser and `find()` improvements. On stock Python, the sale query dropped from **252.90 to 95.48 µs**. Collecting all links with an `href` took **91.90 µs**, down from **222.84 µs**.
+The fork checks the tag name first, reads the class on the 100 article tags and writes matches directly into one `ResultSet`. It preserves `result.source` and stops at a positive limit. For multiple attributes, callbacks and regular expressions, a literal tag name narrows the candidates before the general matcher checks the attributes.
 
-For multiple attributes, callbacks and regular expressions, a literal tag name narrows the candidates before the general matcher checks the attributes. Custom filters retain control of their own searches. [See call stacks, allocation counts and compatibility checks](benchmarks/find_all/README.md).
+## First match with find()
 
-## Earlier improvements
+For simple names, a single literal attribute or exact nonempty text, `find()` returns the first match directly. This avoids constructing a `SoupStrainer` and a `ResultSet` for a single answer.
 
-| Operation | Change | Report |
-| --- | --- | --- |
-| `BeautifulSoup(markup, parser)` | Initialize ordinary text nodes once and reduce temporary collections during attribute handling. | [Tree construction](benchmarks/trees/README.md) |
-| `tag.find(...)` | Return the first simple match directly, skipping the filter and result collection. | [First-match timings and profiles](benchmarks/find/README.md) |
-
-<details>
-<summary>View the earlier measurements for find()</summary>
-
-![Time saved by the direct first-match scan compared with the same tree builder before that change.](benchmarks/find/find.svg)
-
-</details>
+![find on CPython 3.15.3. Looking up the last product by ID took 408.55 µs with Beautiful Soup and 120.30 µs with BS4 on Steroids.](benchmarks/stock/find.svg)
 
 ## Verification
 
-We used an Apple M4 and 32 paired blocks per experiment with stock CPython 3.15.3 and [Python on Steroids M06](https://github.com/DimaSerebrich/python-on-steroids/commit/777ca6524f34fc777c2b362b611124d39671e64a). The charts show median percentage reductions. Results depend on the page, parser and query.
+The charts use 32 paired measurements per workload on an Apple M4. Both libraries processed identical inputs and returned matching results. We calculate the percentage saved for each pair before taking the median, so it can differ slightly from the ratio of the displayed times. [See the raw data and reproduce the charts](benchmarks/stock/README.md).
 
-Each interpreter passed **921 tests** with seven upstream skips. Across four parsers, **96,768 `find_all()` comparisons** matched the original release per interpreter. [Inspect the raw measurements and reproduce the tests](benchmarks/find_all/README.md).
+The measured fork passed **921 tests** with seven upstream skips. Across four parsers, 96,768 `find_all()` comparisons matched the original release. Earlier reports cover [tree construction](benchmarks/trees/README.md), [first-match searches](benchmarks/find/README.md) and [attribute matching](benchmarks/find_all/README.md).
 
 ## Credits and support
 

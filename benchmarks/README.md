@@ -1,6 +1,6 @@
 # Beautiful Soup search prototype on CPython 3.15.3
 
-For the current fork, see [find_all and complete catalogue timings](find_all/README.md), [first-match searches](find/README.md) and [tree construction](trees/README.md). The results below document the original experimental branch.
+See [Beautiful Soup 4.15.0 vs BS4 on Steroids on standard CPython](stock/README.md) for the current comparison. Earlier reports cover [attribute matching](find_all/README.md), [first-match searches](find/README.md) and [tree construction](trees/README.md). The results below document the original experimental branch.
 
 Finding the last tag by name took **53.62% less time on stock Python and 54.26% less on Python on Steroids** with the [search prototype](https://github.com/DimaSerebrich/bs4-on-steroids/commit/651a91858d0bb574267e686a4c63b66e961b56a0). Extracting 100 products from a parsed tree took **10.71% and 12.73% less time**. Building the tree dominates the complete job. The smaller changes for parsing plus extraction varied across runs.
 

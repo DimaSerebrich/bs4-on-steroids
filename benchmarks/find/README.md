@@ -1,5 +1,7 @@
 # First-match searches on CPython 3.15.3
 
+This report records an earlier optimization experiment. [Compare the official release with the current fork on standard CPython](../stock/README.md).
+
 [`Tag.find`](https://github.com/DimaSerebrich/bs4-on-steroids/blob/85a3f9e05127017dab08d6975225bda6596b1c84/bs4/element.py#L3125) returns the first match on the original iterator, without constructing a `SoupStrainer` or `ResultSet` for simple queries. Two experiments distinguish the effect of this change from the total gain since Beautiful Soup 4.15.0.
 
 | Experiment | Before (A and C) | After (B and D) |
@@ -7,7 +9,7 @@
 | `find` | [Previous fork with the same parser](https://github.com/DimaSerebrich/bs4-on-steroids/commit/9d07d65381ab7ad5524d89bb436ee49e51930d22) | [Direct first match](https://github.com/DimaSerebrich/bs4-on-steroids/commit/85a3f9e05127017dab08d6975225bda6596b1c84) |
 | `combined` | [Upstream 4.15.0](https://git.launchpad.net/beautifulsoup/tag/?h=4.15.0) | Same revision with both [tree construction](../trees/README.md) and `find()` improvements |
 
-A and B use stock CPython. C and D use Python on Steroids. The raw files call the comparison baseline `upstream` in both experiments. Each table shows median microseconds before → after. **Negative changes mean less time.** Each change is the median of 32 within-block percentages and may differ from the ratio of the displayed medians. Brackets give distribution-free intervals for the median change using binomial order statistics with at least 95% nominal coverage per comparison. The charts show the same changes as positive time savings.
+A and B use stock CPython. C and D use Python on Steroids. The raw files call the comparison baseline `upstream` in both experiments. Each table shows median microseconds before → after. **Negative changes mean less time.** Each change is the median of 32 within-block percentages and may differ from the ratio of the displayed medians. Brackets give distribution-free intervals for the median change using binomial order statistics with at least 95% nominal coverage per comparison.
 
 ## Isolating find()
 
@@ -25,8 +27,6 @@ The [100-card catalogue](../workload.py) contains 21,160 UTF-8 bytes. The [queri
 | `find(re.compile("^footer$"))` | 229.56 → 228.55 | −0.55% [−1.31, +0.06] | 230.92 → 229.68 | −0.57% [−2.00, +0.31] |
 | Extract 100 products | 1,037.81 → 465.50 | −54.97% [−55.53, −54.57] | 1,034.66 → 463.67 | −55.28% [−55.56, −54.63] |
 | Parse + extract 100 products | 5,195.90 → 4,621.54 | −10.93% [−11.36, −10.09] | 5,202.10 → 4,580.75 | −11.11% [−12.38, −10.53] |
-
-![Elapsed time saved for each simple query](find.svg)
 
 The regular expression still uses the general matcher. Both timing intervals for that control include zero. Reading the full catalogue from a parsed tree includes one `find_all`, 200 `find` calls, attribute access and text extraction. With a fresh tree on every iteration, the incremental improvement from `find` alone was 10.93% on stock and 11.11% on modified Python.
 
@@ -46,8 +46,6 @@ HTML denotes the built-in `html.parser` backend. The lxml rows use its HTML buil
 | 20 books · extract | 579.48 → 343.42 | −40.41% [−40.95, −40.09] | 550.29 → 316.43 | −42.30% [−42.81, −41.95] |
 | 20 books · HTML + extract | 6,201.38 → 5,540.15 | −10.24% [−10.95, −9.89] | 6,162.20 → 5,504.64 | −10.44% [−11.21, −9.87] |
 | 20 books · lxml + extract | 5,011.30 → 4,143.58 | −17.59% [−17.97, −16.76] | 4,952.62 → 4,100.62 | −17.56% [−18.01, −17.17] |
-
-![Elapsed time saved when reading 100 products and 20 books](combined.svg)
 
 HTTP and file I/O were outside the timers. The first page measured 51,294 bytes with SHA-256 `9fdd63da34161ebd13408d7a85105f83ec3c9f351c5d77cd0aa578790e121c1e`. A later download can differ. The runner records the input digest and checks the two parsers return the same 20 rows. The page is not redistributed.
 
@@ -124,4 +122,4 @@ for suite in find combined; do
 done
 ```
 
-To run offline with the synthetic data, omit the `curl` command and the `--books "$lab/books.html"` option. To rebuild both SVG charts from the published JSON files, run `python benchmarks/find/charts.py`.
+To run offline with the synthetic data, omit the `curl` command and the `--books "$lab/books.html"` option.

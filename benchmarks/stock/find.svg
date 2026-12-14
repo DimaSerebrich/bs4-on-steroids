@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="590" viewBox="0 0 1024 590" role="img" aria-labelledby="title desc">
+<title id="title">First match with find()</title>
+<desc id="desc">Median run times for Beautiful Soup 4.15.0 and BS4 on Steroids on CPython 3.15.3. Each bar shows the percentage of time saved by the fork.</desc>
+<rect width="1024" height="590" rx="16" fill="#f7f9fc"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="41" text-anchor="start" fill="#132942" font-size="27" font-weight="700">First match with find()</text>
+<text x="994" y="40" text-anchor="end" fill="#475d75" font-size="18" font-weight="700">CPython 3.15.3</text>
+<text x="28" y="70" text-anchor="start" fill="#475d75" font-size="17" font-weight="400">Median time per operation  ·  32 paired runs  ·  100 products in a parsed tree</text>
+<text x="28" y="109" text-anchor="start" fill="#475d75" font-size="17" font-weight="700">Operation</text>
+<text x="518" y="109" text-anchor="end" fill="#132942" font-size="17" font-weight="700">Beautiful Soup 4.15.0</text>
+<text x="710" y="109" text-anchor="end" fill="#006954" font-size="17" font-weight="700">BS4 on Steroids</text>
+<text x="755" y="109" text-anchor="start" fill="#475d75" font-size="17" font-weight="700">Time saved</text>
+<path d="M28 123H996" stroke="#d9e3ee"/>
+<text x="28" y="150" text-anchor="start" fill="#132942" font-size="18" font-weight="700">find(&quot;title&quot;)</text>
+<text x="28" y="171" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">Near the start of the document</text>
+<text x="518" y="162" text-anchor="end" fill="#132942" font-size="20" font-weight="400">3.31 µs</text>
+<text x="710" y="162" text-anchor="end" fill="#006954" font-size="20" font-weight="700">0.95 µs</text>
+<rect x="755" y="149" width="147" height="12" rx="5" fill="#e0e8ef"/>
+<rect x="755" y="149" width="104.82" height="12" rx="5" fill="#006954"/>
+<text x="994" y="162" text-anchor="end" fill="#006954" font-size="18" font-weight="700">71.31%</text>
+<path d="M28 187H996" stroke="#d9e3ee"/>
+<text x="28" y="214" text-anchor="start" fill="#132942" font-size="18" font-weight="700">find(&quot;footer&quot;)</text>
+<text x="28" y="235" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">Near the end of the document</text>
+<text x="518" y="226" text-anchor="end" fill="#132942" font-size="20" font-weight="400">147.72 µs</text>
+<text x="710" y="226" text-anchor="end" fill="#006954" font-size="20" font-weight="700">64.33 µs</text>
+<rect x="755" y="213" width="147" height="12" rx="5" fill="#e0e8ef"/>
+<rect x="755" y="213" width="83.09" height="12" rx="5" fill="#006954"/>
+<text x="994" y="226" text-anchor="end" fill="#006954" font-size="18" font-weight="700">56.52%</text>
+<path d="M28 251H996" stroke="#d9e3ee"/>
+<text x="28" y="278" text-anchor="start" fill="#132942" font-size="18" font-weight="700">find(&quot;aside&quot;)</text>
+<text x="28" y="299" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">No match</text>
+<text x="518" y="290" text-anchor="end" fill="#132942" font-size="20" font-weight="400">148.44 µs</text>
+<text x="710" y="290" text-anchor="end" fill="#006954" font-size="20" font-weight="700">64.36 µs</text>
+<rect x="755" y="277" width="147" height="12" rx="5" fill="#e0e8ef"/>
+<rect x="755" y="277" width="83.15" height="12" rx="5" fill="#006954"/>
+<text x="994" y="290" text-anchor="end" fill="#006954" font-size="18" font-weight="700">56.57%</text>
+<path d="M28 315H996" stroke="#d9e3ee"/>
+<text x="28" y="342" text-anchor="start" fill="#132942" font-size="18" font-weight="700">find(id=&quot;p99&quot;)</text>
+<text x="28" y="363" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">The last product</text>
+<text x="518" y="354" text-anchor="end" fill="#132942" font-size="20" font-weight="400">408.55 µs</text>
+<text x="710" y="354" text-anchor="end" fill="#006954" font-size="20" font-weight="700">120.30 µs</text>
+<rect x="755" y="341" width="147" height="12" rx="5" fill="#e0e8ef"/>
+<rect x="755" y="341" width="103.78" height="12" rx="5" fill="#006954"/>
+<text x="994" y="354" text-anchor="end" fill="#006954" font-size="18" font-weight="700">70.60%</text>
+<path d="M28 379H996" stroke="#d9e3ee"/>
+<text x="28" y="406" text-anchor="start" fill="#132942" font-size="18" font-weight="700">find(&quot;span&quot;, class_=&quot;price&quot;)</text>
+<text x="28" y="427" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">Price within one product</text>
+<text x="518" y="418" text-anchor="end" fill="#132942" font-size="20" font-weight="400">4.21 µs</text>
+<text x="710" y="418" text-anchor="end" fill="#006954" font-size="20" font-weight="700">0.94 µs</text>
+<rect x="755" y="405" width="147" height="12" rx="5" fill="#e0e8ef"/>
+<rect x="755" y="405" width="114.05" height="12" rx="5" fill="#006954"/>
+<text x="994" y="418" text-anchor="end" fill="#006954" font-size="18" font-weight="700">77.59%</text>
+<path d="M28 443H996" stroke="#d9e3ee"/>
+<text x="28" y="470" text-anchor="start" fill="#132942" font-size="18" font-weight="700">find(&quot;h2&quot;, recursive=False)</text>
+<text x="28" y="491" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">Direct child of one product</text>
+<text x="518" y="482" text-anchor="end" fill="#132942" font-size="20" font-weight="400">2.38 µs</text>
+<text x="710" y="482" text-anchor="end" fill="#006954" font-size="20" font-weight="700">0.37 µs</text>
+<rect x="755" y="469" width="147" height="12" rx="5" fill="#e0e8ef"/>
+<rect x="755" y="469" width="124.31" height="12" rx="5" fill="#006954"/>
+<text x="994" y="482" text-anchor="end" fill="#006954" font-size="18" font-weight="700">84.56%</text>
+<path d="M28 507H996" stroke="#d9e3ee"/>
+<text x="28" y="534" text-anchor="start" fill="#132942" font-size="18" font-weight="700">find(string=&quot;Кінець&quot;)</text>
+<text x="28" y="555" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">Exact text in the footer</text>
+<text x="518" y="546" text-anchor="end" fill="#132942" font-size="20" font-weight="400">186.35 µs</text>
+<text x="710" y="546" text-anchor="end" fill="#006954" font-size="20" font-weight="700">50.39 µs</text>
+<rect x="755" y="533" width="147" height="12" rx="5" fill="#e0e8ef"/>
+<rect x="755" y="533" width="107.26" height="12" rx="5" fill="#006954"/>
+<text x="994" y="546" text-anchor="end" fill="#006954" font-size="18" font-weight="700">72.97%</text>
+</g></svg>
