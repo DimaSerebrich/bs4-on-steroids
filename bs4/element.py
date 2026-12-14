@@ -3122,7 +3122,28 @@ class Tag(PageElement):
         :param string: A filter on the `Tag.string` attribute.
         :kwargs: Additional filters on attribute values.
         """
-        tags = self._find_all(name, attrs, string, 1, self._generator_for_recursive(recursive), **kwargs)
+        find_all = self._find_all
+        generator = self._generator_for_recursive(recursive)
+        # A first match needs neither a reusable filter nor a ResultSet.
+        # Leave custom search implementations and mappings in control.
+        if getattr(find_all, "__func__", None) is PageElement._find_all:
+            no_attrs = attrs is None or (type(attrs) is dict and not attrs)
+            if string is None and (
+                name is None or name is True or (type(name) is str and ":" not in name)
+            ):
+                if no_attrs and not kwargs:
+                    return _find_tag(generator, True if name is None else name)
+                rule = _single_attribute(attrs, kwargs)
+                if rule is not None:
+                    return _find_tag(generator, name, *rule)
+            elif name is None and no_attrs and not kwargs and type(string) is str and string:
+                # An empty string has special backwards-compatible rules.
+                for node in generator:
+                    if isinstance(node, NavigableString) and node and string == node:
+                        return node
+                return None
+
+        tags = find_all(name, attrs, string, 1, generator, **kwargs)
         if tags:
             return tags[0]
         return None
@@ -3366,7 +3387,71 @@ class Tag(PageElement):
         return self.has_attr(key)
 
 
+def _single_attribute(
+    attrs: Optional[_StrainableAttributes],
+    kwargs: _StrainableAttributes,
+) -> Optional[Tuple[str, Union[str, bool]]]:
+    """Recognize one literal rule without merging two sources of filters."""
+    if type(attrs) is str and not kwargs:
+        return "class", attrs
+    if attrs is not None and type(attrs) is not dict:
+        return None
+    filters = attrs or kwargs
+    if len(filters) != 1 or (attrs and kwargs):
+        return None
+    key, value = next(iter(filters.items()))
+    if type(key) is not str or (type(value) is not str and type(value) is not bool):
+        return None
+    if kwargs:
+        # Preserve warnings and duplicate-argument errors. Only keyword
+        # arguments translate class_ to class.
+        if key in ("text", "_class", "limit", "generator"):
+            return None
+        if key == "class_":
+            key = "class"
+    return key, value
+
+
+def _find_tag(
+    generator: Iterator[PageElement],
+    name: Optional[Union[str, bool]],
+    key: Optional[str] = None,
+    expected: Union[str, bool] = True,
+) -> Optional[Tag]:
+    """Scan for a local tag name and at most one literal attribute rule."""
+    for tag in generator:
+        if not isinstance(tag, Tag) or not tag:
+            continue
+        if name is True:
+            if tag.name is None and not tag.prefix:
+                continue
+        elif name is not None and name != tag.name:
+            continue
+        if key is None:
+            return tag
+        value = tag.get(key, None)
+        if isinstance(value, list):
+            # As in SoupStrainer, try individual tokens before the joined
+            # value. Even an empty list can match the empty string.
+            for item in value:
+                if _literal_attribute_matches(item, expected):
+                    return tag
+            if len(value) == 1:
+                continue
+            value = " ".join(value)
+        if _literal_attribute_matches(value, expected):
+            return tag
+    return None
+
+
+def _literal_attribute_matches(value: Optional[str], expected: Union[str, bool]) -> bool:
+    if type(expected) is bool:
+        return (value is not None) is expected
+    return expected == value
+
+
 _PageElementT = TypeVar("_PageElementT", bound=PageElement)
+
 
 class ResultSet(List[_PageElementT], Generic[_PageElementT]):
     """A ResultSet is a list of `PageElement` objects, gathered as the result
