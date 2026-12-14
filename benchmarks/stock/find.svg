@@ -14,56 +14,56 @@
 <text x="28" y="150" text-anchor="start" fill="#132942" font-size="18" font-weight="700">find(&quot;title&quot;)</text>
 <text x="28" y="171" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">Near the start of the document</text>
 <text x="518" y="162" text-anchor="end" fill="#132942" font-size="20" font-weight="400">3.31 µs</text>
-<text x="710" y="162" text-anchor="end" fill="#006954" font-size="20" font-weight="700">0.95 µs</text>
+<text x="710" y="162" text-anchor="end" fill="#006954" font-size="20" font-weight="700">0.97 µs</text>
 <rect x="755" y="149" width="147" height="12" rx="5" fill="#e0e8ef"/>
-<rect x="755" y="149" width="104.82" height="12" rx="5" fill="#006954"/>
-<text x="994" y="162" text-anchor="end" fill="#006954" font-size="18" font-weight="700">71.31%</text>
+<rect x="755" y="149" width="104.15" height="12" rx="5" fill="#006954"/>
+<text x="994" y="162" text-anchor="end" fill="#006954" font-size="18" font-weight="700">70.85%</text>
 <path d="M28 187H996" stroke="#d9e3ee"/>
 <text x="28" y="214" text-anchor="start" fill="#132942" font-size="18" font-weight="700">find(&quot;footer&quot;)</text>
 <text x="28" y="235" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">Near the end of the document</text>
-<text x="518" y="226" text-anchor="end" fill="#132942" font-size="20" font-weight="400">147.72 µs</text>
-<text x="710" y="226" text-anchor="end" fill="#006954" font-size="20" font-weight="700">64.33 µs</text>
+<text x="518" y="226" text-anchor="end" fill="#132942" font-size="20" font-weight="400">149.72 µs</text>
+<text x="710" y="226" text-anchor="end" fill="#006954" font-size="20" font-weight="700">64.67 µs</text>
 <rect x="755" y="213" width="147" height="12" rx="5" fill="#e0e8ef"/>
-<rect x="755" y="213" width="83.09" height="12" rx="5" fill="#006954"/>
-<text x="994" y="226" text-anchor="end" fill="#006954" font-size="18" font-weight="700">56.52%</text>
+<rect x="755" y="213" width="83.06" height="12" rx="5" fill="#006954"/>
+<text x="994" y="226" text-anchor="end" fill="#006954" font-size="18" font-weight="700">56.50%</text>
 <path d="M28 251H996" stroke="#d9e3ee"/>
 <text x="28" y="278" text-anchor="start" fill="#132942" font-size="18" font-weight="700">find(&quot;aside&quot;)</text>
 <text x="28" y="299" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">No match</text>
-<text x="518" y="290" text-anchor="end" fill="#132942" font-size="20" font-weight="400">148.44 µs</text>
-<text x="710" y="290" text-anchor="end" fill="#006954" font-size="20" font-weight="700">64.36 µs</text>
+<text x="518" y="290" text-anchor="end" fill="#132942" font-size="20" font-weight="400">148.21 µs</text>
+<text x="710" y="290" text-anchor="end" fill="#006954" font-size="20" font-weight="700">64.64 µs</text>
 <rect x="755" y="277" width="147" height="12" rx="5" fill="#e0e8ef"/>
-<rect x="755" y="277" width="83.15" height="12" rx="5" fill="#006954"/>
-<text x="994" y="290" text-anchor="end" fill="#006954" font-size="18" font-weight="700">56.57%</text>
+<rect x="755" y="277" width="83.21" height="12" rx="5" fill="#006954"/>
+<text x="994" y="290" text-anchor="end" fill="#006954" font-size="18" font-weight="700">56.61%</text>
 <path d="M28 315H996" stroke="#d9e3ee"/>
 <text x="28" y="342" text-anchor="start" fill="#132942" font-size="18" font-weight="700">find(id=&quot;p99&quot;)</text>
 <text x="28" y="363" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">The last product</text>
-<text x="518" y="354" text-anchor="end" fill="#132942" font-size="20" font-weight="400">408.55 µs</text>
-<text x="710" y="354" text-anchor="end" fill="#006954" font-size="20" font-weight="700">120.30 µs</text>
+<text x="518" y="354" text-anchor="end" fill="#132942" font-size="20" font-weight="400">410.16 µs</text>
+<text x="710" y="354" text-anchor="end" fill="#006954" font-size="20" font-weight="700">118.93 µs</text>
 <rect x="755" y="341" width="147" height="12" rx="5" fill="#e0e8ef"/>
-<rect x="755" y="341" width="103.78" height="12" rx="5" fill="#006954"/>
-<text x="994" y="354" text-anchor="end" fill="#006954" font-size="18" font-weight="700">70.60%</text>
+<rect x="755" y="341" width="104.70" height="12" rx="5" fill="#006954"/>
+<text x="994" y="354" text-anchor="end" fill="#006954" font-size="18" font-weight="700">71.22%</text>
 <path d="M28 379H996" stroke="#d9e3ee"/>
 <text x="28" y="406" text-anchor="start" fill="#132942" font-size="18" font-weight="700">find(&quot;span&quot;, class_=&quot;price&quot;)</text>
 <text x="28" y="427" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">Price within one product</text>
-<text x="518" y="418" text-anchor="end" fill="#132942" font-size="20" font-weight="400">4.21 µs</text>
+<text x="518" y="418" text-anchor="end" fill="#132942" font-size="20" font-weight="400">4.22 µs</text>
 <text x="710" y="418" text-anchor="end" fill="#006954" font-size="20" font-weight="700">0.94 µs</text>
 <rect x="755" y="405" width="147" height="12" rx="5" fill="#e0e8ef"/>
-<rect x="755" y="405" width="114.05" height="12" rx="5" fill="#006954"/>
-<text x="994" y="418" text-anchor="end" fill="#006954" font-size="18" font-weight="700">77.59%</text>
+<rect x="755" y="405" width="114.18" height="12" rx="5" fill="#006954"/>
+<text x="994" y="418" text-anchor="end" fill="#006954" font-size="18" font-weight="700">77.67%</text>
 <path d="M28 443H996" stroke="#d9e3ee"/>
 <text x="28" y="470" text-anchor="start" fill="#132942" font-size="18" font-weight="700">find(&quot;h2&quot;, recursive=False)</text>
 <text x="28" y="491" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">Direct child of one product</text>
 <text x="518" y="482" text-anchor="end" fill="#132942" font-size="20" font-weight="400">2.38 µs</text>
-<text x="710" y="482" text-anchor="end" fill="#006954" font-size="20" font-weight="700">0.37 µs</text>
+<text x="710" y="482" text-anchor="end" fill="#006954" font-size="20" font-weight="700">0.38 µs</text>
 <rect x="755" y="469" width="147" height="12" rx="5" fill="#e0e8ef"/>
 <rect x="755" y="469" width="124.31" height="12" rx="5" fill="#006954"/>
-<text x="994" y="482" text-anchor="end" fill="#006954" font-size="18" font-weight="700">84.56%</text>
+<text x="994" y="482" text-anchor="end" fill="#006954" font-size="18" font-weight="700">84.57%</text>
 <path d="M28 507H996" stroke="#d9e3ee"/>
 <text x="28" y="534" text-anchor="start" fill="#132942" font-size="18" font-weight="700">find(string=&quot;Кінець&quot;)</text>
 <text x="28" y="555" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">Exact text in the footer</text>
-<text x="518" y="546" text-anchor="end" fill="#132942" font-size="20" font-weight="400">186.35 µs</text>
-<text x="710" y="546" text-anchor="end" fill="#006954" font-size="20" font-weight="700">50.39 µs</text>
+<text x="518" y="546" text-anchor="end" fill="#132942" font-size="20" font-weight="400">185.60 µs</text>
+<text x="710" y="546" text-anchor="end" fill="#006954" font-size="20" font-weight="700">50.48 µs</text>
 <rect x="755" y="533" width="147" height="12" rx="5" fill="#e0e8ef"/>
-<rect x="755" y="533" width="107.26" height="12" rx="5" fill="#006954"/>
-<text x="994" y="546" text-anchor="end" fill="#006954" font-size="18" font-weight="700">72.97%</text>
+<rect x="755" y="533" width="106.83" height="12" rx="5" fill="#006954"/>
+<text x="994" y="546" text-anchor="end" fill="#006954" font-size="18" font-weight="700">72.68%</text>
 </g></svg>

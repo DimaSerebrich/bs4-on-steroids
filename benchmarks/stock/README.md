@@ -1,6 +1,6 @@
 # Beautiful Soup 4.15.0 vs BS4 on Steroids
 
-The three [README charts](../../README.md) compare the [official 4.15.0 release](https://github.com/DimaSerebrich/bs4-on-steroids/tree/4.15.0) with [BS4 on Steroids at 8afbfe3](https://github.com/DimaSerebrich/bs4-on-steroids/commit/8afbfe372e430100f1feb21757e47c2c4df47ab3). Both libraries ran on the same unmodified CPython 3.15.3 executable.
+The three [README charts](../../README.md) compare the [official 4.15.0 release](https://github.com/DimaSerebrich/bs4-on-steroids/tree/4.15.0) with [BS4 on Steroids at f160303](https://github.com/DimaSerebrich/bs4-on-steroids/commit/f160303697f52e79662ba9c25f715b453c5a3cfa). Both libraries ran on the same unmodified CPython 3.15.3 executable.
 
 | Workload | Figure | Measurements | Source |
 | --- | --- | --- | --- |
@@ -12,7 +12,7 @@ The three [README charts](../../README.md) compare the [official 4.15.0 release]
 
 The time columns give the median duration of one operation for each library. The bars run from 0% to 100% and show the median percentage saved across pairs. For each pair the calculation is `100 × (1 − fork time / release time)`. Ratios of the displayed medians can differ slightly. The command-line report uses signed changes, so a negative number means less time.
 
-The JSON files include every case, including controls omitted from the figures. For example, `find()` with a compiled tag-name regex showed no clear change. Its paired median was +0.05%, with an interval from −0.51% to +1.06%. The `find_all()` regex case instead tests an attribute on a literal tag name.
+The JSON files include every case, including controls omitted from the figures. For example, `find()` with a compiled tag-name regex showed no clear change. Its paired median was −0.70%, with an interval from −2.10% to +0.20%. The `find_all()` regex case tests an attribute on a literal tag name. See the [traversal report](../walk/README.md) for comparisons against the previous fork and the official release on both interpreter builds.
 
 ## Inputs and method
 
@@ -29,7 +29,7 @@ set -e
 lab=$(mktemp -d)
 mkdir "$lab/release" "$lab/fork"
 git archive 4.15.0 bs4 | tar -xf - -C "$lab/release"
-git archive 8afbfe372e430100f1feb21757e47c2c4df47ab3 bs4 | tar -xf - -C "$lab/fork"
+git archive f160303697f52e79662ba9c25f715b453c5a3cfa bs4 | tar -xf - -C "$lab/fork"
 uv pip install --python-version 3.15 --only-binary :all: --target "$lab/deps" -r benchmarks/requirements.txt
 curl -fsSL --max-time 30 https://books.toscrape.com/ -o "$lab/books.html"
 

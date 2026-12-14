@@ -16,7 +16,15 @@ import tracemalloc
 def measure(counter, suite):
     from workload import digest
 
-    if suite == "find_all":
+    if suite == "walk":
+        from bs4.element import ResultSet, SoupStrainer, Tag
+        from walk_workload import cases
+        calls = {
+            "descendants": Tag.descendants.fget.__code__,
+            "SoupStrainer": SoupStrainer.__init__.__code__,
+            "ResultSet": ResultSet.__init__.__code__,
+        }
+    elif suite == "find_all":
         from bs4.element import ResultSet, SoupStrainer
         from find_all_workload import cases
         calls = {
@@ -81,6 +89,7 @@ def main():
     group = p.add_mutually_exclusive_group()
     group.add_argument("--find", dest="suite", action="store_const", const="find")
     group.add_argument("--find-all", dest="suite", action="store_const", const="find_all")
+    group.add_argument("--walk", dest="suite", action="store_const", const="walk")
     p.set_defaults(suite="tree")
     for key in ("counter", "deps", "upstream", "candidate", "output"):
         p.add_argument(key, type=Path)

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="718" viewBox="0 0 1024 718" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="782" viewBox="0 0 1024 782" role="img" aria-labelledby="title desc">
 <title id="title">Collecting matches with find_all()</title>
 <desc id="desc">Median run times for Beautiful Soup 4.15.0 and BS4 on Steroids on CPython 3.15.3. Each bar shows the percentage of time saved by the fork.</desc>
-<rect width="1024" height="718" rx="16" fill="#f7f9fc"/>
+<rect width="1024" height="782" rx="16" fill="#f7f9fc"/>
 <g font-family="Arial, Helvetica, sans-serif">
 <text x="28" y="41" text-anchor="start" fill="#132942" font-size="27" font-weight="700">Collecting matches with find_all()</text>
 <text x="994" y="40" text-anchor="end" fill="#475d75" font-size="18" font-weight="700">CPython 3.15.3</text>
@@ -11,75 +11,83 @@
 <text x="710" y="109" text-anchor="end" fill="#006954" font-size="17" font-weight="700">BS4 on Steroids</text>
 <text x="755" y="109" text-anchor="start" fill="#475d75" font-size="17" font-weight="700">Time saved</text>
 <path d="M28 123H996" stroke="#d9e3ee"/>
-<text x="28" y="150" text-anchor="start" fill="#132942" font-size="18" font-weight="700">class_=&quot;sale&quot;</text>
-<text x="28" y="171" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">25 of 100 product cards</text>
-<text x="518" y="162" text-anchor="end" fill="#132942" font-size="20" font-weight="400">255.31 µs</text>
-<text x="710" y="162" text-anchor="end" fill="#006954" font-size="20" font-weight="700">96.98 µs</text>
+<text x="28" y="150" text-anchor="start" fill="#132942" font-size="18" font-weight="700">find_all(True)</text>
+<text x="28" y="171" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">All 606 tags in document order</text>
+<text x="518" y="162" text-anchor="end" fill="#132942" font-size="20" font-weight="400">48.58 µs</text>
+<text x="710" y="162" text-anchor="end" fill="#006954" font-size="20" font-weight="700">32.55 µs</text>
 <rect x="755" y="149" width="147" height="12" rx="5" fill="#e0e8ef"/>
-<rect x="755" y="149" width="90.94" height="12" rx="5" fill="#006954"/>
-<text x="994" y="162" text-anchor="end" fill="#006954" font-size="18" font-weight="700">61.86%</text>
+<rect x="755" y="149" width="47.90" height="12" rx="5" fill="#006954"/>
+<text x="994" y="162" text-anchor="end" fill="#006954" font-size="18" font-weight="700">32.59%</text>
 <path d="M28 187H996" stroke="#d9e3ee"/>
-<text x="28" y="214" text-anchor="start" fill="#132942" font-size="18" font-weight="700">class_=&quot;product sale&quot;</text>
-<text x="28" y="235" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">Full class list, in order</text>
-<text x="518" y="226" text-anchor="end" fill="#132942" font-size="20" font-weight="400">263.03 µs</text>
-<text x="710" y="226" text-anchor="end" fill="#006954" font-size="20" font-weight="700">98.93 µs</text>
+<text x="28" y="214" text-anchor="start" fill="#132942" font-size="18" font-weight="700">find_all(&quot;a&quot;)</text>
+<text x="28" y="235" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">All 100 links</text>
+<text x="518" y="226" text-anchor="end" fill="#132942" font-size="20" font-weight="400">54.81 µs</text>
+<text x="710" y="226" text-anchor="end" fill="#006954" font-size="20" font-weight="700">28.54 µs</text>
 <rect x="755" y="213" width="147" height="12" rx="5" fill="#e0e8ef"/>
-<rect x="755" y="213" width="91.76" height="12" rx="5" fill="#006954"/>
-<text x="994" y="226" text-anchor="end" fill="#006954" font-size="18" font-weight="700">62.42%</text>
+<rect x="755" y="213" width="69.73" height="12" rx="5" fill="#006954"/>
+<text x="994" y="226" text-anchor="end" fill="#006954" font-size="18" font-weight="700">47.43%</text>
 <path d="M28 251H996" stroke="#d9e3ee"/>
-<text x="28" y="278" text-anchor="start" fill="#132942" font-size="18" font-weight="700">id=&quot;p99&quot;</text>
-<text x="28" y="299" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">One match, no tag name</text>
-<text x="518" y="290" text-anchor="end" fill="#132942" font-size="20" font-weight="400">419.05 µs</text>
-<text x="710" y="290" text-anchor="end" fill="#006954" font-size="20" font-weight="700">126.17 µs</text>
+<text x="28" y="278" text-anchor="start" fill="#132942" font-size="18" font-weight="700">class_=&quot;sale&quot;</text>
+<text x="28" y="299" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">25 of 100 product cards</text>
+<text x="518" y="290" text-anchor="end" fill="#132942" font-size="20" font-weight="400">250.38 µs</text>
+<text x="710" y="290" text-anchor="end" fill="#006954" font-size="20" font-weight="700">50.33 µs</text>
 <rect x="755" y="277" width="147" height="12" rx="5" fill="#e0e8ef"/>
-<rect x="755" y="277" width="102.39" height="12" rx="5" fill="#006954"/>
-<text x="994" y="290" text-anchor="end" fill="#006954" font-size="18" font-weight="700">69.66%</text>
+<rect x="755" y="277" width="117.60" height="12" rx="5" fill="#006954"/>
+<text x="994" y="290" text-anchor="end" fill="#006954" font-size="18" font-weight="700">80.00%</text>
 <path d="M28 315H996" stroke="#d9e3ee"/>
-<text x="28" y="342" text-anchor="start" fill="#132942" font-size="18" font-weight="700">href=True</text>
-<text x="28" y="363" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">All links with an href attribute</text>
-<text x="518" y="354" text-anchor="end" fill="#132942" font-size="20" font-weight="400">223.85 µs</text>
-<text x="710" y="354" text-anchor="end" fill="#006954" font-size="20" font-weight="700">93.12 µs</text>
+<text x="28" y="342" text-anchor="start" fill="#132942" font-size="18" font-weight="700">class_=&quot;product sale&quot;</text>
+<text x="28" y="363" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">Full class list, in order</text>
+<text x="518" y="354" text-anchor="end" fill="#132942" font-size="20" font-weight="400">259.76 µs</text>
+<text x="710" y="354" text-anchor="end" fill="#006954" font-size="20" font-weight="700">52.59 µs</text>
 <rect x="755" y="341" width="147" height="12" rx="5" fill="#e0e8ef"/>
-<rect x="755" y="341" width="85.52" height="12" rx="5" fill="#006954"/>
-<text x="994" y="354" text-anchor="end" fill="#006954" font-size="18" font-weight="700">58.17%</text>
+<rect x="755" y="341" width="117.20" height="12" rx="5" fill="#006954"/>
+<text x="994" y="354" text-anchor="end" fill="#006954" font-size="18" font-weight="700">79.73%</text>
 <path d="M28 379H996" stroke="#d9e3ee"/>
-<text x="28" y="406" text-anchor="start" fill="#132942" font-size="18" font-weight="700">class_=&quot;sale&quot;, limit=5</text>
-<text x="28" y="427" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">First five sale items</text>
-<text x="518" y="418" text-anchor="end" fill="#132942" font-size="20" font-weight="400">45.52 µs</text>
-<text x="710" y="418" text-anchor="end" fill="#006954" font-size="20" font-weight="700">19.37 µs</text>
+<text x="28" y="406" text-anchor="start" fill="#132942" font-size="18" font-weight="700">id=&quot;p99&quot;</text>
+<text x="28" y="427" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">One match, no tag name</text>
+<text x="518" y="418" text-anchor="end" fill="#132942" font-size="20" font-weight="400">411.16 µs</text>
+<text x="710" y="418" text-anchor="end" fill="#006954" font-size="20" font-weight="700">84.74 µs</text>
 <rect x="755" y="405" width="147" height="12" rx="5" fill="#e0e8ef"/>
-<rect x="755" y="405" width="84.67" height="12" rx="5" fill="#006954"/>
-<text x="994" y="418" text-anchor="end" fill="#006954" font-size="18" font-weight="700">57.60%</text>
+<rect x="755" y="405" width="116.70" height="12" rx="5" fill="#006954"/>
+<text x="994" y="418" text-anchor="end" fill="#006954" font-size="18" font-weight="700">79.39%</text>
 <path d="M28 443H996" stroke="#d9e3ee"/>
-<text x="28" y="470" text-anchor="start" fill="#132942" font-size="18" font-weight="700">class_=&quot;title&quot;, href=True</text>
-<text x="28" y="491" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">Two attributes on the same link</text>
-<text x="518" y="482" text-anchor="end" fill="#132942" font-size="20" font-weight="400">258.28 µs</text>
-<text x="710" y="482" text-anchor="end" fill="#006954" font-size="20" font-weight="700">147.44 µs</text>
+<text x="28" y="470" text-anchor="start" fill="#132942" font-size="18" font-weight="700">href=True</text>
+<text x="28" y="491" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">All links with an href attribute</text>
+<text x="518" y="482" text-anchor="end" fill="#132942" font-size="20" font-weight="400">221.16 µs</text>
+<text x="710" y="482" text-anchor="end" fill="#006954" font-size="20" font-weight="700">41.41 µs</text>
 <rect x="755" y="469" width="147" height="12" rx="5" fill="#e0e8ef"/>
-<rect x="755" y="469" width="62.98" height="12" rx="5" fill="#006954"/>
-<text x="994" y="482" text-anchor="end" fill="#006954" font-size="18" font-weight="700">42.84%</text>
+<rect x="755" y="469" width="119.56" height="12" rx="5" fill="#006954"/>
+<text x="994" y="482" text-anchor="end" fill="#006954" font-size="18" font-weight="700">81.33%</text>
 <path d="M28 507H996" stroke="#d9e3ee"/>
-<text x="28" y="534" text-anchor="start" fill="#132942" font-size="18" font-weight="700">href=pattern</text>
-<text x="28" y="555" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">Compiled regular expression</text>
-<text x="518" y="546" text-anchor="end" fill="#132942" font-size="20" font-weight="400">235.97 µs</text>
-<text x="710" y="546" text-anchor="end" fill="#006954" font-size="20" font-weight="700">137.33 µs</text>
+<text x="28" y="534" text-anchor="start" fill="#132942" font-size="18" font-weight="700">class_=&quot;sale&quot;, limit=5</text>
+<text x="28" y="555" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">First five sale items</text>
+<text x="518" y="546" text-anchor="end" fill="#132942" font-size="20" font-weight="400">45.10 µs</text>
+<text x="710" y="546" text-anchor="end" fill="#006954" font-size="20" font-weight="700">18.73 µs</text>
 <rect x="755" y="533" width="147" height="12" rx="5" fill="#e0e8ef"/>
-<rect x="755" y="533" width="61.61" height="12" rx="5" fill="#006954"/>
-<text x="994" y="546" text-anchor="end" fill="#006954" font-size="18" font-weight="700">41.91%</text>
+<rect x="755" y="533" width="86.14" height="12" rx="5" fill="#006954"/>
+<text x="994" y="546" text-anchor="end" fill="#006954" font-size="18" font-weight="700">58.60%</text>
 <path d="M28 571H996" stroke="#d9e3ee"/>
-<text x="28" y="598" text-anchor="start" fill="#132942" font-size="18" font-weight="700">find_all(&quot;a&quot;)</text>
-<text x="28" y="619" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">All 100 links</text>
-<text x="518" y="610" text-anchor="end" fill="#132942" font-size="20" font-weight="400">54.79 µs</text>
-<text x="710" y="610" text-anchor="end" fill="#006954" font-size="20" font-weight="700">52.17 µs</text>
+<text x="28" y="598" text-anchor="start" fill="#132942" font-size="18" font-weight="700">class_=&quot;title&quot;, href=True</text>
+<text x="28" y="619" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">Two attributes on the same link</text>
+<text x="518" y="610" text-anchor="end" fill="#132942" font-size="20" font-weight="400">256.09 µs</text>
+<text x="710" y="610" text-anchor="end" fill="#006954" font-size="20" font-weight="700">94.47 µs</text>
 <rect x="755" y="597" width="147" height="12" rx="5" fill="#e0e8ef"/>
-<rect x="755" y="597" width="8.27" height="12" rx="5" fill="#006954"/>
-<text x="994" y="610" text-anchor="end" fill="#006954" font-size="18" font-weight="700">5.62%</text>
+<rect x="755" y="597" width="92.49" height="12" rx="5" fill="#006954"/>
+<text x="994" y="610" text-anchor="end" fill="#006954" font-size="18" font-weight="700">62.92%</text>
 <path d="M28 635H996" stroke="#d9e3ee"/>
-<text x="28" y="662" text-anchor="start" fill="#132942" font-size="18" font-weight="700">find_all(&quot;a&quot;, limit=10)</text>
-<text x="28" y="683" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">First ten links</text>
-<text x="518" y="674" text-anchor="end" fill="#132942" font-size="20" font-weight="400">20.10 µs</text>
-<text x="710" y="674" text-anchor="end" fill="#006954" font-size="20" font-weight="700">10.14 µs</text>
+<text x="28" y="662" text-anchor="start" fill="#132942" font-size="18" font-weight="700">href=pattern</text>
+<text x="28" y="683" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">Compiled regular expression</text>
+<text x="518" y="674" text-anchor="end" fill="#132942" font-size="20" font-weight="400">233.80 µs</text>
+<text x="710" y="674" text-anchor="end" fill="#006954" font-size="20" font-weight="700">85.15 µs</text>
 <rect x="755" y="661" width="147" height="12" rx="5" fill="#e0e8ef"/>
-<rect x="755" y="661" width="71.93" height="12" rx="5" fill="#006954"/>
-<text x="994" y="674" text-anchor="end" fill="#006954" font-size="18" font-weight="700">48.93%</text>
+<rect x="755" y="661" width="93.80" height="12" rx="5" fill="#006954"/>
+<text x="994" y="674" text-anchor="end" fill="#006954" font-size="18" font-weight="700">63.81%</text>
+<path d="M28 699H996" stroke="#d9e3ee"/>
+<text x="28" y="726" text-anchor="start" fill="#132942" font-size="18" font-weight="700">find_all(&quot;a&quot;, limit=10)</text>
+<text x="28" y="747" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">First ten links</text>
+<text x="518" y="738" text-anchor="end" fill="#132942" font-size="20" font-weight="400">19.64 µs</text>
+<text x="710" y="738" text-anchor="end" fill="#006954" font-size="20" font-weight="700">10.10 µs</text>
+<rect x="755" y="725" width="147" height="12" rx="5" fill="#e0e8ef"/>
+<rect x="755" y="725" width="72.38" height="12" rx="5" fill="#006954"/>
+<text x="994" y="738" text-anchor="end" fill="#006954" font-size="18" font-weight="700">49.24%</text>
 </g></svg>

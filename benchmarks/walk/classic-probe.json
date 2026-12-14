@@ -1,0 +1,806 @@
+{
+  "upstream": {
+    "all_tags": {
+      "sha256": "1bf07f9066380537bb97d582ecfdc3e810d2c353e150bd566225610d1a3c0913",
+      "calls": {
+        "descendants": 1110,
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          67,
+          7696,
+          8184
+        ],
+        [
+          65,
+          7648,
+          8136
+        ],
+        [
+          65,
+          7600,
+          8088
+        ],
+        [
+          65,
+          7528,
+          8016
+        ],
+        [
+          65,
+          7480,
+          7968
+        ]
+      ],
+      "median": {
+        "requests": 65,
+        "live_bytes": 7600,
+        "peak_bytes": 8088
+      }
+    },
+    "name": {
+      "sha256": "f8c52923dc0173ba3b9c10f547d3865e483b8f7acc1b55df6d3195c2d81bd8fa",
+      "calls": {
+        "descendants": 1110,
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          54,
+          2992,
+          3384
+        ],
+        [
+          53,
+          2992,
+          3384
+        ],
+        [
+          53,
+          2992,
+          3384
+        ],
+        [
+          53,
+          2992,
+          3384
+        ],
+        [
+          53,
+          2992,
+          3384
+        ]
+      ],
+      "median": {
+        "requests": 53,
+        "live_bytes": 2992,
+        "peak_bytes": 3384
+      }
+    },
+    "miss": {
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "calls": {
+        "descendants": 1110,
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          43,
+          2128,
+          2560
+        ],
+        [
+          42,
+          2128,
+          2560
+        ],
+        [
+          42,
+          2128,
+          2560
+        ],
+        [
+          42,
+          2128,
+          2560
+        ],
+        [
+          42,
+          2128,
+          2560
+        ]
+      ],
+      "median": {
+        "requests": 42,
+        "live_bytes": 2128,
+        "peak_bytes": 2560
+      }
+    },
+    "class": {
+      "sha256": "22965188694c183dbe3c82afbbe04b83992f876abc19973fba93ae9d771bef51",
+      "calls": {
+        "descendants": 1110,
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          215,
+          3496,
+          3968
+        ],
+        [
+          214,
+          3480,
+          3952
+        ],
+        [
+          214,
+          3464,
+          3936
+        ],
+        [
+          214,
+          3440,
+          3912
+        ],
+        [
+          214,
+          3424,
+          3896
+        ]
+      ],
+      "median": {
+        "requests": 214,
+        "live_bytes": 3464,
+        "peak_bytes": 3936
+      }
+    },
+    "href": {
+      "sha256": "f8c52923dc0173ba3b9c10f547d3865e483b8f7acc1b55df6d3195c2d81bd8fa",
+      "calls": {
+        "descendants": 1110,
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          70,
+          3920,
+          4320
+        ],
+        [
+          69,
+          3912,
+          4312
+        ],
+        [
+          69,
+          3912,
+          4312
+        ],
+        [
+          69,
+          3912,
+          4312
+        ],
+        [
+          69,
+          3912,
+          4312
+        ]
+      ],
+      "median": {
+        "requests": 69,
+        "live_bytes": 3912,
+        "peak_bytes": 4312
+      }
+    },
+    "subtree": {
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "calls": {
+        "descendants": 1101,
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          42,
+          2064,
+          2560
+        ],
+        [
+          41,
+          2064,
+          2560
+        ],
+        [
+          41,
+          2064,
+          2560
+        ],
+        [
+          41,
+          2064,
+          2560
+        ],
+        [
+          41,
+          2064,
+          2560
+        ]
+      ],
+      "median": {
+        "requests": 41,
+        "live_bytes": 2064,
+        "peak_bytes": 2560
+      }
+    },
+    "wide": {
+      "sha256": "446de465ceba7a207387ed1aac79c61f1e8b0b00b4d2a60c7992cf0995a22ae8",
+      "calls": {
+        "descendants": 1001,
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          71,
+          10928,
+          11320
+        ],
+        [
+          70,
+          10928,
+          11320
+        ],
+        [
+          70,
+          10928,
+          11320
+        ],
+        [
+          70,
+          10928,
+          11320
+        ],
+        [
+          70,
+          10928,
+          11320
+        ]
+      ],
+      "median": {
+        "requests": 70,
+        "live_bytes": 10928,
+        "peak_bytes": 11320
+      }
+    },
+    "deep": {
+      "sha256": "86ad9ace204e3ce37b10beb87d8e771cb45843b086283f4215858ef770ef72a6",
+      "calls": {
+        "descendants": 1202,
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          44,
+          2160,
+          2560
+        ],
+        [
+          43,
+          2160,
+          2560
+        ],
+        [
+          43,
+          2160,
+          2560
+        ],
+        [
+          43,
+          2160,
+          2560
+        ],
+        [
+          43,
+          2160,
+          2560
+        ]
+      ],
+      "median": {
+        "requests": 43,
+        "live_bytes": 2160,
+        "peak_bytes": 2560
+      }
+    },
+    "limit": {
+      "sha256": "91e2b90510c564d9453f84348952326ee51cb6bb8768171c2e6bbea74ebb7b75",
+      "calls": {
+        "descendants": 110,
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          46,
+          2256,
+          2648
+        ],
+        [
+          45,
+          2256,
+          2648
+        ],
+        [
+          45,
+          2256,
+          2648
+        ],
+        [
+          45,
+          2256,
+          2648
+        ],
+        [
+          45,
+          2256,
+          2648
+        ]
+      ],
+      "median": {
+        "requests": 45,
+        "live_bytes": 2256,
+        "peak_bytes": 2648
+      }
+    },
+    "direct": {
+      "sha256": "fac3e87acfd88c8faddec0e807fcdb2fb566a529cfa465a8e165c2da7c472f23",
+      "calls": {
+        "descendants": 0,
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          54,
+          2928,
+          3440
+        ],
+        [
+          53,
+          2928,
+          3440
+        ],
+        [
+          53,
+          2928,
+          3440
+        ],
+        [
+          53,
+          2928,
+          3440
+        ],
+        [
+          53,
+          2928,
+          3440
+        ]
+      ],
+      "median": {
+        "requests": 53,
+        "live_bytes": 2928,
+        "peak_bytes": 3440
+      }
+    }
+  },
+  "candidate": {
+    "all_tags": {
+      "sha256": "1bf07f9066380537bb97d582ecfdc3e810d2c353e150bd566225610d1a3c0913",
+      "calls": {
+        "descendants": 0,
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          60,
+          7416,
+          7416
+        ],
+        [
+          58,
+          7368,
+          7368
+        ],
+        [
+          58,
+          7320,
+          7320
+        ],
+        [
+          58,
+          7248,
+          7248
+        ],
+        [
+          58,
+          7200,
+          7200
+        ]
+      ],
+      "median": {
+        "requests": 58,
+        "live_bytes": 7320,
+        "peak_bytes": 7320
+      }
+    },
+    "name": {
+      "sha256": "f8c52923dc0173ba3b9c10f547d3865e483b8f7acc1b55df6d3195c2d81bd8fa",
+      "calls": {
+        "descendants": 0,
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          46,
+          2656,
+          2656
+        ],
+        [
+          45,
+          2656,
+          2656
+        ],
+        [
+          45,
+          2656,
+          2656
+        ],
+        [
+          45,
+          2656,
+          2656
+        ],
+        [
+          45,
+          2656,
+          2656
+        ]
+      ],
+      "median": {
+        "requests": 45,
+        "live_bytes": 2656,
+        "peak_bytes": 2656
+      }
+    },
+    "miss": {
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "calls": {
+        "descendants": 0,
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          35,
+          1792,
+          1824
+        ],
+        [
+          34,
+          1792,
+          1824
+        ],
+        [
+          34,
+          1792,
+          1824
+        ],
+        [
+          34,
+          1792,
+          1824
+        ],
+        [
+          34,
+          1792,
+          1824
+        ]
+      ],
+      "median": {
+        "requests": 34,
+        "live_bytes": 1792,
+        "peak_bytes": 1824
+      }
+    },
+    "class": {
+      "sha256": "22965188694c183dbe3c82afbbe04b83992f876abc19973fba93ae9d771bef51",
+      "calls": {
+        "descendants": 0,
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          205,
+          2936,
+          3008
+        ],
+        [
+          204,
+          2920,
+          2992
+        ],
+        [
+          204,
+          2904,
+          2976
+        ],
+        [
+          204,
+          2880,
+          2952
+        ],
+        [
+          204,
+          2864,
+          2936
+        ]
+      ],
+      "median": {
+        "requests": 204,
+        "live_bytes": 2904,
+        "peak_bytes": 2976
+      }
+    },
+    "href": {
+      "sha256": "f8c52923dc0173ba3b9c10f547d3865e483b8f7acc1b55df6d3195c2d81bd8fa",
+      "calls": {
+        "descendants": 0,
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          59,
+          3288,
+          3288
+        ],
+        [
+          58,
+          3280,
+          3280
+        ],
+        [
+          58,
+          3280,
+          3280
+        ],
+        [
+          58,
+          3280,
+          3280
+        ],
+        [
+          58,
+          3280,
+          3280
+        ]
+      ],
+      "median": {
+        "requests": 58,
+        "live_bytes": 3280,
+        "peak_bytes": 3280
+      }
+    },
+    "subtree": {
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "calls": {
+        "descendants": 0,
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          35,
+          1792,
+          1824
+        ],
+        [
+          34,
+          1792,
+          1824
+        ],
+        [
+          34,
+          1792,
+          1824
+        ],
+        [
+          34,
+          1792,
+          1824
+        ],
+        [
+          34,
+          1792,
+          1824
+        ]
+      ],
+      "median": {
+        "requests": 34,
+        "live_bytes": 1792,
+        "peak_bytes": 1824
+      }
+    },
+    "wide": {
+      "sha256": "446de465ceba7a207387ed1aac79c61f1e8b0b00b4d2a60c7992cf0995a22ae8",
+      "calls": {
+        "descendants": 0,
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          63,
+          10592,
+          10592
+        ],
+        [
+          62,
+          10592,
+          10592
+        ],
+        [
+          62,
+          10592,
+          10592
+        ],
+        [
+          62,
+          10592,
+          10592
+        ],
+        [
+          62,
+          10592,
+          10592
+        ]
+      ],
+      "median": {
+        "requests": 62,
+        "live_bytes": 10592,
+        "peak_bytes": 10592
+      }
+    },
+    "deep": {
+      "sha256": "86ad9ace204e3ce37b10beb87d8e771cb45843b086283f4215858ef770ef72a6",
+      "calls": {
+        "descendants": 0,
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          36,
+          1824,
+          1824
+        ],
+        [
+          35,
+          1824,
+          1824
+        ],
+        [
+          35,
+          1824,
+          1824
+        ],
+        [
+          35,
+          1824,
+          1824
+        ],
+        [
+          35,
+          1824,
+          1824
+        ]
+      ],
+      "median": {
+        "requests": 35,
+        "live_bytes": 1824,
+        "peak_bytes": 1824
+      }
+    },
+    "limit": {
+      "sha256": "91e2b90510c564d9453f84348952326ee51cb6bb8768171c2e6bbea74ebb7b75",
+      "calls": {
+        "descendants": 110,
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          46,
+          2256,
+          2648
+        ],
+        [
+          45,
+          2256,
+          2648
+        ],
+        [
+          45,
+          2256,
+          2648
+        ],
+        [
+          45,
+          2256,
+          2648
+        ],
+        [
+          45,
+          2256,
+          2648
+        ]
+      ],
+      "median": {
+        "requests": 45,
+        "live_bytes": 2256,
+        "peak_bytes": 2648
+      }
+    },
+    "direct": {
+      "sha256": "fac3e87acfd88c8faddec0e807fcdb2fb566a529cfa465a8e165c2da7c472f23",
+      "calls": {
+        "descendants": 0,
+        "SoupStrainer": 1,
+        "ResultSet": 1
+      },
+      "samples": [
+        [
+          54,
+          2928,
+          3440
+        ],
+        [
+          53,
+          2928,
+          3440
+        ],
+        [
+          53,
+          2928,
+          3440
+        ],
+        [
+          53,
+          2928,
+          3440
+        ],
+        [
+          53,
+          2928,
+          3440
+        ]
+      ],
+      "median": {
+        "requests": 53,
+        "live_bytes": 2928,
+        "peak_bytes": 3440
+      }
+    }
+  }
+}

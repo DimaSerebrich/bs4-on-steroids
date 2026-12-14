@@ -84,13 +84,17 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--find", action="store_true", help="profile single-result lookups")
     group.add_argument("--find-all", action="store_true", help="profile multiple-result lookups")
+    group.add_argument("--walk", action="store_true", help="profile full tree scans")
     parser.add_argument("source", type=Path)
     parser.add_argument("deps", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     sys.path[:0] = [str(Path(__file__).resolve().parent), str(args.source.resolve()),
                     str(args.deps.resolve())]
-    if args.find_all:
+    if args.walk:
+        from walk_workload import cases
+        jobs = cases()
+    elif args.find_all:
         from find_all_workload import cases
         jobs = cases()
     elif args.find:

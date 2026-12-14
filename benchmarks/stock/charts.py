@@ -10,10 +10,10 @@ sys.path.insert(0, str(HERE.parent))
 from compare import summarize
 
 INK, MUTED, GREEN = "#132942", "#475d75", "#006954"
-# Hashes of the measured 4.15.0 and 8afbfe3 packages, excluding tests.
+# Hashes of the measured 4.15.0 and f160303 packages, excluding tests.
 PACKAGES = {
     "upstream": "3e8b41549beb20db3e95e81e5b93cd537cb4835a64ce00b5eaae6e2678d868e4",
-    "candidate": "0895c7e6e535737fcada6c293bad11051244b1b1675ffd1edeec8ebbbad2963d",
+    "candidate": "067f859dbb97b80d934b3a5225641db60afc418d6e1f78f17a68c1d734acd5f8",
 }
 
 
@@ -78,6 +78,8 @@ if __name__ == "__main__":
         ("books_lxml", "Books to Scrape", "Parse with lxml and extract"),
     ])
     chart("find_all", "Collecting matches with find_all()", [
+        ("all_tags", "find_all(True)", "All 606 tags in document order"),
+        ("name", 'find_all("a")', "All 100 links"),
         ("class", 'class_="sale"', "25 of 100 product cards"),
         ("joined", 'class_="product sale"', "Full class list, in order"),
         ("id", 'id="p99"', "One match, no tag name"),
@@ -85,7 +87,6 @@ if __name__ == "__main__":
         ("class_limit", 'class_="sale", limit=5', "First five sale items"),
         ("multi", 'class_="title", href=True', "Two attributes on the same link"),
         ("regex", 'href=pattern', "Compiled regular expression"),
-        ("name", 'find_all("a")', "All 100 links"),
         ("name_limit", 'find_all("a", limit=10)', "First ten links"),
     ])
     chart("find", "First match with find()", [

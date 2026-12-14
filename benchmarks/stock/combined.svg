@@ -13,49 +13,49 @@
 <path d="M28 123H996" stroke="#d9e3ee"/>
 <text x="28" y="150" text-anchor="start" fill="#132942" font-size="18" font-weight="700">100 products</text>
 <text x="28" y="171" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">Extract from a parsed tree</text>
-<text x="518" y="162" text-anchor="end" fill="#132942" font-size="20" font-weight="400">1.047 ms</text>
-<text x="710" y="162" text-anchor="end" fill="#006954" font-size="20" font-weight="700">0.340 ms</text>
+<text x="518" y="162" text-anchor="end" fill="#132942" font-size="20" font-weight="400">1.032 ms</text>
+<text x="710" y="162" text-anchor="end" fill="#006954" font-size="20" font-weight="700">0.292 ms</text>
 <rect x="755" y="149" width="147" height="12" rx="5" fill="#e0e8ef"/>
-<rect x="755" y="149" width="99.18" height="12" rx="5" fill="#006954"/>
-<text x="994" y="162" text-anchor="end" fill="#006954" font-size="18" font-weight="700">67.47%</text>
+<rect x="755" y="149" width="105.50" height="12" rx="5" fill="#006954"/>
+<text x="994" y="162" text-anchor="end" fill="#006954" font-size="18" font-weight="700">71.77%</text>
 <path d="M28 187H996" stroke="#d9e3ee"/>
 <text x="28" y="214" text-anchor="start" fill="#132942" font-size="18" font-weight="700">100 products</text>
 <text x="28" y="235" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">Parse with html.parser and extract</text>
-<text x="518" y="226" text-anchor="end" fill="#132942" font-size="20" font-weight="400">5.596 ms</text>
-<text x="710" y="226" text-anchor="end" fill="#006954" font-size="20" font-weight="700">4.473 ms</text>
+<text x="518" y="226" text-anchor="end" fill="#132942" font-size="20" font-weight="400">5.523 ms</text>
+<text x="710" y="226" text-anchor="end" fill="#006954" font-size="20" font-weight="700">4.446 ms</text>
 <rect x="755" y="213" width="147" height="12" rx="5" fill="#e0e8ef"/>
-<rect x="755" y="213" width="28.53" height="12" rx="5" fill="#006954"/>
-<text x="994" y="226" text-anchor="end" fill="#006954" font-size="18" font-weight="700">19.41%</text>
+<rect x="755" y="213" width="28.39" height="12" rx="5" fill="#006954"/>
+<text x="994" y="226" text-anchor="end" fill="#006954" font-size="18" font-weight="700">19.31%</text>
 <path d="M28 251H996" stroke="#d9e3ee"/>
 <text x="28" y="278" text-anchor="start" fill="#132942" font-size="18" font-weight="700">100 products</text>
 <text x="28" y="299" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">Parse with lxml and extract</text>
-<text x="518" y="290" text-anchor="end" fill="#132942" font-size="20" font-weight="400">4.357 ms</text>
-<text x="710" y="290" text-anchor="end" fill="#006954" font-size="20" font-weight="700">3.075 ms</text>
+<text x="518" y="290" text-anchor="end" fill="#132942" font-size="20" font-weight="400">4.308 ms</text>
+<text x="710" y="290" text-anchor="end" fill="#006954" font-size="20" font-weight="700">3.017 ms</text>
 <rect x="755" y="277" width="147" height="12" rx="5" fill="#e0e8ef"/>
-<rect x="755" y="277" width="43.16" height="12" rx="5" fill="#006954"/>
-<text x="994" y="290" text-anchor="end" fill="#006954" font-size="18" font-weight="700">29.36%</text>
+<rect x="755" y="277" width="44.03" height="12" rx="5" fill="#006954"/>
+<text x="994" y="290" text-anchor="end" fill="#006954" font-size="18" font-weight="700">29.95%</text>
 <path d="M28 315H996" stroke="#d9e3ee"/>
 <text x="28" y="342" text-anchor="start" fill="#132942" font-size="18" font-weight="700">Books to Scrape</text>
 <text x="28" y="363" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">Extract 20 books from a parsed tree</text>
-<text x="518" y="354" text-anchor="end" fill="#132942" font-size="20" font-weight="400">0.586 ms</text>
-<text x="710" y="354" text-anchor="end" fill="#006954" font-size="20" font-weight="700">0.240 ms</text>
+<text x="518" y="354" text-anchor="end" fill="#132942" font-size="20" font-weight="400">0.577 ms</text>
+<text x="710" y="354" text-anchor="end" fill="#006954" font-size="20" font-weight="700">0.196 ms</text>
 <rect x="755" y="341" width="147" height="12" rx="5" fill="#e0e8ef"/>
-<rect x="755" y="341" width="86.77" height="12" rx="5" fill="#006954"/>
-<text x="994" y="354" text-anchor="end" fill="#006954" font-size="18" font-weight="700">59.02%</text>
+<rect x="755" y="341" width="97.16" height="12" rx="5" fill="#006954"/>
+<text x="994" y="354" text-anchor="end" fill="#006954" font-size="18" font-weight="700">66.10%</text>
 <path d="M28 379H996" stroke="#d9e3ee"/>
 <text x="28" y="406" text-anchor="start" fill="#132942" font-size="18" font-weight="700">Books to Scrape</text>
 <text x="28" y="427" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">Parse with html.parser and extract</text>
-<text x="518" y="418" text-anchor="end" fill="#132942" font-size="20" font-weight="400">6.225 ms</text>
-<text x="710" y="418" text-anchor="end" fill="#006954" font-size="20" font-weight="700">5.503 ms</text>
+<text x="518" y="418" text-anchor="end" fill="#132942" font-size="20" font-weight="400">6.182 ms</text>
+<text x="710" y="418" text-anchor="end" fill="#006954" font-size="20" font-weight="700">5.387 ms</text>
 <rect x="755" y="405" width="147" height="12" rx="5" fill="#e0e8ef"/>
-<rect x="755" y="405" width="17.30" height="12" rx="5" fill="#006954"/>
-<text x="994" y="418" text-anchor="end" fill="#006954" font-size="18" font-weight="700">11.77%</text>
+<rect x="755" y="405" width="18.35" height="12" rx="5" fill="#006954"/>
+<text x="994" y="418" text-anchor="end" fill="#006954" font-size="18" font-weight="700">12.49%</text>
 <path d="M28 443H996" stroke="#d9e3ee"/>
 <text x="28" y="470" text-anchor="start" fill="#132942" font-size="18" font-weight="700">Books to Scrape</text>
 <text x="28" y="491" text-anchor="start" fill="#475d75" font-size="15" font-weight="400">Parse with lxml and extract</text>
-<text x="518" y="482" text-anchor="end" fill="#132942" font-size="20" font-weight="400">5.053 ms</text>
-<text x="710" y="482" text-anchor="end" fill="#006954" font-size="20" font-weight="700">4.080 ms</text>
+<text x="518" y="482" text-anchor="end" fill="#132942" font-size="20" font-weight="400">5.022 ms</text>
+<text x="710" y="482" text-anchor="end" fill="#006954" font-size="20" font-weight="700">3.986 ms</text>
 <rect x="755" y="469" width="147" height="12" rx="5" fill="#e0e8ef"/>
-<rect x="755" y="469" width="28.75" height="12" rx="5" fill="#006954"/>
-<text x="994" y="482" text-anchor="end" fill="#006954" font-size="18" font-weight="700">19.56%</text>
+<rect x="755" y="469" width="30.40" height="12" rx="5" fill="#006954"/>
+<text x="994" y="482" text-anchor="end" fill="#006954" font-size="18" font-weight="700">20.68%</text>
 </g></svg>

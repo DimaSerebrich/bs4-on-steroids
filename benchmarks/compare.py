@@ -47,6 +47,8 @@ def worker(source, deps, seed, suite, books=None):
             from tree_workload import cases
         elif suite == "find":
             from find_workload import cases
+        elif suite == "walk":
+            from walk_workload import cases
         elif suite == "find_all":
             from find_all_workload import cases
         else:
@@ -138,7 +140,7 @@ def main():
     mode = p.add_mutually_exclusive_group(required=True)
     mode.add_argument("--modified", type=Path, help="also compare on this second CPython build")
     mode.add_argument("--stock-only", action="store_true", help="alternate the two libraries on --classic")
-    p.add_argument("--suite", choices=("search", "tree", "find", "find_all", "combined"),
+    p.add_argument("--suite", choices=("search", "tree", "find", "find_all", "walk", "combined"),
                    default="search")
     p.add_argument("--books", type=Path, help="local Books to Scrape HTML for --suite combined")
     p.add_argument("--rounds", type=int, default=16)

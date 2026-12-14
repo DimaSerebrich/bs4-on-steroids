@@ -1,0 +1,472 @@
+=== all_tags ===
+Top self times over 65 runs
+   self%    incl%  calls/run  function
+  49.20%   94.87%        1.0  bs4/element.py:3499 ResultSet.__init__
+  44.90%   45.67%     1110.0  bs4/element.py:3320 Tag.descendants
+   1.38%    3.12%        1.0  bs4/filter.py:379 SoupStrainer.__init__
+   0.89%   98.95%        1.0  bs4/element.py:1337 PageElement._find_all
+   0.61%   99.70%        1.0  bs4/element.py:3260 Tag.find_all
+   0.57%    0.57%       12.0  <built-in method builtins.isinstance>
+   0.50%    1.25%        3.0  bs4/filter.py:493 SoupStrainer._make_match_rules
+   0.50%    0.69%        1.0  bs4/element.py:670 PageElement._last_descendant
+   0.40%    0.64%        1.0  bs4/filter.py:225 MatchRule.__init__
+   0.27%    0.27%        2.0  Lib/typing.py:411 _tp_cache.<locals>.decorator.<locals>.inner
+   0.23%   99.93%        1.0  benchmarks/walk_workload.py:22 cases.<locals>.<lambda>
+   0.14%    0.14%        4.0  Lib/typing.py:2369 cast
+   0.12%    0.12%        3.0  <built-in method builtins.len>
+   0.11%    0.11%        2.0  <method 'items' of 'dict' objects>
+   0.11%    0.11%        1.0  bs4/element.py:3338 Tag._generator_for_recursive
+
+One warm call [entries including generator resumes]
+benchmarks/walk_workload.py:22 cases.<locals>.<lambda> [1]
+  bs4/element.py:3260 Tag.find_all [1]
+    Lib/typing.py:2369 cast [1]
+    bs4/element.py:1337 PageElement._find_all [1]
+      bs4/element.py:3499 ResultSet.__init__ [1]
+        bs4/element.py:3320 Tag.descendants [1110]
+          Lib/typing.py:2369 cast [1]
+          bs4/element.py:670 PageElement._last_descendant [1]
+            builtins.isinstance [5]
+          builtins.len [1]
+      bs4/filter.py:379 SoupStrainer.__init__ [1]
+        Lib/typing.py:2369 cast [2]
+        Lib/typing.py:411 _tp_cache.<locals>.decorator.<locals>.inner [2]
+        bs4/filter.py:493 SoupStrainer._make_match_rules [3]
+          bs4/filter.py:225 MatchRule.__init__ [1]
+            builtins.isinstance [3]
+            builtins.len [2]
+          builtins.isinstance [2]
+        builtins.isinstance [1]
+        dict.items [2]
+      builtins.isinstance [1]
+    bs4/element.py:3338 Tag._generator_for_recursive [1]
+
+=== name ===
+Top self times over 70 runs
+   self%    incl%  calls/run  function
+  49.82%   99.44%        1.0  bs4/element.py:1337 PageElement._find_all
+  24.87%   25.31%     1110.0  bs4/element.py:3320 Tag.descendants
+  20.11%   20.11%     1121.0  <built-in method builtins.isinstance>
+   2.69%    2.69%      100.0  <method 'append' of 'list' objects>
+   0.73%    1.60%        1.0  bs4/filter.py:379 SoupStrainer.__init__
+   0.33%   99.85%        1.0  bs4/element.py:3260 Tag.find_all
+   0.30%    0.40%        1.0  bs4/element.py:670 PageElement._last_descendant
+   0.22%    0.36%        1.0  bs4/filter.py:225 MatchRule.__init__
+   0.22%    0.60%        3.0  bs4/filter.py:493 SoupStrainer._make_match_rules
+   0.14%    0.14%        2.0  Lib/typing.py:411 _tp_cache.<locals>.decorator.<locals>.inner
+   0.12%   99.97%        1.0  benchmarks/walk_workload.py:23 cases.<locals>.<lambda>
+   0.11%    0.11%        1.0  bs4/element.py:3499 ResultSet.__init__
+   0.08%    0.08%        4.0  Lib/typing.py:2369 cast
+   0.07%    0.07%        2.0  <method 'items' of 'dict' objects>
+   0.07%    0.07%        3.0  <built-in method builtins.len>
+
+One warm call [entries including generator resumes]
+benchmarks/walk_workload.py:23 cases.<locals>.<lambda> [1]
+  bs4/element.py:3260 Tag.find_all [1]
+    Lib/typing.py:2369 cast [1]
+    bs4/element.py:1337 PageElement._find_all [1]
+      ResultSet.append [100]
+      bs4/element.py:3320 Tag.descendants [1110]
+        Lib/typing.py:2369 cast [1]
+        bs4/element.py:670 PageElement._last_descendant [1]
+          builtins.isinstance [5]
+        builtins.len [1]
+      bs4/element.py:3499 ResultSet.__init__ [1]
+      bs4/filter.py:379 SoupStrainer.__init__ [1]
+        Lib/typing.py:2369 cast [2]
+        Lib/typing.py:411 _tp_cache.<locals>.decorator.<locals>.inner [2]
+        bs4/filter.py:493 SoupStrainer._make_match_rules [3]
+          bs4/filter.py:225 MatchRule.__init__ [1]
+            builtins.isinstance [3]
+            builtins.len [2]
+          builtins.isinstance [1]
+        builtins.isinstance [1]
+        dict.items [2]
+      builtins.isinstance [1111]
+      str.count [1]
+    bs4/element.py:3338 Tag._generator_for_recursive [1]
+
+=== miss ===
+Top self times over 70 runs
+   self%    incl%  calls/run  function
+  47.62%   99.35%        1.0  bs4/element.py:1337 PageElement._find_all
+  26.86%   27.38%     1110.0  bs4/element.py:3320 Tag.descendants
+  22.72%   22.72%     1121.0  <built-in method builtins.isinstance>
+   0.80%    1.77%        1.0  bs4/filter.py:379 SoupStrainer.__init__
+   0.38%   99.82%        1.0  bs4/element.py:3260 Tag.find_all
+   0.32%    0.48%        1.0  bs4/element.py:670 PageElement._last_descendant
+   0.26%    0.67%        3.0  bs4/filter.py:493 SoupStrainer._make_match_rules
+   0.25%    0.39%        1.0  bs4/filter.py:225 MatchRule.__init__
+   0.16%    0.16%        2.0  Lib/typing.py:411 _tp_cache.<locals>.decorator.<locals>.inner
+   0.13%   99.95%        1.0  benchmarks/walk_workload.py:24 cases.<locals>.<lambda>
+   0.13%    0.13%        1.0  bs4/element.py:3499 ResultSet.__init__
+   0.09%    0.09%        4.0  Lib/typing.py:2369 cast
+   0.07%    0.07%        3.0  <built-in method builtins.len>
+   0.07%    0.07%        2.0  <method 'items' of 'dict' objects>
+   0.06%    0.06%        1.0  bs4/element.py:3338 Tag._generator_for_recursive
+
+One warm call [entries including generator resumes]
+benchmarks/walk_workload.py:24 cases.<locals>.<lambda> [1]
+  bs4/element.py:3260 Tag.find_all [1]
+    Lib/typing.py:2369 cast [1]
+    bs4/element.py:1337 PageElement._find_all [1]
+      bs4/element.py:3320 Tag.descendants [1110]
+        Lib/typing.py:2369 cast [1]
+        bs4/element.py:670 PageElement._last_descendant [1]
+          builtins.isinstance [5]
+        builtins.len [1]
+      bs4/element.py:3499 ResultSet.__init__ [1]
+      bs4/filter.py:379 SoupStrainer.__init__ [1]
+        Lib/typing.py:2369 cast [2]
+        Lib/typing.py:411 _tp_cache.<locals>.decorator.<locals>.inner [2]
+        bs4/filter.py:493 SoupStrainer._make_match_rules [3]
+          bs4/filter.py:225 MatchRule.__init__ [1]
+            builtins.isinstance [3]
+            builtins.len [2]
+          builtins.isinstance [1]
+        builtins.isinstance [1]
+        dict.items [2]
+      builtins.isinstance [1111]
+      str.count [1]
+    bs4/element.py:3338 Tag._generator_for_recursive [1]
+
+=== class ===
+Top self times over 35 runs
+   self%    incl%  calls/run  function
+  51.78%   95.83%       26.0  bs4/element.py:3450 _find_tag
+  14.40%   14.64%     1110.0  bs4/element.py:3320 Tag.descendants
+  12.64%   12.64%     1224.0  <built-in method builtins.isinstance>
+   4.92%    4.92%      275.0  bs4/element.py:3482 _literal_attribute_matches
+   4.82%    4.82%      606.0  bs4/element.py:2532 Tag.__bool__
+   2.57%    4.09%      100.0  bs4/element.py:2473 Tag.get
+   2.34%    2.34%       75.0  <method 'join' of 'str' objects>
+   1.52%    1.52%      100.0  <method 'get' of 'dict' objects>
+   1.51%   99.61%        1.0  bs4/element.py:1337 PageElement._find_all
+   0.87%    0.87%       81.0  <built-in method builtins.len>
+   0.57%    1.44%        1.0  bs4/filter.py:379 SoupStrainer.__init__
+   0.51%    0.51%       26.0  <method 'append' of 'list' objects>
+   0.29%    0.42%        2.0  bs4/filter.py:225 MatchRule.__init__
+   0.23%    0.68%        5.0  bs4/filter.py:493 SoupStrainer._make_match_rules
+   0.22%   99.88%        1.0  bs4/element.py:3260 Tag.find_all
+
+One warm call [entries including generator resumes]
+benchmarks/walk_workload.py:25 cases.<locals>.<lambda> [1]
+  bs4/element.py:3260 Tag.find_all [1]
+    Lib/typing.py:2369 cast [1]
+    bs4/element.py:1337 PageElement._find_all [1]
+      ResultSet.append [25]
+      bs4/element.py:3425 _single_attribute [1]
+        builtins.iter [1]
+        builtins.len [1]
+        builtins.next [1]
+        dict.items [1]
+      bs4/element.py:3450 _find_tag [26]
+        bs4/element.py:2473 Tag.get [100]
+          AttributeDict.get [100]
+        bs4/element.py:2532 Tag.__bool__ [606]
+        bs4/element.py:3320 Tag.descendants [1110]
+          Lib/typing.py:2369 cast [1]
+          bs4/element.py:670 PageElement._last_descendant [1]
+            builtins.isinstance [5]
+          builtins.len [1]
+        bs4/element.py:3482 _literal_attribute_matches [275]
+        builtins.isinstance [1209]
+        builtins.len [75]
+        str.join [75]
+      bs4/element.py:3499 ResultSet.__init__ [1]
+      bs4/filter.py:379 SoupStrainer.__init__ [1]
+        Lib/typing.py:2369 cast [3]
+        Lib/typing.py:411 _tp_cache.<locals>.decorator.<locals>.inner [2]
+        bs4/filter.py:493 SoupStrainer._make_match_rules [5]
+          bs4/filter.py:225 MatchRule.__init__ [2]
+            builtins.isinstance [6]
+            builtins.len [4]
+          builtins.isinstance [2]
+        builtins.isinstance [1]
+        dict.items [2]
+        list.append [1]
+      builtins.isinstance [1]
+      builtins.iter [1]
+    bs4/element.py:3338 Tag._generator_for_recursive [1]
+
+=== href ===
+Top self times over 40 runs
+   self%    incl%  calls/run  function
+  49.50%   91.23%      101.0  bs4/element.py:3450 _find_tag
+  15.80%   16.05%     1110.0  bs4/element.py:3320 Tag.descendants
+  13.98%   13.98%     1225.0  <built-in method builtins.isinstance>
+   5.33%    5.33%      606.0  bs4/element.py:2532 Tag.__bool__
+   4.62%   99.59%        1.0  bs4/element.py:1337 PageElement._find_all
+   2.84%    4.47%      100.0  bs4/element.py:2473 Tag.get
+   2.18%    2.18%      100.0  bs4/element.py:3482 _literal_attribute_matches
+   1.77%    1.77%      101.0  <method 'append' of 'list' objects>
+   1.64%    1.64%      100.0  <method 'get' of 'dict' objects>
+   0.60%    1.63%        1.0  bs4/filter.py:379 SoupStrainer.__init__
+   0.32%    0.51%        2.0  bs4/filter.py:225 MatchRule.__init__
+   0.27%    0.83%        5.0  bs4/filter.py:493 SoupStrainer._make_match_rules
+   0.22%   99.87%        1.0  bs4/element.py:3260 Tag.find_all
+   0.19%    0.26%        1.0  bs4/element.py:3425 _single_attribute
+   0.17%    0.23%        1.0  bs4/element.py:670 PageElement._last_descendant
+
+One warm call [entries including generator resumes]
+benchmarks/walk_workload.py:26 cases.<locals>.<lambda> [1]
+  bs4/element.py:3260 Tag.find_all [1]
+    Lib/typing.py:2369 cast [1]
+    bs4/element.py:1337 PageElement._find_all [1]
+      ResultSet.append [100]
+      bs4/element.py:3425 _single_attribute [1]
+        builtins.iter [1]
+        builtins.len [1]
+        builtins.next [1]
+        dict.items [1]
+      bs4/element.py:3450 _find_tag [101]
+        bs4/element.py:2473 Tag.get [100]
+          AttributeDict.get [100]
+        bs4/element.py:2532 Tag.__bool__ [606]
+        bs4/element.py:3320 Tag.descendants [1110]
+          Lib/typing.py:2369 cast [1]
+          bs4/element.py:670 PageElement._last_descendant [1]
+            builtins.isinstance [5]
+          builtins.len [1]
+        bs4/element.py:3482 _literal_attribute_matches [100]
+        builtins.isinstance [1209]
+      bs4/element.py:3499 ResultSet.__init__ [1]
+      bs4/filter.py:379 SoupStrainer.__init__ [1]
+        Lib/typing.py:2369 cast [3]
+        Lib/typing.py:411 _tp_cache.<locals>.decorator.<locals>.inner [2]
+        bs4/filter.py:493 SoupStrainer._make_match_rules [5]
+          bs4/filter.py:225 MatchRule.__init__ [2]
+            builtins.isinstance [6]
+            builtins.len [4]
+          builtins.isinstance [3]
+        builtins.isinstance [1]
+        dict.items [2]
+        list.append [1]
+      builtins.isinstance [1]
+      builtins.iter [1]
+    bs4/element.py:3338 Tag._generator_for_recursive [1]
+
+=== subtree ===
+Top self times over 70 runs
+   self%    incl%  calls/run  function
+  48.15%   99.45%        1.0  bs4/element.py:1337 PageElement._find_all
+  27.16%   27.24%     1101.0  bs4/element.py:3320 Tag.descendants
+  22.31%   22.31%     1107.0  <built-in method builtins.isinstance>
+   0.77%    1.75%        1.0  bs4/filter.py:379 SoupStrainer.__init__
+   0.33%   99.87%        1.0  bs4/element.py:3260 Tag.find_all
+   0.27%    0.42%        1.0  bs4/filter.py:225 MatchRule.__init__
+   0.24%    0.68%        3.0  bs4/filter.py:493 SoupStrainer._make_match_rules
+   0.16%    0.16%        2.0  Lib/typing.py:411 _tp_cache.<locals>.decorator.<locals>.inner
+   0.11%    0.11%        1.0  bs4/element.py:3499 ResultSet.__init__
+   0.09%   99.97%        1.0  benchmarks/walk_workload.py:27 cases.<locals>.<lambda>
+   0.09%    0.09%        4.0  Lib/typing.py:2369 cast
+   0.07%    0.07%        3.0  <built-in method builtins.len>
+   0.07%    0.07%        2.0  <method 'items' of 'dict' objects>
+   0.06%    0.06%        1.0  bs4/element.py:3338 Tag._generator_for_recursive
+   0.04%    0.04%        1.0  <method 'count' of 'str' objects>
+
+One warm call [entries including generator resumes]
+benchmarks/walk_workload.py:27 cases.<locals>.<lambda> [1]
+  bs4/element.py:3260 Tag.find_all [1]
+    Lib/typing.py:2369 cast [1]
+    bs4/element.py:1337 PageElement._find_all [1]
+      bs4/element.py:3320 Tag.descendants [1101]
+        Lib/typing.py:2369 cast [1]
+        bs4/element.py:670 PageElement._last_descendant [1]
+        builtins.len [1]
+      bs4/element.py:3499 ResultSet.__init__ [1]
+      bs4/filter.py:379 SoupStrainer.__init__ [1]
+        Lib/typing.py:2369 cast [2]
+        Lib/typing.py:411 _tp_cache.<locals>.decorator.<locals>.inner [2]
+        bs4/filter.py:493 SoupStrainer._make_match_rules [3]
+          bs4/filter.py:225 MatchRule.__init__ [1]
+            builtins.isinstance [3]
+            builtins.len [2]
+          builtins.isinstance [1]
+        builtins.isinstance [1]
+        dict.items [2]
+      builtins.isinstance [1102]
+      str.count [1]
+    bs4/element.py:3338 Tag._generator_for_recursive [1]
+
+=== wide ===
+Top self times over 36 runs
+   self%    incl%  calls/run  function
+  54.32%   99.59%        1.0  bs4/element.py:1337 PageElement._find_all
+  18.43%   18.43%     1000.0  <method 'append' of 'list' objects>
+  14.53%   14.70%     1001.0  bs4/element.py:3320 Tag.descendants
+  11.00%   11.00%     1009.0  <built-in method builtins.isinstance>
+   0.53%    1.17%        1.0  bs4/filter.py:379 SoupStrainer.__init__
+   0.24%   99.88%        1.0  bs4/element.py:3260 Tag.find_all
+   0.17%    0.27%        1.0  bs4/filter.py:225 MatchRule.__init__
+   0.16%    0.44%        3.0  bs4/filter.py:493 SoupStrainer._make_match_rules
+   0.10%    0.14%        1.0  bs4/element.py:670 PageElement._last_descendant
+   0.10%    0.10%        2.0  Lib/typing.py:411 _tp_cache.<locals>.decorator.<locals>.inner
+   0.08%   99.96%        1.0  benchmarks/walk_workload.py:28 cases.<locals>.<lambda>
+   0.08%    0.08%        1.0  bs4/element.py:3499 ResultSet.__init__
+   0.06%    0.06%        4.0  Lib/typing.py:2369 cast
+   0.05%    0.05%        3.0  <built-in method builtins.len>
+   0.05%    0.05%        2.0  <method 'items' of 'dict' objects>
+
+One warm call [entries including generator resumes]
+benchmarks/walk_workload.py:28 cases.<locals>.<lambda> [1]
+  bs4/element.py:3260 Tag.find_all [1]
+    Lib/typing.py:2369 cast [1]
+    bs4/element.py:1337 PageElement._find_all [1]
+      ResultSet.append [1000]
+      bs4/element.py:3320 Tag.descendants [1001]
+        Lib/typing.py:2369 cast [1]
+        bs4/element.py:670 PageElement._last_descendant [1]
+          builtins.isinstance [2]
+        builtins.len [1]
+      bs4/element.py:3499 ResultSet.__init__ [1]
+      bs4/filter.py:379 SoupStrainer.__init__ [1]
+        Lib/typing.py:2369 cast [2]
+        Lib/typing.py:411 _tp_cache.<locals>.decorator.<locals>.inner [2]
+        bs4/filter.py:493 SoupStrainer._make_match_rules [3]
+          bs4/filter.py:225 MatchRule.__init__ [1]
+            builtins.isinstance [3]
+            builtins.len [2]
+          builtins.isinstance [1]
+        builtins.isinstance [1]
+        dict.items [2]
+      builtins.isinstance [1002]
+      str.count [1]
+    bs4/element.py:3338 Tag._generator_for_recursive [1]
+
+=== deep ===
+Top self times over 32 runs
+   self%    incl%  calls/run  function
+  34.45%   99.48%        1.0  bs4/element.py:1337 PageElement._find_all
+  26.49%   26.49%     2410.0  <built-in method builtins.isinstance>
+  21.53%   35.04%        1.0  bs4/element.py:670 PageElement._last_descendant
+  15.71%   50.77%     1202.0  bs4/element.py:3320 Tag.descendants
+   0.56%    1.23%        1.0  bs4/filter.py:379 SoupStrainer.__init__
+   0.28%   99.82%        1.0  bs4/element.py:3260 Tag.find_all
+   0.18%    0.28%        1.0  bs4/filter.py:225 MatchRule.__init__
+   0.18%    0.47%        3.0  bs4/filter.py:493 SoupStrainer._make_match_rules
+   0.11%    0.11%        2.0  Lib/typing.py:411 _tp_cache.<locals>.decorator.<locals>.inner
+   0.10%   99.92%        1.0  benchmarks/walk_workload.py:29 cases.<locals>.<lambda>
+   0.08%    0.08%        1.0  bs4/element.py:3499 ResultSet.__init__
+   0.08%    0.08%        0.0  <method 'disable' of '_lsprof.Profiler' objects>
+   0.05%    0.05%        4.0  Lib/typing.py:2369 cast
+   0.05%    0.05%        3.0  <built-in method builtins.len>
+   0.05%    0.05%        2.0  <method 'items' of 'dict' objects>
+
+One warm call [entries including generator resumes]
+benchmarks/walk_workload.py:29 cases.<locals>.<lambda> [1]
+  bs4/element.py:3260 Tag.find_all [1]
+    Lib/typing.py:2369 cast [1]
+    bs4/element.py:1337 PageElement._find_all [1]
+      ResultSet.append [1]
+      bs4/element.py:3320 Tag.descendants [1202]
+        Lib/typing.py:2369 cast [1]
+        bs4/element.py:670 PageElement._last_descendant [1]
+          builtins.isinstance [1202]
+        builtins.len [1]
+      bs4/element.py:3499 ResultSet.__init__ [1]
+      bs4/filter.py:379 SoupStrainer.__init__ [1]
+        Lib/typing.py:2369 cast [2]
+        Lib/typing.py:411 _tp_cache.<locals>.decorator.<locals>.inner [2]
+        bs4/filter.py:493 SoupStrainer._make_match_rules [3]
+          bs4/filter.py:225 MatchRule.__init__ [1]
+            builtins.isinstance [3]
+            builtins.len [2]
+          builtins.isinstance [1]
+        builtins.isinstance [1]
+        dict.items [2]
+      builtins.isinstance [1203]
+      str.count [1]
+    bs4/element.py:3338 Tag._generator_for_recursive [1]
+
+=== limit ===
+Top self times over 212 runs
+   self%    incl%  calls/run  function
+  41.32%   75.94%       10.0  bs4/element.py:3450 _find_tag
+  15.98%   18.23%      110.0  bs4/element.py:3320 Tag.descendants
+  13.14%   13.14%      120.0  <built-in method builtins.isinstance>
+   8.81%   96.93%        1.0  bs4/element.py:1337 PageElement._find_all
+   4.96%    4.96%       62.0  bs4/element.py:2532 Tag.__bool__
+   3.78%    8.44%        1.0  bs4/filter.py:379 SoupStrainer.__init__
+   1.68%    1.68%       10.0  <method 'append' of 'list' objects>
+   1.56%    1.56%       13.0  <built-in method builtins.len>
+   1.46%   98.78%        1.0  bs4/element.py:3260 Tag.find_all
+   1.45%    2.00%        1.0  bs4/element.py:670 PageElement._last_descendant
+   1.24%    1.94%        1.0  bs4/filter.py:225 MatchRule.__init__
+   1.19%    3.26%        3.0  bs4/filter.py:493 SoupStrainer._make_match_rules
+   0.91%   99.94%        1.0  benchmarks/walk_workload.py:30 cases.<locals>.<lambda>
+   0.70%    0.70%        2.0  Lib/typing.py:411 _tp_cache.<locals>.decorator.<locals>.inner
+   0.51%    0.51%        1.0  bs4/element.py:3499 ResultSet.__init__
+
+One warm call [entries including generator resumes]
+benchmarks/walk_workload.py:30 cases.<locals>.<lambda> [1]
+  bs4/element.py:3260 Tag.find_all [1]
+    Lib/typing.py:2369 cast [1]
+    bs4/element.py:1337 PageElement._find_all [1]
+      ResultSet.append [10]
+      bs4/element.py:3450 _find_tag [10]
+        bs4/element.py:2532 Tag.__bool__ [62]
+        bs4/element.py:3320 Tag.descendants [109]
+          Lib/typing.py:2369 cast [1]
+          bs4/element.py:670 PageElement._last_descendant [1]
+            builtins.isinstance [5]
+          builtins.len [1]
+        builtins.isinstance [109]
+      bs4/element.py:3499 ResultSet.__init__ [1]
+      bs4/filter.py:379 SoupStrainer.__init__ [1]
+        Lib/typing.py:2369 cast [2]
+        Lib/typing.py:411 _tp_cache.<locals>.decorator.<locals>.inner [2]
+        bs4/filter.py:493 SoupStrainer._make_match_rules [3]
+          bs4/filter.py:225 MatchRule.__init__ [1]
+            builtins.isinstance [3]
+            builtins.len [2]
+          builtins.isinstance [1]
+        builtins.isinstance [1]
+        dict.items [2]
+      builtins.isinstance [1]
+      builtins.iter [1]
+      builtins.len [10]
+    bs4/element.py:3338 Tag._generator_for_recursive [1]
+  bs4/element.py:3320 Tag.descendants [1]
+
+=== direct ===
+Top self times over 275 runs
+   self%    incl%  calls/run  function
+  51.25%   96.91%        1.0  bs4/element.py:1337 PageElement._find_all
+  16.51%   16.51%      100.0  <method 'append' of 'list' objects>
+  10.70%   10.70%      107.0  <built-in method builtins.isinstance>
+   9.18%    9.18%      101.0  bs4/element.py:3311 Tag.children.<locals>.<genexpr>
+   4.14%    9.28%        1.0  bs4/filter.py:379 SoupStrainer.__init__
+   1.58%   99.47%        1.0  bs4/element.py:3260 Tag.find_all
+   1.31%    2.11%        1.0  bs4/filter.py:225 MatchRule.__init__
+   1.30%    3.55%        3.0  bs4/filter.py:493 SoupStrainer._make_match_rules
+   0.80%    0.80%        2.0  Lib/typing.py:411 _tp_cache.<locals>.decorator.<locals>.inner
+   0.55%    0.55%        1.0  bs4/element.py:3499 ResultSet.__init__
+   0.48%   99.95%        1.0  benchmarks/walk_workload.py:31 cases.<locals>.<lambda>
+   0.44%    0.83%        1.0  bs4/element.py:3338 Tag._generator_for_recursive
+   0.41%    0.41%        3.0  Lib/typing.py:2369 cast
+   0.39%    0.39%        1.0  bs4/element.py:3308 Tag.children
+   0.39%    0.39%        2.0  <method 'items' of 'dict' objects>
+
+One warm call [entries including generator resumes]
+benchmarks/walk_workload.py:31 cases.<locals>.<lambda> [1]
+  bs4/element.py:3260 Tag.find_all [1]
+    Lib/typing.py:2369 cast [1]
+    bs4/element.py:1337 PageElement._find_all [1]
+      ResultSet.append [100]
+      bs4/element.py:3311 Tag.children.<locals>.<genexpr> [101]
+      bs4/element.py:3499 ResultSet.__init__ [1]
+      bs4/filter.py:379 SoupStrainer.__init__ [1]
+        Lib/typing.py:2369 cast [2]
+        Lib/typing.py:411 _tp_cache.<locals>.decorator.<locals>.inner [2]
+        bs4/filter.py:493 SoupStrainer._make_match_rules [3]
+          bs4/filter.py:225 MatchRule.__init__ [1]
+            builtins.isinstance [3]
+            builtins.len [2]
+          builtins.isinstance [1]
+        builtins.isinstance [1]
+        dict.items [2]
+      builtins.isinstance [102]
+      str.count [1]
+    bs4/element.py:3338 Tag._generator_for_recursive [1]
+      bs4/element.py:3308 Tag.children [1]
