@@ -3280,6 +3280,24 @@ class Tag(PageElement):
         :param limit: Stop looking after finding this many results.
         :kwargs: Additional filters on attribute values.
         """
+        # A full scan can follow the document links directly. Keep custom
+        # iterators, warnings and nonstandard filter inputs on the usual path.
+        if (
+            recursive is True
+            and limit is None
+            and string is None
+            and (name is None or name is True or (type(name) is str and ":" not in name))
+            and (attrs is None or type(attrs) is dict or type(attrs) is str)
+            and "text" not in kwargs
+            and "_class" not in kwargs
+            and "generator" not in kwargs
+            and type(self).descendants is Tag.descendants
+            and getattr(self._generator_for_recursive, "__func__", None)
+            is Tag._generator_for_recursive
+            and getattr(self._find_all, "__func__", None) is PageElement._find_all
+        ):
+            return _collect_descendants(self, name, attrs, kwargs)
+
         generator = self._generator_for_recursive(recursive)
 
         if string is not None and (name is not None or attrs is not None or kwargs):
@@ -3447,6 +3465,62 @@ def _single_attribute(
     return key, value
 
 
+def _collect_descendants(
+    root: Tag,
+    name: Optional[Union[str, bool]],
+    attrs: Optional[_StrainableAttributes],
+    kwargs: _StrainableAttributes,
+) -> _SomeTags:
+    """Collect recursive tag matches in one pass over the document links."""
+    matcher = SoupStrainer(name, attrs, None, **kwargs)
+    local_name = name if type(name) is str else None
+    filtered = bool(attrs or kwargs)
+    rule = _single_attribute(attrs, kwargs) if filtered else None
+    if rule is not None:
+        key, expected = rule
+    elif filtered and local_name is None:
+        # With no name or simple attribute to narrow the search, use
+        # the complete matcher, including its handling of empty rules.
+        return cast("_SomeTags", matcher.find_all(root.descendants))
+
+    result: _SomeTags = ResultSet(matcher)
+    if not root.contents:
+        return result
+    last = cast(PageElement, root._last_descendant(accept_self=True))
+    stop = last.next_element
+    current: _AtMostOneElement = root.contents[0]
+    add = result.append
+    try:
+        while current is not stop and current is not None:
+            node = current
+            # Separate attribute loads let CPython specialize next_element
+            # for Tag and NavigableString. As in descendants, save the successor
+            # before matching because a filter can edit the tree.
+            if type(node) is Tag:
+                current = node.next_element
+            else:
+                current = node.next_element
+                if type(node) is NavigableString or not isinstance(node, Tag):
+                    continue
+                if filtered and not node:
+                    continue
+            if local_name is not None and node.name != local_name:
+                continue
+            if filtered:
+                if rule is not None:
+                    if name is True and node.name is None and not node.prefix:
+                        continue
+                    if not _literal_attribute_matches(node.get(key, None), expected):
+                        continue
+                elif not matcher.matches_tag(node):
+                    continue
+            add(node)
+    except StopIteration as exc:
+        # Preserve the error raised by the usual generator-based search.
+        raise RuntimeError("generator raised StopIteration") from exc
+    return result
+
+
 def _find_tag(
     generator: Iterator[PageElement],
     name: Optional[Union[str, bool]],
@@ -3462,24 +3536,26 @@ def _find_tag(
                 continue
         elif name is not None and name != tag.name:
             continue
-        if key is None:
-            return tag
-        value = tag.get(key, None)
-        if isinstance(value, list):
-            # As in SoupStrainer, try individual tokens before the joined
-            # value. Even an empty list can match the empty string.
-            for item in value:
-                if _literal_attribute_matches(item, expected):
-                    return tag
-            if len(value) == 1:
-                continue
-            value = " ".join(value)
-        if _literal_attribute_matches(value, expected):
+        if key is None or _literal_attribute_matches(tag.get(key, None), expected):
             return tag
     return None
 
 
-def _literal_attribute_matches(value: Optional[str], expected: Union[str, bool]) -> bool:
+def _literal_attribute_matches(
+    value: Optional[_AttributeValue], expected: Union[str, bool]
+) -> bool:
+    if isinstance(value, list):
+        # Try individual tokens before the joined value. Even an empty
+        # list can match the empty string.
+        for item in value:
+            if type(expected) is bool:
+                if (item is not None) is expected:
+                    return True
+            elif expected == item:
+                return True
+        if len(value) == 1:
+            return False
+        value = " ".join(value)
     if type(expected) is bool:
         return (value is not None) is expected
     return expected == value
