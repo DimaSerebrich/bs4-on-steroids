@@ -1373,6 +1373,22 @@ class PageElement(object):
             matcher = SoupStrainer(name, attrs, string, **kwargs)
 
         result: MutableSequence[_OneElement]
+        # find() passes limit=1. A plain local name needs no rule dispatch
+        # per node. Keep the matcher for ResultSet.source and leave qualified
+        # names and nonstandard limits to the existing paths below.
+        if (
+            type(limit) is int and limit > 0
+            and type(name) is str and ":" not in name
+            and string is None and attrs is None and not kwargs
+        ):
+            result = []
+            for element in generator:
+                if element and isinstance(element, Tag) and element.name == name:
+                    result.append(element)
+                    if len(result) >= limit:
+                        break
+            return ResultSet(matcher, result)
+
         if string is None and not limit and not attrs and not kwargs:
             if name is True or name is None:
                 # Optimization to find all tags.

@@ -10,7 +10,6 @@ from typing import (
     Iterable,
     List,
     Optional,
-    Sequence,
     Type,
     Union,
 )
@@ -620,38 +619,26 @@ class SoupStrainer(ElementFilter):
         attr_value: Optional[_AttributeValue],
         rules: Iterable[AttributeValueMatchRule],
     ) -> bool:
-        attr_values: Sequence[Optional[str]]
-        if isinstance(attr_value, list):
-            attr_values = attr_value
-        else:
-            attr_values = [cast(str, attr_value)]
-
-        def _match_attribute_value_helper(attr_values: Sequence[Optional[str]]) -> bool:
+        # A missing or scalar attribute has only one possible value.
+        if not isinstance(attr_value, list):
             for rule in rules:
-                for attr_value in attr_values:
-                    if rule.matches_string(attr_value):
-                        return True
+                if rule.matches_string(attr_value):
+                    return True
             return False
 
-        this_attr_match = _match_attribute_value_helper(attr_values)
-        if not this_attr_match and len(attr_values) != 1:
-            # Try again but treat the attribute value as a single
-            # string instead of a list. The result can only be
-            # different if the list of values contains more or less
-            # than one item.
-
-            # This cast converts Optional[str] to plain str.
-            #
-            # We know there can't be any None in the list. Beautiful
-            # Soup never uses None as a value of a multi-valued
-            # attribute, and if None is passed in as attr_value, it's
-            # turned into a list with 1 element, which was excluded by
-            # the if statement above.
-            attr_values = cast(Sequence[str], attr_values)
-
-            joined_attr_value = " ".join(attr_values)
-            this_attr_match = _match_attribute_value_helper([joined_attr_value])
-        return this_attr_match
+        # Preserve the order of callback invocations. Only try the joined
+        # value after all rules failed on individual tokens, including the
+        # special case of an empty list joining to the empty string.
+        for rule in rules:
+            for token in attr_value:
+                if rule.matches_string(token):
+                    return True
+        if len(attr_value) != 1:
+            joined = " ".join(attr_value)
+            for rule in rules:
+                if rule.matches_string(joined):
+                    return True
+        return False
 
     def allow_tag_creation(
         self, nsprefix: Optional[str], name: str, attrs: Optional[_RawAttributeValues]
