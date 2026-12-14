@@ -1,0 +1,1014 @@
+{
+  "upstream": {
+    "class": {
+      "sha256": "22965188694c183dbe3c82afbbe04b83992f876abc19973fba93ae9d771bef51",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 1109,
+        "matches_tag": 606,
+        "attribute_match": 100
+      },
+      "samples": [
+        [
+          795,
+          3696,
+          4688
+        ],
+        [
+          793,
+          3632,
+          4640
+        ],
+        [
+          793,
+          3568,
+          4592
+        ],
+        [
+          793,
+          3488,
+          4536
+        ],
+        [
+          793,
+          3408,
+          4472
+        ]
+      ],
+      "median": {
+        "requests": 793,
+        "live_bytes": 3568,
+        "peak_bytes": 4592
+      }
+    },
+    "joined": {
+      "sha256": "22965188694c183dbe3c82afbbe04b83992f876abc19973fba93ae9d771bef51",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 1109,
+        "matches_tag": 606,
+        "attribute_match": 100
+      },
+      "samples": [
+        [
+          869,
+          3360,
+          4456
+        ],
+        [
+          868,
+          3360,
+          4456
+        ],
+        [
+          868,
+          3360,
+          4456
+        ],
+        [
+          868,
+          3360,
+          4456
+        ],
+        [
+          868,
+          3360,
+          4456
+        ]
+      ],
+      "median": {
+        "requests": 868,
+        "live_bytes": 3360,
+        "peak_bytes": 4456
+      }
+    },
+    "id": {
+      "sha256": "34a3be027bbcc45e145c55b7e880cc6ba8b48cf1a4da84e8ecfca04b3cca99cf",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 1109,
+        "matches_tag": 606,
+        "attribute_match": 606
+      },
+      "samples": [
+        [
+          3697,
+          3008,
+          4008
+        ],
+        [
+          3696,
+          3008,
+          4008
+        ],
+        [
+          3696,
+          3008,
+          4008
+        ],
+        [
+          3696,
+          3008,
+          4008
+        ],
+        [
+          3696,
+          3008,
+          4008
+        ]
+      ],
+      "median": {
+        "requests": 3696,
+        "live_bytes": 3008,
+        "peak_bytes": 4008
+      }
+    },
+    "href": {
+      "sha256": "f8c52923dc0173ba3b9c10f547d3865e483b8f7acc1b55df6d3195c2d81bd8fa",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 1109,
+        "matches_tag": 606,
+        "attribute_match": 100
+      },
+      "samples": [
+        [
+          674,
+          3904,
+          5216
+        ],
+        [
+          673,
+          3904,
+          5216
+        ],
+        [
+          673,
+          3904,
+          5216
+        ],
+        [
+          673,
+          3904,
+          5216
+        ],
+        [
+          673,
+          3904,
+          5216
+        ]
+      ],
+      "median": {
+        "requests": 673,
+        "live_bytes": 3904,
+        "peak_bytes": 5216
+      }
+    },
+    "miss": {
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 1109,
+        "matches_tag": 606,
+        "attribute_match": 100
+      },
+      "samples": [
+        [
+          662,
+          3104,
+          4088
+        ],
+        [
+          661,
+          3104,
+          4088
+        ],
+        [
+          661,
+          3104,
+          4088
+        ],
+        [
+          661,
+          3104,
+          4088
+        ],
+        [
+          661,
+          3104,
+          4088
+        ]
+      ],
+      "median": {
+        "requests": 661,
+        "live_bytes": 3104,
+        "peak_bytes": 4088
+      }
+    },
+    "class_limit": {
+      "sha256": "7b0adb5f43dfcfca38ca8d606e4f166274ed61eec4f9992c7055e4795f58cab2",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 184,
+        "matches_tag": 102,
+        "attribute_match": 17
+      },
+      "samples": [
+        [
+          184,
+          3200,
+          4232
+        ],
+        [
+          183,
+          3200,
+          4232
+        ],
+        [
+          183,
+          3200,
+          4232
+        ],
+        [
+          183,
+          3200,
+          4232
+        ],
+        [
+          183,
+          3200,
+          4232
+        ]
+      ],
+      "median": {
+        "requests": 183,
+        "live_bytes": 3200,
+        "peak_bytes": 4232
+      }
+    },
+    "multi": {
+      "sha256": "f8c52923dc0173ba3b9c10f547d3865e483b8f7acc1b55df6d3195c2d81bd8fa",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 1109,
+        "matches_tag": 606,
+        "attribute_match": 200
+      },
+      "samples": [
+        [
+          982,
+          4288,
+          5608
+        ],
+        [
+          981,
+          4288,
+          5608
+        ],
+        [
+          981,
+          4288,
+          5608
+        ],
+        [
+          981,
+          4288,
+          5608
+        ],
+        [
+          981,
+          4288,
+          5608
+        ]
+      ],
+      "median": {
+        "requests": 981,
+        "live_bytes": 4288,
+        "peak_bytes": 5608
+      }
+    },
+    "regex": {
+      "sha256": "f8c52923dc0173ba3b9c10f547d3865e483b8f7acc1b55df6d3195c2d81bd8fa",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 1109,
+        "matches_tag": 606,
+        "attribute_match": 100
+      },
+      "samples": [
+        [
+          974,
+          3904,
+          6166
+        ],
+        [
+          973,
+          3904,
+          6166
+        ],
+        [
+          973,
+          3904,
+          6166
+        ],
+        [
+          973,
+          3904,
+          6166
+        ],
+        [
+          973,
+          3904,
+          6166
+        ]
+      ],
+      "median": {
+        "requests": 973,
+        "live_bytes": 3904,
+        "peak_bytes": 6166
+      }
+    },
+    "name": {
+      "sha256": "f8c52923dc0173ba3b9c10f547d3865e483b8f7acc1b55df6d3195c2d81bd8fa",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 0,
+        "matches_tag": 0,
+        "attribute_match": 0
+      },
+      "samples": [
+        [
+          54,
+          2872,
+          4176
+        ],
+        [
+          53,
+          2872,
+          4176
+        ],
+        [
+          53,
+          2872,
+          4176
+        ],
+        [
+          53,
+          2872,
+          4176
+        ],
+        [
+          53,
+          2872,
+          4176
+        ]
+      ],
+      "median": {
+        "requests": 53,
+        "live_bytes": 2872,
+        "peak_bytes": 4176
+      }
+    },
+    "name_limit": {
+      "sha256": "91e2b90510c564d9453f84348952326ee51cb6bb8768171c2e6bbea74ebb7b75",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 109,
+        "matches_tag": 62,
+        "attribute_match": 0
+      },
+      "samples": [
+        [
+          67,
+          2152,
+          2832
+        ],
+        [
+          66,
+          2152,
+          2832
+        ],
+        [
+          66,
+          2152,
+          2832
+        ],
+        [
+          66,
+          2152,
+          2832
+        ],
+        [
+          66,
+          2152,
+          2832
+        ]
+      ],
+      "median": {
+        "requests": 66,
+        "live_bytes": 2152,
+        "peak_bytes": 2832
+      }
+    },
+    "all_tags": {
+      "sha256": "1bf07f9066380537bb97d582ecfdc3e810d2c353e150bd566225610d1a3c0913",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 0,
+        "matches_tag": 0,
+        "attribute_match": 0
+      },
+      "samples": [
+        [
+          67,
+          6920,
+          12736
+        ],
+        [
+          66,
+          6920,
+          12736
+        ],
+        [
+          66,
+          6920,
+          12736
+        ],
+        [
+          66,
+          6920,
+          12736
+        ],
+        [
+          66,
+          6920,
+          12736
+        ]
+      ],
+      "median": {
+        "requests": 66,
+        "live_bytes": 6920,
+        "peak_bytes": 12736
+      }
+    },
+    "extract": {
+      "sha256": "7b98d41a659358b673640d0306d97de0604a5fe471c1cb41c90ff73fa7504892",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 1109,
+        "matches_tag": 606,
+        "attribute_match": 100
+      },
+      "samples": [
+        [
+          2087,
+          25180,
+          27140
+        ],
+        [
+          2086,
+          25180,
+          27140
+        ],
+        [
+          2086,
+          25180,
+          27140
+        ],
+        [
+          2086,
+          25180,
+          27140
+        ],
+        [
+          2086,
+          25180,
+          27140
+        ]
+      ],
+      "median": {
+        "requests": 2086,
+        "live_bytes": 25180,
+        "peak_bytes": 27140
+      }
+    }
+  },
+  "candidate": {
+    "class": {
+      "sha256": "22965188694c183dbe3c82afbbe04b83992f876abc19973fba93ae9d771bef51",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 0,
+        "matches_tag": 0,
+        "attribute_match": 0
+      },
+      "samples": [
+        [
+          216,
+          3688,
+          4160
+        ],
+        [
+          214,
+          3624,
+          4096
+        ],
+        [
+          214,
+          3560,
+          4032
+        ],
+        [
+          214,
+          3480,
+          3952
+        ],
+        [
+          214,
+          3400,
+          3872
+        ]
+      ],
+      "median": {
+        "requests": 214,
+        "live_bytes": 3560,
+        "peak_bytes": 4032
+      }
+    },
+    "joined": {
+      "sha256": "22965188694c183dbe3c82afbbe04b83992f876abc19973fba93ae9d771bef51",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 0,
+        "matches_tag": 0,
+        "attribute_match": 0
+      },
+      "samples": [
+        [
+          265,
+          3352,
+          3824
+        ],
+        [
+          264,
+          3352,
+          3824
+        ],
+        [
+          264,
+          3352,
+          3824
+        ],
+        [
+          264,
+          3352,
+          3824
+        ],
+        [
+          264,
+          3352,
+          3824
+        ]
+      ],
+      "median": {
+        "requests": 264,
+        "live_bytes": 3352,
+        "peak_bytes": 3824
+      }
+    },
+    "id": {
+      "sha256": "34a3be027bbcc45e145c55b7e880cc6ba8b48cf1a4da84e8ecfca04b3cca99cf",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 0,
+        "matches_tag": 0,
+        "attribute_match": 0
+      },
+      "samples": [
+        [
+          57,
+          2968,
+          3480
+        ],
+        [
+          56,
+          2968,
+          3480
+        ],
+        [
+          56,
+          2968,
+          3480
+        ],
+        [
+          56,
+          2968,
+          3480
+        ],
+        [
+          56,
+          2968,
+          3480
+        ]
+      ],
+      "median": {
+        "requests": 56,
+        "live_bytes": 2968,
+        "peak_bytes": 3480
+      }
+    },
+    "href": {
+      "sha256": "f8c52923dc0173ba3b9c10f547d3865e483b8f7acc1b55df6d3195c2d81bd8fa",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 0,
+        "matches_tag": 0,
+        "attribute_match": 0
+      },
+      "samples": [
+        [
+          70,
+          3912,
+          4312
+        ],
+        [
+          69,
+          3912,
+          4312
+        ],
+        [
+          69,
+          3912,
+          4312
+        ],
+        [
+          69,
+          3912,
+          4312
+        ],
+        [
+          69,
+          3912,
+          4312
+        ]
+      ],
+      "median": {
+        "requests": 69,
+        "live_bytes": 3912,
+        "peak_bytes": 4312
+      }
+    },
+    "miss": {
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 0,
+        "matches_tag": 0,
+        "attribute_match": 0
+      },
+      "samples": [
+        [
+          59,
+          3048,
+          3592
+        ],
+        [
+          58,
+          3048,
+          3592
+        ],
+        [
+          58,
+          3048,
+          3592
+        ],
+        [
+          58,
+          3048,
+          3592
+        ],
+        [
+          58,
+          3048,
+          3592
+        ]
+      ],
+      "median": {
+        "requests": 58,
+        "live_bytes": 3048,
+        "peak_bytes": 3592
+      }
+    },
+    "class_limit": {
+      "sha256": "7b0adb5f43dfcfca38ca8d606e4f166274ed61eec4f9992c7055e4795f58cab2",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 0,
+        "matches_tag": 0,
+        "attribute_match": 0
+      },
+      "samples": [
+        [
+          86,
+          3160,
+          3600
+        ],
+        [
+          85,
+          3160,
+          3600
+        ],
+        [
+          85,
+          3160,
+          3600
+        ],
+        [
+          85,
+          3160,
+          3600
+        ],
+        [
+          85,
+          3160,
+          3600
+        ]
+      ],
+      "median": {
+        "requests": 85,
+        "live_bytes": 3160,
+        "peak_bytes": 3600
+      }
+    },
+    "multi": {
+      "sha256": "f8c52923dc0173ba3b9c10f547d3865e483b8f7acc1b55df6d3195c2d81bd8fa",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 0,
+        "matches_tag": 100,
+        "attribute_match": 200
+      },
+      "samples": [
+        [
+          277,
+          4352,
+          4872
+        ],
+        [
+          276,
+          4352,
+          4872
+        ],
+        [
+          276,
+          4352,
+          4872
+        ],
+        [
+          276,
+          4352,
+          4872
+        ],
+        [
+          276,
+          4352,
+          4872
+        ]
+      ],
+      "median": {
+        "requests": 276,
+        "live_bytes": 4352,
+        "peak_bytes": 4872
+      }
+    },
+    "regex": {
+      "sha256": "f8c52923dc0173ba3b9c10f547d3865e483b8f7acc1b55df6d3195c2d81bd8fa",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 0,
+        "matches_tag": 100,
+        "attribute_match": 100
+      },
+      "samples": [
+        [
+          570,
+          3912,
+          5598
+        ],
+        [
+          569,
+          3912,
+          5598
+        ],
+        [
+          569,
+          3912,
+          5598
+        ],
+        [
+          569,
+          3912,
+          5598
+        ],
+        [
+          569,
+          3912,
+          5598
+        ]
+      ],
+      "median": {
+        "requests": 569,
+        "live_bytes": 3912,
+        "peak_bytes": 5598
+      }
+    },
+    "name": {
+      "sha256": "f8c52923dc0173ba3b9c10f547d3865e483b8f7acc1b55df6d3195c2d81bd8fa",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 0,
+        "matches_tag": 0,
+        "attribute_match": 0
+      },
+      "samples": [
+        [
+          54,
+          2992,
+          3384
+        ],
+        [
+          53,
+          2992,
+          3384
+        ],
+        [
+          53,
+          2992,
+          3384
+        ],
+        [
+          53,
+          2992,
+          3384
+        ],
+        [
+          53,
+          2992,
+          3384
+        ]
+      ],
+      "median": {
+        "requests": 53,
+        "live_bytes": 2992,
+        "peak_bytes": 3384
+      }
+    },
+    "name_limit": {
+      "sha256": "91e2b90510c564d9453f84348952326ee51cb6bb8768171c2e6bbea74ebb7b75",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 0,
+        "matches_tag": 0,
+        "attribute_match": 0
+      },
+      "samples": [
+        [
+          46,
+          2256,
+          2648
+        ],
+        [
+          45,
+          2256,
+          2648
+        ],
+        [
+          45,
+          2256,
+          2648
+        ],
+        [
+          45,
+          2256,
+          2648
+        ],
+        [
+          45,
+          2256,
+          2648
+        ]
+      ],
+      "median": {
+        "requests": 45,
+        "live_bytes": 2256,
+        "peak_bytes": 2648
+      }
+    },
+    "all_tags": {
+      "sha256": "1bf07f9066380537bb97d582ecfdc3e810d2c353e150bd566225610d1a3c0913",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 0,
+        "matches_tag": 0,
+        "attribute_match": 0
+      },
+      "samples": [
+        [
+          66,
+          7448,
+          7936
+        ],
+        [
+          65,
+          7448,
+          7936
+        ],
+        [
+          65,
+          7448,
+          7936
+        ],
+        [
+          65,
+          7448,
+          7936
+        ],
+        [
+          65,
+          7448,
+          7936
+        ]
+      ],
+      "median": {
+        "requests": 65,
+        "live_bytes": 7448,
+        "peak_bytes": 7936
+      }
+    },
+    "extract": {
+      "sha256": "7b98d41a659358b673640d0306d97de0604a5fe471c1cb41c90ff73fa7504892",
+      "calls": {
+        "SoupStrainer": 1,
+        "ResultSet": 1,
+        "match": 0,
+        "matches_tag": 0,
+        "attribute_match": 0
+      },
+      "samples": [
+        [
+          1584,
+          25180,
+          27204
+        ],
+        [
+          1583,
+          25180,
+          27204
+        ],
+        [
+          1583,
+          25180,
+          27204
+        ],
+        [
+          1583,
+          25180,
+          27204
+        ],
+        [
+          1583,
+          25180,
+          27204
+        ]
+      ],
+      "median": {
+        "requests": 1583,
+        "live_bytes": 25180,
+        "peak_bytes": 27204
+      }
+    }
+  }
+}

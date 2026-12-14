@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 
-def probe(find_only=False):
+def probe(mode=None):
     from bs4 import BeautifulSoup, SoupStrainer, Tag
 
     docs = {
@@ -36,7 +36,7 @@ def probe(find_only=False):
 
         names = ("a", "b", "x:a", "y:a", "missing", True, None, b"a", re.compile("a$"),
                  ["a", "b"], SoupStrainer("a"), lambda tag: tag.name == "b")
-        if find_only:
+        if mode:
             # Exercise literal, presence, shorthand and compound rules. Keep
             # the earlier search prototype's observation set independent.
             queries = [
@@ -51,7 +51,13 @@ def probe(find_only=False):
                 for name in (*names, "", False):
                     for recursive in (False, True):
                         for filters in queries:
-                            yield snapshot(node.find(name, recursive=recursive, **filters))
+                            if mode == "--find-all":
+                                for limit in (None, 0, 1, 2, -1, True):
+                                    yield snapshot(node.find_all(
+                                        name, recursive=recursive, limit=limit, **filters
+                                    ))
+                            else:
+                                yield snapshot(node.find(name, recursive=recursive, **filters))
             continue
         for node in (main, main.find("b")):
             for name in names:
@@ -84,7 +90,9 @@ def probe(find_only=False):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--find", action="store_true", help="run the find() matrix only")
+    group = p.add_mutually_exclusive_group()
+    group.add_argument("--find", dest="mode", action="store_const", const="--find")
+    group.add_argument("--find-all", dest="mode", action="store_const", const="--find-all")
     p.add_argument("deps", type=Path)
     p.add_argument("sources", type=Path, nargs="+")
     args = p.parse_args()
@@ -92,8 +100,8 @@ def main():
     for source in args.sources:
         cmd = [sys.executable, "-I", "-S", __file__, "worker",
                str(source.resolve()), str(args.deps.resolve())]
-        if args.find:
-            cmd.append("--find")
+        if args.mode:
+            cmd.append(args.mode)
         output = subprocess.check_output(cmd)
         values = json.loads(output)
         if reference is not None and reference != values:
@@ -107,6 +115,6 @@ def main():
 if __name__ == "__main__":
     if sys.argv[1:2] == ["worker"]:
         sys.path[:0] = sys.argv[2:4]
-        print(json.dumps(list(probe("--find" in sys.argv[4:]))))
+        print(json.dumps(list(probe(*sys.argv[4:]))))
     else:
         main()

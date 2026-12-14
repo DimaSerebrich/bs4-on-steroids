@@ -32,7 +32,7 @@ def cases():
 
 
 def combined_cases(page):
-    """Compare both optimizations to upstream. HTTP is outside all timers."""
+    """Compare the complete fork to upstream. HTTP is outside all timers."""
     tree = parse()
     jobs = {
         "parse_html": (parse, 5),

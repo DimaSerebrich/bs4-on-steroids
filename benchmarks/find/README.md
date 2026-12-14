@@ -1,6 +1,6 @@
 # First-match searches on CPython 3.15.3
 
-[`Tag.find`](../../bs4/element.py#L3125) returns the first match on the original iterator, without constructing a `SoupStrainer` or `ResultSet` for simple queries. Two experiments distinguish the effect of this change from the total gain since Beautiful Soup 4.15.0.
+[`Tag.find`](https://github.com/DimaSerebrich/bs4-on-steroids/blob/85a3f9e05127017dab08d6975225bda6596b1c84/bs4/element.py#L3125) returns the first match on the original iterator, without constructing a `SoupStrainer` or `ResultSet` for simple queries. Two experiments distinguish the effect of this change from the total gain since Beautiful Soup 4.15.0.
 
 | Experiment | Before (A and C) | After (B and D) |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ HTTP and file I/O were outside the timers. The first page measured 51,294 bytes 
 
 Previously a name lookup followed `Tag.find → PageElement._find_all → SoupStrainer.__init__ → ElementFilter.find_all → ElementFilter.filter → SoupStrainer.match`, then built a `ResultSet` and returned its first entry.
 
-The new [name and attribute scan](../../bs4/element.py#L3415) follows `Tag.find → _find_tag → Tag.descendants` or `Tag.children`. A nonempty literal `string=` without other constraints scans text nodes directly. A single literal or boolean attribute rule supports token lists, space-joined values and keyword `class_`. XML names with a prefix, multiple rules, callbacks, regular expressions, custom search methods and deprecated arguments take the original path.
+The new [name and attribute scan](https://github.com/DimaSerebrich/bs4-on-steroids/blob/85a3f9e05127017dab08d6975225bda6596b1c84/bs4/element.py#L3415) follows `Tag.find → _find_tag → Tag.descendants` or `Tag.children`. A nonempty literal `string=` without other constraints scans text nodes directly. A single literal or boolean attribute rule supports token lists, space-joined values and keyword `class_`. XML names with a prefix, multiple rules, callbacks, regular expressions, custom search methods and deprecated arguments take the original path.
 
 | Work per operation | SoupStrainer calls | ResultSet calls | Python allocation requests | Peak traced bytes on stock |
 | --- | ---: | ---: | ---: | ---: |

@@ -1,24 +1,28 @@
 # BS4 on Steroids
 
-A performance fork of [Beautiful Soup 4.15.0](https://www.crummy.com/software/BeautifulSoup/bs4/). It builds HTML and XML trees faster and returns the first match directly for common `find()` calls. Your code keeps using `from bs4 import BeautifulSoup`.
+A faster fork of [Beautiful Soup 4.15.0](https://www.crummy.com/software/BeautifulSoup/bs4/) for building HTML and XML trees, finding one element and collecting matches. Keep using `from bs4 import BeautifulSoup` with the parsers you already use.
 
-On a saved [Books to Scrape](https://books.toscrape.com/) page, reading 20 titles, prices and links from an existing tree took **40.41% less time on stock CPython 3.15.3** and **42.30% less on [Python on Steroids](https://github.com/DimaSerebrich/python-on-steroids)**. Including `html.parser` tree construction, the savings were **10.24% and 10.44%**.
+[Install](#install) · [Scrape 20 books](#scrape-20-books) · [How find_all works](#how-find_all-works) · [Reproduce the benchmarks](benchmarks/find_all/README.md#reproduce)
 
-[Install](#install) · [Try the example](#scrape-a-book-catalogue) · [Benchmarks](#performance) · [Measurements and raw data](benchmarks/find/README.md)
+## What changed for a scraper?
+
+On a saved page from [Books to Scrape](https://books.toscrape.com/), extracting 20 titles, prices and links from an existing tree took **59.23% less time on stock CPython 3.15.3** and **61.74% less on [Python on Steroids](https://github.com/DimaSerebrich/python-on-steroids)**. Including the cost of building the tree with `html.parser`, the reductions were **12.38% and 12.58%**.
+
+![Elapsed time saved when parsing and reading the synthetic catalogue and a Books to Scrape page, compared with Beautiful Soup 4.15.0.](benchmarks/find_all/combined.svg)
+
+Each bar compares the fork with the official release **on the same interpreter**. A longer bar means more time saved. The 100-product page is a fixed synthetic catalogue. The book page is the one used in the example below. Both inputs were in memory, so the figures exclude network latency.
 
 ## Install
 
-In a fresh virtual environment, install the measured revision directly from GitHub. The fork shares the `beautifulsoup4` package name with the upstream release.
+Use a fresh virtual environment. This fork shares the upstream `beautifulsoup4` package name. The command installs the exact code used for the charts.
 
 ```sh
-python -m pip install "beautifulsoup4 @ git+https://github.com/DimaSerebrich/bs4-on-steroids.git@85a3f9e05127017dab08d6975225bda6596b1c84"
+python -m pip install "beautifulsoup4 @ git+https://github.com/DimaSerebrich/bs4-on-steroids.git@8afbfe372e430100f1feb21757e47c2c4df47ab3"
 ```
 
-The example uses Python's built-in HTML parser. To use the optional lxml parser, run `python -m pip install lxml` and pass `"lxml"` to `BeautifulSoup`.
+## Scrape 20 books
 
-## Scrape a book catalogue
-
-[Books to Scrape](https://books.toscrape.com/) is a practice site with demo prices. This script requests one page. It reads each book's full title from the link's `title` attribute because the visible heading can be truncated.
+[Books to Scrape](https://books.toscrape.com/) is a practice catalogue. The example downloads one page, finds each product by CSS class and reads its price. Some visible headings are shortened, so it gets the full title from the link's `title` attribute.
 
 ```python
 from urllib.parse import urljoin
@@ -36,50 +40,47 @@ for card in soup.find_all("article", class_="product_pod"):
     print(f"{link['title']} | {price} | {urljoin(url, link['href'])}")
 ```
 
-These are the first two rows from the measured page.
+The first two rows on the measured page looked like this.
 
 ```text
 A Light in the Attic | £51.77 | https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html
 Tipping the Velvet | £53.74 | https://books.toscrape.com/catalogue/tipping-the-velvet_999/index.html
 ```
 
-The [standalone script](examples/books.py) also exposes a `books(soup)` function. The benchmark calls that same function on a local copy of the page.
+[Run the standalone example](examples/books.py) or import its `books(soup)` function to process a tree you already have. For the optional lxml backend, install `lxml` and change `"html.parser"` to `"lxml"`.
 
-## Performance
+## How find_all works
 
-### Parsing and extraction
+On the 100-product page, `soup.find_all("article", class_="sale")` finds 25 products. The previous fork called the general matcher for 1,109 nodes. The new scan checks the name first, reads the attribute on 100 matching tags and writes the 25 hits directly into one `ResultSet`. It keeps the query in `result.source` and stops as soon as a positive limit is reached.
 
-Each bar shows the median percentage of elapsed time saved against upstream Beautiful Soup 4.15.0 **on the same interpreter**. Larger values mean less time. Stock is CPython 3.15.3. Modified is [Python on Steroids M06](https://github.com/DimaSerebrich/python-on-steroids/commit/777ca6524f34fc777c2b362b611124d39671e64a).
+![Time saved by find_all on eight queries, including a class token, an ID, a regular expression and a limit.](benchmarks/find_all/find_all.svg)
 
-![Time saved on a synthetic 100-product catalogue and the Books to Scrape page. Parsing and extraction with lxml saved about 26% and 18% respectively.](benchmarks/find/combined.svg)
+This chart isolates the latest change against the [previous fork](https://github.com/DimaSerebrich/bs4-on-steroids/commit/f7cd1b1188541ecf36cec457d67dcfcf8479bbfe), which already includes the parser and `find()` improvements. On stock Python, the sale query dropped from **252.90 to 95.48 µs**. Collecting all links with an `href` took **91.90 µs**, down from **222.84 µs**.
 
-The scraper calls `find()` 200 times for the 100-product catalogue and 60 times for the example page. Building the tree takes most of the time on both pages, so a faster search has its biggest impact when the tree is reused. Network time is excluded.
+For multiple attributes, callbacks and regular expressions, a literal tag name narrows the candidates before the general matcher checks the attributes. Custom filters retain control of their own searches. [See call stacks, allocation counts and compatibility checks](benchmarks/find_all/README.md).
 
-### First-match searches
+## Earlier improvements
 
-With the same tree builder on both sides, `find(id="p99")` dropped from **407 to 120 µs** on stock Python and **410 to 119 µs** on modified Python. For a direct child, the stock time went from **2.38 to 0.37 µs**.
+| Operation | Change | Report |
+| --- | --- | --- |
+| `BeautifulSoup(markup, parser)` | Initialize ordinary text nodes once and reduce temporary collections during attribute handling. | [Tree construction](benchmarks/trees/README.md) |
+| `tag.find(...)` | Return the first simple match directly, skipping the filter and result collection. | [First-match timings and profiles](benchmarks/find/README.md) |
 
-![Time saved on seven simple find queries, from 56% for a late match to 85% for a direct child.](benchmarks/find/find.svg)
+<details>
+<summary>View the earlier measurements for find()</summary>
 
-- **`find()`** scans the requested subtree or direct children and returns the first matching node. For simple names, one literal attribute or exact nonempty text, it skips `SoupStrainer` and `ResultSet`. Extracting 100 products now constructs one of each, down from 201. The remaining pair belongs to `find_all()`.
-- **`BeautifulSoup()`** initializes ordinary text nodes once, reuses the text buffer and avoids temporary collections when normalizing common attributes. [Tree construction measurements](benchmarks/trees/README.md)
-- **Complex filters** such as regular expressions, callbacks, qualified names and combined rules use the existing matcher. The regex control showed no clear timing change. `find_all()` and CSS selectors keep their existing implementations.
+![Time saved by the direct first-match scan compared with the same tree builder before that change.](benchmarks/find/find.svg)
 
-These measurements used an Apple M4, 32 paired blocks per comparison and two CPython 3.15.3 builds. Actual results depend on the page, parser and queries. [See absolute timings, intervals, allocation counts and call stacks](benchmarks/find/README.md). The [earlier search prototype](benchmarks/README.md) is a separate experiment.
+</details>
 
-## Verify the results
+## Verification
 
-Both interpreters passed **912 tests** with seven upstream html5lib skips. Checks against the original release matched 16,128 `find()` results, 2,216 other search observations and 976 tree inputs per interpreter.
+We used an Apple M4 and 32 paired blocks per experiment with stock CPython 3.15.3 and [Python on Steroids M06](https://github.com/DimaSerebrich/python-on-steroids/commit/777ca6524f34fc777c2b362b611124d39671e64a). The charts show median percentage reductions. Results depend on the page, parser and query.
 
-From a full clone, print the two reports or [run the experiments again](benchmarks/find/README.md#reproduce).
-
-```sh
-python benchmarks/compare.py report benchmarks/find/find-samples.json benchmarks/find/find-repeat.json
-python benchmarks/compare.py report benchmarks/find/combined-samples.json benchmarks/find/combined-repeat.json
-```
+Each interpreter passed **921 tests** with seven upstream skips. Across four parsers, **96,768 `find_all()` comparisons** matched the original release per interpreter. [Inspect the raw measurements and reproduce the tests](benchmarks/find_all/README.md).
 
 ## Credits and support
 
-Beautiful Soup is written by Leonard Richardson and contributors and distributed under the [MIT license](LICENSE). Please report fork-specific issues [here](https://github.com/DimaSerebrich/bs4-on-steroids/issues).
+Beautiful Soup is written by Leonard Richardson and contributors and distributed under the [MIT license](LICENSE). Report fork-specific issues [on GitHub](https://github.com/DimaSerebrich/bs4-on-steroids/issues).
 
 [Beautiful Soup documentation](https://www.crummy.com/software/BeautifulSoup/bs4/doc/) · [Upstream project](https://code.launchpad.net/beautifulsoup/) · [Changelog](CHANGELOG) · [Discussion group](https://groups.google.com/group/beautifulsoup/) · [Support the original project](https://tidelift.com/subscription/pkg/pypi-beautifulsoup4)

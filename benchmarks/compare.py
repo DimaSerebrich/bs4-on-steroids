@@ -47,6 +47,8 @@ def worker(source, deps, seed, suite, books=None):
             from tree_workload import cases
         elif suite == "find":
             from find_workload import cases
+        elif suite == "find_all":
+            from find_all_workload import cases
         else:
             from workload import cases
         jobs = cases()
@@ -127,7 +129,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("classic", "modified", "deps", "upstream", "candidate", "output"):
         p.add_argument("--" + name, required=True, type=Path)
-    p.add_argument("--suite", choices=("search", "tree", "find", "combined"), default="search")
+    p.add_argument("--suite", choices=("search", "tree", "find", "find_all", "combined"),
+                   default="search")
     p.add_argument("--books", type=Path, help="local Books to Scrape HTML for --suite combined")
     p.add_argument("--rounds", type=int, default=16)
     p.add_argument("--seed", type=int, default=315)

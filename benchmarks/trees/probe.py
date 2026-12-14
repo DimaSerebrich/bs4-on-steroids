@@ -13,10 +13,20 @@ from tempfile import TemporaryDirectory
 import tracemalloc
 
 
-def measure(counter, find_only=False):
+def measure(counter, suite):
     from workload import digest
 
-    if find_only:
+    if suite == "find_all":
+        from bs4.element import ResultSet, SoupStrainer
+        from find_all_workload import cases
+        calls = {
+            "SoupStrainer": SoupStrainer.__init__.__code__,
+            "ResultSet": ResultSet.__init__.__code__,
+            "match": SoupStrainer.match.__code__,
+            "matches_tag": SoupStrainer.matches_tag.__code__,
+            "attribute_match": SoupStrainer._attribute_match.__code__,
+        }
+    elif suite == "find":
         from bs4.element import ResultSet, SoupStrainer
         from find_workload import cases
         calls = {
@@ -68,7 +78,10 @@ def measure(counter, find_only=False):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--find", action="store_true", help="measure the find() workloads")
+    group = p.add_mutually_exclusive_group()
+    group.add_argument("--find", dest="suite", action="store_const", const="find")
+    group.add_argument("--find-all", dest="suite", action="store_const", const="find_all")
+    p.set_defaults(suite="tree")
     for key in ("counter", "deps", "upstream", "candidate", "output"):
         p.add_argument(key, type=Path)
     args = p.parse_args()
@@ -84,8 +97,7 @@ def main():
         for label in ("upstream", "candidate"):
             cmd = [sys.executable, "-I", "-S", __file__, "worker", tmp,
                    str(getattr(args, label).resolve()), str(args.deps.resolve())]
-            if args.find:
-                cmd.append("--find")
+            cmd.append(args.suite)
             runs[label] = json.loads(subprocess.check_output(cmd))
         for case, before in runs["upstream"].items():
             after = runs["candidate"][case]
@@ -99,6 +111,6 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["worker"]:
         sys.path[:0] = [str(Path(__file__).resolve().parents[1]), *sys.argv[2:5]]
         import _m02count
-        print(json.dumps(dict(measure(_m02count, "--find" in sys.argv[5:]))))
+        print(json.dumps(dict(measure(_m02count, sys.argv[5]))))
     else:
         main()

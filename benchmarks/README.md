@@ -1,6 +1,6 @@
 # Beautiful Soup search prototype on CPython 3.15.3
 
-For the current fork, see [first-match searches and complete catalogue timings](find/README.md) and [tree construction](trees/README.md). The results below document the original experimental branch.
+For the current fork, see [find_all and complete catalogue timings](find_all/README.md), [first-match searches](find/README.md) and [tree construction](trees/README.md). The results below document the original experimental branch.
 
 Finding the last tag by name took **53.62% less time on stock Python and 54.26% less on Python on Steroids** with the [search prototype](https://github.com/DimaSerebrich/bs4-on-steroids/commit/651a91858d0bb574267e686a4c63b66e961b56a0). Extracting 100 products from a parsed tree took **10.71% and 12.73% less time**. Building the tree dominates the complete job. The smaller changes for parsing plus extraction varied across runs.
 
@@ -72,7 +72,7 @@ For [`find_all("a")`](results/classic-upstream.txt#L645) upstream already scans 
 
 ### 3. Follow-up work identified by this profile
 
-The default branch now includes [tree construction improvements](trees/README.md) and [a direct first-match scan](find/README.md). The original observations follow.
+The default branch now includes [tree construction improvements](trees/README.md), [a direct first-match scan](find/README.md) and [faster attribute searches](find_all/README.md). The original observations follow.
 
 1. **Tree construction.** [`BeautifulSoup.__init__ → _feed → HTMLParserTreeBuilder.feed → HTMLParser.feed → goahead → parse_starttag`](results/classic-upstream.txt#L22) leads to `BeautifulSoupHTMLParser.handle_starttag → BeautifulSoup.handle_starttag → Tag.__init__` 606 times. Both builders call [`_replace_cdata_list_attribute_values`](https://github.com/DimaSerebrich/bs4-on-steroids/blob/4.15.0/bs4/builder/__init__.py#L382) 606 times, with 300 key snapshots and 300 regex splits. Try avoiding the empty set default and key copy for standard attribute dictionaries. Check custom mappings, multi-value attributes and repeated html5lib setup. Text nodes also call `setup` during [construction](https://github.com/DimaSerebrich/bs4-on-steroids/blob/4.15.0/bs4/element.py#L1549) and again during [attachment](https://github.com/DimaSerebrich/bs4-on-steroids/blob/4.15.0/bs4/__init__.py#L875). Measure whether a single initialization for built-in strings helps while preserving tree links and subclass hooks.
 2. **Short repeated searches.** [Extraction](results/classic-upstream.txt#L1164) constructs 201 strainers for one page. A dedicated first-result path for a simple name could skip building a `ResultSet` and matcher in `Tag.find`. Preserve custom filters, overrides, warnings and early exits. For an unlimited name search, test removing the repeated comparison when the local name and requested name are identical.

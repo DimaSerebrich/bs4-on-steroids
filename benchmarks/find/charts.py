@@ -12,8 +12,8 @@ INK, MUTED = "#14253c", "#495e77"
 STOCK, MODIFIED = "#3457c6", "#007c70"
 
 
-def chart(suite, title, subtitle, rows, step):
-    data = pooled([HERE / f"{suite}-{run}.json" for run in ("samples", "repeat")])
+def chart(suite, title, subtitle, rows, step, folder=HERE):
+    data = pooled([folder / f"{suite}-{run}.json" for run in ("samples", "repeat")])
     height = 146 + 62 * len(rows)
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="960" height="{height}" '
@@ -53,10 +53,10 @@ def chart(suite, title, subtitle, rows, step):
                          f'height="12" rx="3" fill="{color}"/>')
             text(column, top+38, f"{pct:.2f}%", 18, color, 700, "end")
     lines.append("</g></svg>")
-    (HERE / f"{suite}.svg").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (folder / f"{suite}.svg").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-if __name__ == "__main__":
+def catalogues(folder=HERE, step=15):
     chart("combined", "Time saved on two catalogues",
           "BS4 on Steroids vs Beautiful Soup 4.15.0  ·  Python 3.15.3  ·  Network time excluded", [
               ("extract", "100 products", "Extract from a parsed tree"),
@@ -65,7 +65,11 @@ if __name__ == "__main__":
               ("books_extract", "Books to Scrape", "Extract 20 books from a parsed tree"),
               ("books_html", "Books to Scrape", "Parse with html.parser and extract"),
               ("books_lxml", "Books to Scrape", "Parse with lxml and extract"),
-          ], 15)
+          ], step, folder)
+
+
+if __name__ == "__main__":
+    catalogues()
     chart("find", "Time saved per find() call",
           "Same parser before and after  ·  Python 3.15.3  ·  100 products  ·  32 paired measurements", [
               ("first", 'find("title")', "Near the start of the document"),
